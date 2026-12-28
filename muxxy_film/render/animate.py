@@ -278,6 +278,10 @@ def cull(s):
                 ok &= ~((zf > -2) & (zf < 15) & (xf < np.maximum(zf, 0)*hw*1.05+2.0) & (abs(f.z) < .9)) if "Kelp" in o.name else ~((z > 0) & (z < 13.5) & (np.abs(d[:,0]) < z*hw+1) & (np.abs(d[:,1]) < z*hw*.5625+2.5))
         if s.n == 6 and "Kelp" in o.name:          # one young plant stood in front of the last letter of TEMPORAL
             d = (P-np.array(s.C[0])) @ np.array(s.Q[0].to_matrix()); z = -d[:,2]; u = d[:,0]/np.maximum(z, .1)*s.L[0]/18; bad = ok & (z > 6) & (z < 30) & (u > .18) & (u < .46); ok &= ~bad
+        if s.n == 13 and any(k in o.name for k in ("Coral","coral","Sponges")):          # coral on the wall behind had grown through the M of MAIN
+            for t in np.arange(0, 5.3, .5):
+                c = np.array(s.camera(t)[0]); u = (c[0]+118.9)/np.maximum(c[0]-P[:,0], .1); y, z = c[1]+(P[:,1]-c[1])*u, c[2]+(P[:,2]+.4-c[2])*u
+                ok &= ~((P[:,0] > -121) & (P[:,0] < c[0]) & (np.abs(y-150) < 6.2) & (z > .3) & (z < 4.5))
         me = o.data; me.clear_geometry(); m = int(ok.sum()); kept += m; me.vertices.add(m); me.vertices.foreach_set("co", P[ok].ravel())
         for nm, ty, v in (("rot", "FLOAT_VECTOR", R_[ok]), ("scl", "FLOAT", Z[ok])): a = me.attributes.get(nm) or me.attributes.new(nm, ty, "POINT"); a.data.foreach_set("vector" if ty == "FLOAT_VECTOR" else "value", v.ravel())
         me.update(); g = next((g for k, g in (("Kelp", .16), ("Floor weed", .18), ("Algae", -.12)) if o.name.startswith(k)), None)
