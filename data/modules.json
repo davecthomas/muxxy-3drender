@@ -1,0 +1,6614 @@
+{
+ "commit": "36a3ce2e0",
+ "modules": {
+  "access_levels": {
+   "name": "access_levels",
+   "package": "core",
+   "lines": 406,
+   "imports": [
+    "planner.trust"
+   ]
+  },
+  "acting": {
+   "name": "acting",
+   "package": "core",
+   "lines": 276,
+   "imports": [
+    "access_levels",
+    "db",
+    "errors",
+    "github_app",
+    "github_user",
+    "owners",
+    "planner.github_api",
+    "planner.muxxy_devs",
+    "planner.rows",
+    "planner.users",
+    "tasks.rows",
+    "work"
+   ]
+  },
+  "ai": {
+   "name": "ai",
+   "package": "core",
+   "lines": 581,
+   "imports": [
+    "call_provenance",
+    "environment",
+    "errors",
+    "prompts",
+    "remote",
+    "retrying",
+    "spend",
+    "user_keys",
+    "work"
+   ]
+  },
+  "auth": {
+   "name": "auth",
+   "package": "core",
+   "lines": 105,
+   "imports": [
+    "access_levels",
+    "environment",
+    "errors",
+    "owners"
+   ]
+  },
+  "budget_request": {
+   "name": "budget_request",
+   "package": "core",
+   "lines": 163,
+   "imports": [
+    "display"
+   ]
+  },
+  "call_provenance": {
+   "name": "call_provenance",
+   "package": "core",
+   "lines": 110,
+   "imports": []
+  },
+  "capacity": {
+   "name": "capacity",
+   "package": "core",
+   "lines": 81,
+   "imports": []
+  },
+  "charter": {
+   "name": "charter",
+   "package": "core",
+   "lines": 51,
+   "imports": [
+    "prompts"
+   ]
+  },
+  "chatroom.adr": {
+   "name": "adr",
+   "package": "chatroom",
+   "lines": 231,
+   "imports": [
+    "chatroom.model",
+    "chatroom.tools",
+    "planner.decisions",
+    "planner.repo_rules",
+    "prompts",
+    "run_service.writing",
+    "skill_chain"
+   ]
+  },
+  "chatroom.agents": {
+   "name": "agents",
+   "package": "chatroom",
+   "lines": 406,
+   "imports": [
+    "ai",
+    "chatroom.model",
+    "chatroom.notes",
+    "chatroom.repos",
+    "chatroom.store",
+    "chatroom.tools",
+    "chatroom.turns",
+    "chatroom.voices",
+    "db",
+    "errors",
+    "owners",
+    "passes"
+   ]
+  },
+  "chatroom.api": {
+   "name": "api",
+   "package": "chatroom",
+   "lines": 282,
+   "imports": [
+    "chatroom.agents",
+    "chatroom.categories",
+    "chatroom.decisions",
+    "chatroom.jobs",
+    "chatroom.notes",
+    "chatroom.repos",
+    "chatroom.store",
+    "chatroom.voices",
+    "db",
+    "errors",
+    "inbound",
+    "owners"
+   ]
+  },
+  "chatroom.categories": {
+   "name": "categories",
+   "package": "chatroom",
+   "lines": 14,
+   "imports": []
+  },
+  "chatroom.changes": {
+   "name": "changes",
+   "package": "chatroom",
+   "lines": 44,
+   "imports": [
+    "clients",
+    "db",
+    "events.client",
+    "owners"
+   ]
+  },
+  "chatroom.client": {
+   "name": "client",
+   "package": "chatroom",
+   "lines": 47,
+   "imports": [
+    "environment",
+    "fallback",
+    "remote",
+    "retrying"
+   ]
+  },
+  "chatroom.decisions": {
+   "name": "decisions",
+   "package": "chatroom",
+   "lines": 265,
+   "imports": [
+    "ai",
+    "chatroom.adr",
+    "chatroom.changes",
+    "chatroom.drafts",
+    "chatroom.model",
+    "chatroom.repos",
+    "chatroom.store",
+    "chatroom.tools",
+    "chatroom.turns",
+    "chatroom.voices",
+    "clients",
+    "db",
+    "errors",
+    "passes",
+    "planner.decisions",
+    "tasks.client"
+   ]
+  },
+  "chatroom.drafts": {
+   "name": "drafts",
+   "package": "chatroom",
+   "lines": 157,
+   "imports": [
+    "call_provenance",
+    "errors",
+    "inbound"
+   ]
+  },
+  "chatroom.intake": {
+   "name": "intake",
+   "package": "chatroom",
+   "lines": 55,
+   "imports": [
+    "chatroom.jobs",
+    "chatroom.notes",
+    "inbound",
+    "owners",
+    "passes",
+    "work"
+   ]
+  },
+  "chatroom.jobs": {
+   "name": "jobs",
+   "package": "chatroom",
+   "lines": 69,
+   "imports": [
+    "chatroom.agents",
+    "chatroom.changes",
+    "chatroom.decisions",
+    "chatroom.drafts",
+    "chatroom.notes",
+    "db",
+    "owners",
+    "passes",
+    "planner.users",
+    "work"
+   ]
+  },
+  "chatroom.model": {
+   "name": "model",
+   "package": "chatroom",
+   "lines": 298,
+   "imports": [
+    "ai",
+    "call_provenance",
+    "charter",
+    "chatroom.voices",
+    "config.ai_models",
+    "config.catalog",
+    "errors",
+    "outbound.rules",
+    "owners",
+    "planner.user_keys_api",
+    "prompts",
+    "run_service.routing",
+    "run_service.writing",
+    "skill_chain",
+    "spend",
+    "user_keys",
+    "work"
+   ]
+  },
+  "chatroom.notes": {
+   "name": "notes",
+   "package": "chatroom",
+   "lines": 626,
+   "imports": [
+    "call_provenance",
+    "chatroom.reports",
+    "chatroom.repos",
+    "chatroom.store",
+    "chatroom.tools",
+    "chatroom.turns",
+    "clients",
+    "db",
+    "errors",
+    "events.client",
+    "events.pages",
+    "outbound.credentials",
+    "owners",
+    "planner.store",
+    "planner.users",
+    "run_service.run_provenance",
+    "shown",
+    "tasks.kinds",
+    "tasks.performance",
+    "tasks.store",
+    "work"
+   ]
+  },
+  "chatroom.reports": {
+   "name": "reports",
+   "package": "chatroom",
+   "lines": 162,
+   "imports": [
+    "chatroom.tools",
+    "display",
+    "events.client",
+    "planner.plans",
+    "run_service.guidance"
+   ]
+  },
+  "chatroom.repos": {
+   "name": "repos",
+   "package": "chatroom",
+   "lines": 100,
+   "imports": [
+    "acting",
+    "errors",
+    "owners",
+    "planner.reach",
+    "planner.repo_access",
+    "work"
+   ]
+  },
+  "chatroom.service": {
+   "name": "service",
+   "package": "chatroom",
+   "lines": 79,
+   "imports": [
+    "auth",
+    "chatroom.adr",
+    "chatroom.api",
+    "chatroom.intake",
+    "chatroom.jobs",
+    "chatroom.model",
+    "chatroom.voices",
+    "clients",
+    "db",
+    "events.following",
+    "inbound",
+    "passes",
+    "prompts",
+    "said",
+    "skill_chain",
+    "work"
+   ]
+  },
+  "chatroom.store": {
+   "name": "store",
+   "package": "chatroom",
+   "lines": 682,
+   "imports": [
+    "call_provenance",
+    "chatroom.categories",
+    "display",
+    "errors",
+    "inbound",
+    "owners",
+    "planner.muxxy_devs"
+   ]
+  },
+  "chatroom.tools": {
+   "name": "tools",
+   "package": "chatroom",
+   "lines": 309,
+   "imports": [
+    "call_provenance",
+    "chatroom.categories",
+    "chatroom.store",
+    "chatroom.voices",
+    "errors",
+    "outbound.credentials"
+   ]
+  },
+  "chatroom.turns": {
+   "name": "turns",
+   "package": "chatroom",
+   "lines": 411,
+   "imports": [
+    "call_provenance",
+    "chatroom.store",
+    "chatroom.tools",
+    "chatroom.voices",
+    "errors",
+    "planner.muxxy_devs"
+   ]
+  },
+  "chatroom.voices": {
+   "name": "voices",
+   "package": "chatroom",
+   "lines": 90,
+   "imports": [
+    "config.skills",
+    "errors",
+    "planner.github_api",
+    "planner.users"
+   ]
+  },
+  "check_endings": {
+   "name": "check_endings",
+   "package": "core",
+   "lines": 27,
+   "imports": []
+  },
+  "cli": {
+   "name": "cli",
+   "package": "core",
+   "lines": 850,
+   "imports": [
+    "chatroom.service",
+    "clients",
+    "config.kinds",
+    "config.store",
+    "costs.api",
+    "costs.restart",
+    "db",
+    "display",
+    "edge.app",
+    "errors",
+    "events.client",
+    "events.service",
+    "fallback",
+    "handover",
+    "health.deploys",
+    "inbound",
+    "logs",
+    "migrations",
+    "outside",
+    "planner.plans",
+    "planner.service",
+    "planner.sweep",
+    "problems",
+    "run_service.sandbox",
+    "run_service.sandbox_agent",
+    "run_service.start",
+    "run_service.worker",
+    "scheduler.admission",
+    "scheduler.drain",
+    "scheduler.servers",
+    "scheduler.service",
+    "scheduler.slots",
+    "smoke",
+    "stop_steps.compare",
+    "tasks.client",
+    "tasks.service",
+    "work"
+   ]
+  },
+  "clients": {
+   "name": "clients",
+   "package": "core",
+   "lines": 162,
+   "imports": [
+    "chatroom.client",
+    "environment",
+    "errors",
+    "events.client",
+    "planner.client",
+    "retrying",
+    "run_service.sandbox",
+    "run_service.sandbox_agent_client",
+    "scheduler.client",
+    "tasks.client"
+   ]
+  },
+  "code_hosts.base": {
+   "name": "base",
+   "package": "code_hosts",
+   "lines": 683,
+   "imports": [
+    "check_endings",
+    "errors",
+    "run_service.provenance"
+   ]
+  },
+  "code_hosts.github": {
+   "name": "github",
+   "package": "code_hosts",
+   "lines": 2772,
+   "imports": [
+    "acting",
+    "code_hosts.base",
+    "display",
+    "environment",
+    "errors",
+    "github_app",
+    "issue_text",
+    "local_repos",
+    "logins",
+    "passes",
+    "remote",
+    "run_service.provenance",
+    "run_service.sandbox",
+    "said",
+    "supervisor.failures",
+    "tasks.workflow_changes",
+    "work"
+   ]
+  },
+  "config.advanced": {
+   "name": "advanced",
+   "package": "config",
+   "lines": 1301,
+   "imports": [
+    "config.kinds",
+    "config.store",
+    "display",
+    "environment",
+    "fallback",
+    "overrides",
+    "planner.goal_types",
+    "planner.narratives",
+    "planner.themes",
+    "run_service.provenance_headers",
+    "run_service.sandbox",
+    "run_service.shared",
+    "run_service.writing"
+   ]
+  },
+  "config.ai_models": {
+   "name": "ai_models",
+   "package": "config",
+   "lines": 664,
+   "imports": [
+    "config.catalog",
+    "config.kinds",
+    "config.store",
+    "display",
+    "run_service.paths",
+    "run_service.routing",
+    "user_keys"
+   ]
+  },
+  "config.api": {
+   "name": "api",
+   "package": "config",
+   "lines": 338,
+   "imports": [
+    "config.advanced",
+    "config.ai_models",
+    "config.catalog",
+    "config.classifiers",
+    "config.images",
+    "config.kinds",
+    "config.models",
+    "config.programs",
+    "config.replacements",
+    "config.skills",
+    "config.store",
+    "errors",
+    "inbound",
+    "owners",
+    "planner.repos",
+    "spoken"
+   ]
+  },
+  "config.catalog": {
+   "name": "catalog",
+   "package": "config",
+   "lines": 361,
+   "imports": [
+    "config.model_alerts",
+    "db",
+    "environment",
+    "errors",
+    "passes",
+    "remote",
+    "retrying",
+    "run_service.routing"
+   ]
+  },
+  "config.classifiers": {
+   "name": "classifiers",
+   "package": "config",
+   "lines": 20,
+   "imports": [
+    "config.catalog"
+   ]
+  },
+  "config.images": {
+   "name": "images",
+   "package": "config",
+   "lines": 62,
+   "imports": [
+    "environment",
+    "errors",
+    "run_service.paths",
+    "run_service.routing"
+   ]
+  },
+  "config.kinds": {
+   "name": "kinds",
+   "package": "config",
+   "lines": 886,
+   "imports": [
+    "config.advanced",
+    "config.ai_models",
+    "config.skills",
+    "config.trust",
+    "costs.compare",
+    "costs.scale",
+    "display",
+    "environment",
+    "errors",
+    "fallback",
+    "health.settings",
+    "planner.later_work",
+    "planner.narratives",
+    "planner.overview",
+    "planner.repos",
+    "planner.similar_goals",
+    "planner.split_rule",
+    "planner.voice",
+    "run_service.paths",
+    "run_service.routing",
+    "run_service.shared",
+    "scheduler.servers",
+    "trackers.registry"
+   ]
+  },
+  "config.model_alerts": {
+   "name": "model_alerts",
+   "package": "config",
+   "lines": 61,
+   "imports": [
+    "config.catalog",
+    "config.replacements",
+    "config.store",
+    "db",
+    "events.client",
+    "kept"
+   ]
+  },
+  "config.models": {
+   "name": "models",
+   "package": "config",
+   "lines": 73,
+   "imports": [
+    "config.catalog"
+   ]
+  },
+  "config.programs": {
+   "name": "programs",
+   "package": "config",
+   "lines": 246,
+   "imports": [
+    "config.images",
+    "display",
+    "environment",
+    "errors",
+    "fallback",
+    "retrying"
+   ]
+  },
+  "config.replacements": {
+   "name": "replacements",
+   "package": "config",
+   "lines": 249,
+   "imports": [
+    "config.ai_models",
+    "config.catalog",
+    "config.kinds",
+    "inbound"
+   ]
+  },
+  "config.skills": {
+   "name": "skills",
+   "package": "config",
+   "lines": 534,
+   "imports": [
+    "environment",
+    "errors",
+    "run_service.paths"
+   ]
+  },
+  "config.store": {
+   "name": "store",
+   "package": "config",
+   "lines": 769,
+   "imports": [
+    "config.advanced",
+    "config.ai_models",
+    "config.catalog",
+    "config.kinds",
+    "config.skills",
+    "costs.machine",
+    "db",
+    "display",
+    "environment",
+    "errors",
+    "fallback",
+    "overrides",
+    "run_service.routing",
+    "run_service.shared",
+    "scheduler.servers"
+   ]
+  },
+  "config.trust": {
+   "name": "trust",
+   "package": "config",
+   "lines": 83,
+   "imports": [
+    "config.store",
+    "errors",
+    "run_service.paths"
+   ]
+  },
+  "console_links": {
+   "name": "console_links",
+   "package": "core",
+   "lines": 62,
+   "imports": [
+    "environment",
+    "fallback"
+   ]
+  },
+  "costs.activity": {
+   "name": "activity",
+   "package": "costs",
+   "lines": 74,
+   "imports": [
+    "config.ai_models",
+    "tasks.kinds"
+   ]
+  },
+  "costs.added": {
+   "name": "added",
+   "package": "costs",
+   "lines": 163,
+   "imports": [
+    "capacity",
+    "config.advanced",
+    "costs.scale",
+    "display",
+    "errors"
+   ]
+  },
+  "costs.api": {
+   "name": "api",
+   "package": "costs",
+   "lines": 733,
+   "imports": [
+    "access_levels",
+    "costs.activity",
+    "costs.added",
+    "costs.by_hand",
+    "costs.call_source",
+    "costs.cloud_source",
+    "costs.compare",
+    "costs.gateway_source",
+    "costs.machine",
+    "costs.model_source",
+    "costs.run_usage",
+    "costs.scale",
+    "costs.series",
+    "costs.store",
+    "db",
+    "environment",
+    "errors",
+    "fallback",
+    "kept",
+    "owners",
+    "planner.users",
+    "scheduler.servers",
+    "user_keys",
+    "work"
+   ]
+  },
+  "costs.autoscale": {
+   "name": "autoscale",
+   "package": "costs",
+   "lines": 422,
+   "imports": [
+    "clients",
+    "config.advanced",
+    "config.store",
+    "costs.added",
+    "costs.fleet",
+    "costs.machine",
+    "costs.restart",
+    "costs.sizing",
+    "db",
+    "run_service.shared",
+    "scheduler.servers"
+   ]
+  },
+  "costs.by_hand": {
+   "name": "by_hand",
+   "package": "costs",
+   "lines": 208,
+   "imports": [
+    "clients",
+    "config.advanced",
+    "config.store",
+    "costs.added",
+    "costs.autoscale",
+    "costs.fleet",
+    "costs.restart",
+    "db",
+    "display",
+    "errors",
+    "passes",
+    "run_service.shared",
+    "scheduler.servers",
+    "spoken",
+    "work"
+   ]
+  },
+  "costs.call_source": {
+   "name": "call_source",
+   "package": "costs",
+   "lines": 124,
+   "imports": [
+    "costs.activity",
+    "costs.model_source",
+    "costs.store",
+    "goal_repos",
+    "run_service.writing",
+    "spend"
+   ]
+  },
+  "costs.cloud_source": {
+   "name": "cloud_source",
+   "package": "costs",
+   "lines": 225,
+   "imports": [
+    "costs.store",
+    "environment",
+    "errors",
+    "remote",
+    "retrying",
+    "said"
+   ]
+  },
+  "costs.compare": {
+   "name": "compare",
+   "package": "costs",
+   "lines": 302,
+   "imports": [
+    "config.models",
+    "config.store",
+    "costs.machine",
+    "costs.model_source",
+    "costs.run_usage",
+    "costs.store",
+    "db",
+    "errors",
+    "fallback",
+    "owners",
+    "work"
+   ]
+  },
+  "costs.fleet": {
+   "name": "fleet",
+   "package": "costs",
+   "lines": 216,
+   "imports": [
+    "costs.added",
+    "costs.machine",
+    "costs.restart",
+    "costs.scale",
+    "scheduler.servers"
+   ]
+  },
+  "costs.gateway_source": {
+   "name": "gateway_source",
+   "package": "costs",
+   "lines": 147,
+   "imports": [
+    "costs.activity",
+    "costs.call_source",
+    "costs.model_source",
+    "costs.store",
+    "spend",
+    "user_keys"
+   ]
+  },
+  "costs.headroom": {
+   "name": "headroom",
+   "package": "costs",
+   "lines": 54,
+   "imports": [
+    "costs.series",
+    "costs.sizing"
+   ]
+  },
+  "costs.machine": {
+   "name": "machine",
+   "package": "costs",
+   "lines": 255,
+   "imports": [
+    "config.kinds",
+    "display",
+    "events.client",
+    "remote",
+    "retrying"
+   ]
+  },
+  "costs.model_source": {
+   "name": "model_source",
+   "package": "costs",
+   "lines": 252,
+   "imports": [
+    "costs.activity",
+    "costs.store",
+    "goal_repos",
+    "local_repos",
+    "spend"
+   ]
+  },
+  "costs.resizes": {
+   "name": "resizes",
+   "package": "costs",
+   "lines": 96,
+   "imports": [
+    "costs.machine",
+    "costs.restart",
+    "run_service.shared"
+   ]
+  },
+  "costs.restart": {
+   "name": "restart",
+   "package": "costs",
+   "lines": 380,
+   "imports": [
+    "costs.added",
+    "costs.machine",
+    "db",
+    "errors",
+    "health.settings",
+    "run_service.shared",
+    "scheduler.servers"
+   ]
+  },
+  "costs.run_usage": {
+   "name": "run_usage",
+   "package": "costs",
+   "lines": 147,
+   "imports": [
+    "costs.store"
+   ]
+  },
+  "costs.scale": {
+   "name": "scale",
+   "package": "costs",
+   "lines": 320,
+   "imports": [
+    "access_levels",
+    "capacity",
+    "config.store",
+    "costs.autoscale",
+    "costs.compare",
+    "costs.fleet",
+    "costs.headroom",
+    "costs.machine",
+    "costs.resizes",
+    "costs.restart",
+    "costs.server_use",
+    "costs.sizing",
+    "costs.vm_use",
+    "db",
+    "inbound",
+    "owners",
+    "run_service.routing",
+    "work"
+   ]
+  },
+  "costs.series": {
+   "name": "series",
+   "package": "costs",
+   "lines": 235,
+   "imports": []
+  },
+  "costs.server_use": {
+   "name": "server_use",
+   "package": "costs",
+   "lines": 165,
+   "imports": [
+    "costs.added",
+    "costs.api",
+    "db",
+    "owners",
+    "planner.store",
+    "run_service.shared",
+    "scheduler.admission",
+    "scheduler.servers",
+    "scheduler.slots",
+    "tasks.client",
+    "work"
+   ]
+  },
+  "costs.sizing": {
+   "name": "sizing",
+   "package": "costs",
+   "lines": 323,
+   "imports": [
+    "config.advanced",
+    "costs.fleet",
+    "costs.machine",
+    "scheduler.slots"
+   ]
+  },
+  "costs.store": {
+   "name": "store",
+   "package": "costs",
+   "lines": 293,
+   "imports": []
+  },
+  "costs.vm_use": {
+   "name": "vm_use",
+   "package": "costs",
+   "lines": 70,
+   "imports": [
+    "capacity",
+    "config.store",
+    "costs.scale",
+    "scheduler.admission",
+    "scheduler.slots"
+   ]
+  },
+  "db": {
+   "name": "db",
+   "package": "core",
+   "lines": 278,
+   "imports": [
+    "environment",
+    "planner.muxxy_devs",
+    "work"
+   ]
+  },
+  "display": {
+   "name": "display",
+   "package": "core",
+   "lines": 364,
+   "imports": [
+    "config.advanced"
+   ]
+  },
+  "edge.added_servers": {
+   "name": "added_servers",
+   "package": "edge",
+   "lines": 26,
+   "imports": [
+    "environment",
+    "fallback",
+    "run_service.shared"
+   ]
+  },
+  "edge.app": {
+   "name": "app",
+   "package": "edge",
+   "lines": 1022,
+   "imports": [
+    "access_levels",
+    "auth",
+    "console_links",
+    "edge.added_servers",
+    "edge.directory",
+    "edge.logs",
+    "edge.slow",
+    "edge.talk",
+    "environment",
+    "errors",
+    "fallback",
+    "inbound",
+    "remote",
+    "retrying",
+    "run_service.paths",
+    "said",
+    "user_keys"
+   ]
+  },
+  "edge.directory": {
+   "name": "directory",
+   "package": "edge",
+   "lines": 182,
+   "imports": [
+    "owners",
+    "remote"
+   ]
+  },
+  "edge.logs": {
+   "name": "logs",
+   "package": "edge",
+   "lines": 326,
+   "imports": [
+    "display",
+    "edge.added_servers",
+    "environment",
+    "errors",
+    "remote",
+    "retrying",
+    "run_service.shared",
+    "said",
+    "user_keys"
+   ]
+  },
+  "edge.slow": {
+   "name": "slow",
+   "package": "edge",
+   "lines": 142,
+   "imports": []
+  },
+  "edge.talk": {
+   "name": "talk",
+   "package": "edge",
+   "lines": 107,
+   "imports": [
+    "errors",
+    "inbound",
+    "passes",
+    "remote",
+    "talk_frames"
+   ]
+  },
+  "environment": {
+   "name": "environment",
+   "package": "core",
+   "lines": 125,
+   "imports": []
+  },
+  "errors": {
+   "name": "errors",
+   "package": "core",
+   "lines": 203,
+   "imports": [
+    "said"
+   ]
+  },
+  "events.announced": {
+   "name": "announced",
+   "package": "events",
+   "lines": 348,
+   "imports": [
+    "db",
+    "events.client",
+    "planner.store",
+    "shown",
+    "stop_steps.stops",
+    "tasks.rows",
+    "tasks.store",
+    "work"
+   ]
+  },
+  "events.client": {
+   "name": "client",
+   "package": "events",
+   "lines": 372,
+   "imports": [
+    "display",
+    "environment",
+    "kept",
+    "owners",
+    "passes",
+    "remote",
+    "retrying"
+   ]
+  },
+  "events.following": {
+   "name": "following",
+   "package": "events",
+   "lines": 221,
+   "imports": [
+    "errors",
+    "events.client",
+    "events.types",
+    "kept",
+    "passes"
+   ]
+  },
+  "events.pages": {
+   "name": "pages",
+   "package": "events",
+   "lines": 34,
+   "imports": []
+  },
+  "events.service": {
+   "name": "service",
+   "package": "events",
+   "lines": 265,
+   "imports": [
+    "auth",
+    "db",
+    "events.store",
+    "inbound",
+    "passes",
+    "said",
+    "spoken",
+    "work"
+   ]
+  },
+  "events.store": {
+   "name": "store",
+   "package": "events",
+   "lines": 241,
+   "imports": [
+    "call_provenance",
+    "errors",
+    "events.types",
+    "owners",
+    "tasks.rows"
+   ]
+  },
+  "events.types": {
+   "name": "types",
+   "package": "events",
+   "lines": 2818,
+   "imports": []
+  },
+  "fallback": {
+   "name": "fallback",
+   "package": "core",
+   "lines": 141,
+   "imports": [
+    "environment"
+   ]
+  },
+  "github_app": {
+   "name": "github_app",
+   "package": "core",
+   "lines": 278,
+   "imports": [
+    "environment",
+    "errors",
+    "remote",
+    "said"
+   ]
+  },
+  "github_status": {
+   "name": "github_status",
+   "package": "core",
+   "lines": 75,
+   "imports": [
+    "remote"
+   ]
+  },
+  "github_user": {
+   "name": "github_user",
+   "package": "core",
+   "lines": 187,
+   "imports": [
+    "environment",
+    "errors",
+    "remote",
+    "said"
+   ]
+  },
+  "goal_repos": {
+   "name": "goal_repos",
+   "package": "core",
+   "lines": 32,
+   "imports": []
+  },
+  "handover": {
+   "name": "handover",
+   "package": "core",
+   "lines": 61,
+   "imports": []
+  },
+  "health.assess": {
+   "name": "assess",
+   "package": "health",
+   "lines": 512,
+   "imports": [
+    "config.ai_models",
+    "db",
+    "health.filing",
+    "health.rules",
+    "health.store",
+    "prompts",
+    "run_service.paths"
+   ]
+  },
+  "health.brief": {
+   "name": "brief",
+   "package": "health",
+   "lines": 45,
+   "imports": [
+    "health.causes",
+    "health.rules",
+    "health.store"
+   ]
+  },
+  "health.causes": {
+   "name": "causes",
+   "package": "health",
+   "lines": 281,
+   "imports": [
+    "display",
+    "health.destination",
+    "health.rules",
+    "outside"
+   ]
+  },
+  "health.checks": {
+   "name": "checks",
+   "package": "health",
+   "lines": 155,
+   "imports": [
+    "health.causes",
+    "health.destination",
+    "health.rules",
+    "trackers.github"
+   ]
+  },
+  "health.deploys": {
+   "name": "deploys",
+   "package": "health",
+   "lines": 128,
+   "imports": [
+    "events.client",
+    "health.reading",
+    "health.rules"
+   ]
+  },
+  "health.destination": {
+   "name": "destination",
+   "package": "health",
+   "lines": 116,
+   "imports": [
+    "config.advanced",
+    "health.rules",
+    "problems"
+   ]
+  },
+  "health.event_checks": {
+   "name": "event_checks",
+   "package": "health",
+   "lines": 112,
+   "imports": [
+    "events.following",
+    "health.rules",
+    "passes"
+   ]
+  },
+  "health.filing": {
+   "name": "filing",
+   "package": "health",
+   "lines": 1478,
+   "imports": [
+    "ai",
+    "charter",
+    "config.ai_models",
+    "db",
+    "display",
+    "errors",
+    "health.assess",
+    "health.deploys",
+    "health.rules",
+    "health.settings",
+    "health.store",
+    "health.summary",
+    "health.verifying",
+    "issue_text",
+    "outbound.credentials",
+    "outbound.rules",
+    "planner.issue_builder",
+    "planner.membership",
+    "planner.own_edits",
+    "planner.store",
+    "planner.take_back",
+    "problems",
+    "prompts",
+    "run_service.paths",
+    "tasks.store",
+    "trackers.base",
+    "work"
+   ]
+  },
+  "health.goals": {
+   "name": "goals",
+   "package": "health",
+   "lines": 69,
+   "imports": [
+    "db",
+    "health.rules",
+    "health.store",
+    "owners"
+   ]
+  },
+  "health.moves": {
+   "name": "moves",
+   "package": "health",
+   "lines": 197,
+   "imports": [
+    "health.rules",
+    "health.store"
+   ]
+  },
+  "health.reading": {
+   "name": "reading",
+   "package": "health",
+   "lines": 37,
+   "imports": []
+  },
+  "health.rules": {
+   "name": "rules",
+   "package": "health",
+   "lines": 278,
+   "imports": []
+  },
+  "health.settings": {
+   "name": "settings",
+   "package": "health",
+   "lines": 631,
+   "imports": [
+    "config.store",
+    "fallback",
+    "health.rules",
+    "run_service.paths",
+    "trackers.base",
+    "trackers.registry"
+   ]
+  },
+  "health.spend": {
+   "name": "spend",
+   "package": "health",
+   "lines": 58,
+   "imports": [
+    "db"
+   ]
+  },
+  "health.store": {
+   "name": "store",
+   "package": "health",
+   "lines": 1579,
+   "imports": [
+    "db",
+    "errors",
+    "health.causes",
+    "health.deploys",
+    "health.reading",
+    "health.rules",
+    "health.trend",
+    "health.verifying",
+    "outside",
+    "planner.self_healing",
+    "planner.store",
+    "problems",
+    "run_service.rows"
+   ]
+  },
+  "health.summary": {
+   "name": "summary",
+   "package": "health",
+   "lines": 292,
+   "imports": [
+    "config.skills",
+    "db",
+    "health.filing",
+    "health.rules",
+    "health.spend",
+    "health.store",
+    "prompts",
+    "user_keys"
+   ]
+  },
+  "health.trend": {
+   "name": "trend",
+   "package": "health",
+   "lines": 89,
+   "imports": [
+    "display"
+   ]
+  },
+  "health.verifying": {
+   "name": "verifying",
+   "package": "health",
+   "lines": 766,
+   "imports": [
+    "db",
+    "health.filing",
+    "health.rules",
+    "health.store",
+    "outside",
+    "owners",
+    "planner.own_edits",
+    "planner.repos",
+    "planner.store",
+    "shown",
+    "tasks.rows",
+    "trackers.base",
+    "work"
+   ]
+  },
+  "inbound": {
+   "name": "inbound",
+   "package": "core",
+   "lines": 325,
+   "imports": [
+    "access_levels",
+    "auth",
+    "errors",
+    "owners",
+    "passes",
+    "retrying",
+    "work"
+   ]
+  },
+  "issue_text": {
+   "name": "issue_text",
+   "package": "core",
+   "lines": 110,
+   "imports": [
+    "prompts"
+   ]
+  },
+  "kept": {
+   "name": "kept",
+   "package": "core",
+   "lines": 404,
+   "imports": [
+    "access_levels",
+    "errors",
+    "events.types",
+    "owners",
+    "passes"
+   ]
+  },
+  "local_repos": {
+   "name": "local_repos",
+   "package": "core",
+   "lines": 72,
+   "imports": [
+    "environment"
+   ]
+  },
+  "logins": {
+   "name": "logins",
+   "package": "core",
+   "lines": 152,
+   "imports": [
+    "db",
+    "planner.github_api",
+    "planner.muxxy_devs",
+    "work"
+   ]
+  },
+  "logs": {
+   "name": "logs",
+   "package": "core",
+   "lines": 48,
+   "imports": [
+    "environment"
+   ]
+  },
+  "migrations": {
+   "name": "migrations",
+   "package": "core",
+   "lines": 147,
+   "imports": [
+    "errors",
+    "row_rules"
+   ]
+  },
+  "outbound.credentials": {
+   "name": "credentials",
+   "package": "outbound",
+   "lines": 117,
+   "imports": [
+    "config.store",
+    "environment"
+   ]
+  },
+  "outbound.names": {
+   "name": "names",
+   "package": "outbound",
+   "lines": 34,
+   "imports": [
+    "db",
+    "planner.store",
+    "shown",
+    "tasks.store",
+    "work"
+   ]
+  },
+  "outbound.rules": {
+   "name": "rules",
+   "package": "outbound",
+   "lines": 77,
+   "imports": [
+    "config.skills",
+    "prompts",
+    "run_service.writing"
+   ]
+  },
+  "outbound.stages": {
+   "name": "stages",
+   "package": "outbound",
+   "lines": 285,
+   "imports": [
+    "console_links",
+    "outbound.credentials",
+    "outbound.names",
+    "run_service.events",
+    "run_service.provenance",
+    "run_service.writing",
+    "trackers.accounts"
+   ]
+  },
+  "outside": {
+   "name": "outside",
+   "package": "core",
+   "lines": 813,
+   "imports": [
+    "environment",
+    "fallback",
+    "github_status",
+    "said"
+   ]
+  },
+  "overrides": {
+   "name": "overrides",
+   "package": "core",
+   "lines": 197,
+   "imports": [
+    "db",
+    "display",
+    "planner.settings",
+    "user_keys"
+   ]
+  },
+  "owners": {
+   "name": "owners",
+   "package": "core",
+   "lines": 641,
+   "imports": [
+    "access_levels",
+    "db",
+    "events.types",
+    "planner.muxxy_devs",
+    "tasks.spend",
+    "work"
+   ]
+  },
+  "passes": {
+   "name": "passes",
+   "package": "core",
+   "lines": 1221,
+   "imports": [
+    "db",
+    "display",
+    "errors",
+    "events.types",
+    "said",
+    "work"
+   ]
+  },
+  "planner.actions": {
+   "name": "actions",
+   "package": "planner",
+   "lines": 2644,
+   "imports": [
+    "acting",
+    "config.model_alerts",
+    "costs.machine",
+    "display",
+    "fallback",
+    "github_user",
+    "health.destination",
+    "health.store",
+    "outside",
+    "owners",
+    "planner.aside",
+    "planner.base_fix",
+    "planner.check_limits",
+    "planner.filings",
+    "planner.goal_moves",
+    "planner.goal_types",
+    "planner.intake",
+    "planner.issue_repo",
+    "planner.needs",
+    "planner.person_steps",
+    "planner.plan_holds",
+    "planner.plan_pass",
+    "planner.plan_questions",
+    "planner.plan_view",
+    "planner.plans",
+    "planner.ready",
+    "planner.review_run",
+    "planner.splits",
+    "planner.watch",
+    "planner.yolo",
+    "run_service.base_repair",
+    "said",
+    "shown",
+    "stop_steps.stops",
+    "supervisor.failures",
+    "supervisor.goals",
+    "supervisor.moves",
+    "supervisor.rules"
+   ]
+  },
+  "planner.activity": {
+   "name": "activity",
+   "package": "planner",
+   "lines": 396,
+   "imports": [
+    "costs.series",
+    "errors",
+    "planner.actions",
+    "planner.progress",
+    "supervisor.pulls"
+   ]
+  },
+  "planner.acts_as_api": {
+   "name": "acts_as_api",
+   "package": "planner",
+   "lines": 92,
+   "imports": [
+    "access_levels",
+    "acting",
+    "errors",
+    "local_repos",
+    "owners",
+    "planner.github_api",
+    "planner.muxxy_devs",
+    "planner.reach",
+    "planner.store"
+   ]
+  },
+  "planner.aside": {
+   "name": "aside",
+   "package": "planner",
+   "lines": 117,
+   "imports": [
+    "db",
+    "planner.splits",
+    "planner.store",
+    "said",
+    "supervisor.failures",
+    "supervisor.moves",
+    "supervisor.rules"
+   ]
+  },
+  "planner.aside_api": {
+   "name": "aside_api",
+   "package": "planner",
+   "lines": 138,
+   "imports": [
+    "access_levels",
+    "db",
+    "errors",
+    "passes",
+    "planner.ready",
+    "planner.store",
+    "planner.sweep",
+    "supervisor.failures",
+    "supervisor.rules",
+    "tasks.client"
+   ]
+  },
+  "planner.assignees": {
+   "name": "assignees",
+   "package": "planner",
+   "lines": 353,
+   "imports": [
+    "db",
+    "events.client",
+    "owners",
+    "planner.github_api",
+    "planner.settings",
+    "shown",
+    "trackers.base"
+   ]
+  },
+  "planner.auto_split": {
+   "name": "auto_split",
+   "package": "planner",
+   "lines": 190,
+   "imports": [
+    "config.kinds",
+    "db",
+    "planner.muxxy_devs",
+    "planner.split_issue",
+    "planner.splits",
+    "planner.store",
+    "planner.sweep",
+    "run_service.routing",
+    "said",
+    "spend",
+    "supervisor.ledger",
+    "supervisor.too_large",
+    "tasks.client",
+    "trackers.base"
+   ]
+  },
+  "planner.base_fix": {
+   "name": "base_fix",
+   "package": "planner",
+   "lines": 649,
+   "imports": [
+    "access_levels",
+    "acting",
+    "db",
+    "display",
+    "errors",
+    "issue_text",
+    "outside",
+    "planner.aside",
+    "planner.check_limits",
+    "planner.close_removed",
+    "planner.closing",
+    "planner.goal_issue",
+    "planner.goal_moves",
+    "planner.membership",
+    "planner.store",
+    "planner.sweep",
+    "planner.watch",
+    "run_service.base_repair",
+    "run_service.provenance",
+    "said",
+    "stop_steps.stops",
+    "trackers.base",
+    "work"
+   ]
+  },
+  "planner.board": {
+   "name": "board",
+   "package": "planner",
+   "lines": 679,
+   "imports": [
+    "outside",
+    "planner.actions",
+    "planner.goal_moves",
+    "planner.needs",
+    "planner.splits",
+    "run_service.shared",
+    "said",
+    "shown",
+    "supervisor.failures",
+    "supervisor.moves",
+    "tasks.kinds"
+   ]
+  },
+  "planner.branch_checks": {
+   "name": "branch_checks",
+   "package": "planner",
+   "lines": 92,
+   "imports": [
+    "kept",
+    "work"
+   ]
+  },
+  "planner.budget": {
+   "name": "budget",
+   "package": "planner",
+   "lines": 155,
+   "imports": [
+    "display",
+    "planner.board",
+    "planner.goal_types"
+   ]
+  },
+  "planner.budget_api": {
+   "name": "budget_api",
+   "package": "planner",
+   "lines": 244,
+   "imports": [
+    "access_levels",
+    "config.advanced",
+    "config.store",
+    "db",
+    "display",
+    "errors",
+    "events.client",
+    "inbound",
+    "planner.budget",
+    "planner.goal_moves",
+    "planner.goal_types",
+    "planner.store",
+    "tasks.spend"
+   ]
+  },
+  "planner.cancel_issues": {
+   "name": "cancel_issues",
+   "package": "planner",
+   "lines": 293,
+   "imports": [
+    "access_levels",
+    "db",
+    "errors",
+    "events.client",
+    "planner.board",
+    "planner.closing",
+    "planner.goal_moves",
+    "planner.link_changes",
+    "planner.plans",
+    "planner.store",
+    "planner.sweep",
+    "run_service.provenance",
+    "said",
+    "tasks.client",
+    "trackers.base"
+   ]
+  },
+  "planner.cancel_tasks_api": {
+   "name": "cancel_tasks_api",
+   "package": "planner",
+   "lines": 78,
+   "imports": [
+    "errors",
+    "events.client",
+    "planner.goal_moves",
+    "planner.goal_types",
+    "planner.sweep",
+    "spoken",
+    "tasks.client"
+   ]
+  },
+  "planner.change_authors": {
+   "name": "change_authors",
+   "package": "planner",
+   "lines": 284,
+   "imports": [
+    "config.trust",
+    "db",
+    "logins",
+    "owners",
+    "planner.copies",
+    "planner.muxxy_devs",
+    "planner.tracker",
+    "planner.trust",
+    "tasks.approvals",
+    "tasks.rows",
+    "trackers.base",
+    "trackers.own",
+    "work"
+   ]
+  },
+  "planner.check_limits": {
+   "name": "check_limits",
+   "package": "planner",
+   "lines": 403,
+   "imports": [
+    "access_levels",
+    "db",
+    "display",
+    "errors",
+    "issue_text",
+    "planner.base_fix",
+    "planner.filings",
+    "planner.goal_issue",
+    "planner.goal_moves",
+    "planner.store",
+    "said",
+    "spoken",
+    "supervisor.failures",
+    "tasks.rows",
+    "trackers.base",
+    "work"
+   ]
+  },
+  "planner.client": {
+   "name": "client",
+   "package": "planner",
+   "lines": 98,
+   "imports": [
+    "environment",
+    "remote",
+    "tasks.client"
+   ]
+  },
+  "planner.close_removed": {
+   "name": "close_removed",
+   "package": "planner",
+   "lines": 125,
+   "imports": [
+    "access_levels",
+    "db",
+    "errors",
+    "events.client",
+    "planner.closing",
+    "planner.link_changes",
+    "planner.own_edits",
+    "planner.person_steps",
+    "planner.store",
+    "planner.sweep",
+    "run_service.provenance",
+    "trackers.base"
+   ]
+  },
+  "planner.closing": {
+   "name": "closing",
+   "package": "planner",
+   "lines": 50,
+   "imports": [
+    "db",
+    "planner.store",
+    "trackers.base"
+   ]
+  },
+  "planner.completing": {
+   "name": "completing",
+   "package": "planner",
+   "lines": 339,
+   "imports": [
+    "ai",
+    "charter",
+    "config.ai_models",
+    "db",
+    "errors",
+    "issue_text",
+    "outbound.rules",
+    "planner.repos",
+    "planner.sizing",
+    "planner.store",
+    "planner.tracker",
+    "prompts",
+    "work"
+   ]
+  },
+  "planner.copies": {
+   "name": "copies",
+   "package": "planner",
+   "lines": 77,
+   "imports": [
+    "run_service.provenance"
+   ]
+  },
+  "planner.cost_facts": {
+   "name": "cost_facts",
+   "package": "planner",
+   "lines": 117,
+   "imports": [
+    "planner.store"
+   ]
+  },
+  "planner.covered": {
+   "name": "covered",
+   "package": "planner",
+   "lines": 62,
+   "imports": [
+    "db",
+    "planner.splits",
+    "tasks.client"
+   ]
+  },
+  "planner.decisions": {
+   "name": "decisions",
+   "package": "planner",
+   "lines": 270,
+   "imports": [
+    "call_provenance",
+    "db",
+    "errors",
+    "planner.repo_rules",
+    "work"
+   ]
+  },
+  "planner.decisions_api": {
+   "name": "decisions_api",
+   "package": "planner",
+   "lines": 111,
+   "imports": [
+    "inbound",
+    "owners",
+    "planner.decisions",
+    "planner.reach",
+    "spoken",
+    "work"
+   ]
+  },
+  "planner.dev_repo": {
+   "name": "dev_repo",
+   "package": "planner",
+   "lines": 62,
+   "imports": [
+    "acting",
+    "health.settings",
+    "planner.muxxy_devs",
+    "planner.repos",
+    "work"
+   ]
+  },
+  "planner.document_fix": {
+   "name": "document_fix",
+   "package": "planner",
+   "lines": 213,
+   "imports": [
+    "db",
+    "errors",
+    "planner.document_lives"
+   ]
+  },
+  "planner.document_flow": {
+   "name": "document_flow",
+   "package": "planner",
+   "lines": 291,
+   "imports": [
+    "access_levels",
+    "errors",
+    "planner.document_fix",
+    "planner.document_improve",
+    "planner.document_lives",
+    "planner.document_review",
+    "planner.document_story",
+    "planner.goal_types",
+    "planner.review_run",
+    "planner.stage_deps",
+    "said",
+    "spoken"
+   ]
+  },
+  "planner.document_improve": {
+   "name": "document_improve",
+   "package": "planner",
+   "lines": 875,
+   "imports": [
+    "config.skills",
+    "config.store",
+    "db",
+    "errors",
+    "planner.actions",
+    "planner.closing",
+    "planner.document_fix",
+    "planner.document_lives",
+    "planner.document_review",
+    "planner.goal_types",
+    "planner.issue_builder",
+    "planner.link_changes",
+    "planner.membership",
+    "planner.review_run",
+    "planner.sizing",
+    "planner.specs",
+    "planner.store",
+    "planner.sweep",
+    "planner.tracker",
+    "planner.tracker_progress",
+    "planner.wakes",
+    "planner.yolo",
+    "prompts",
+    "remote",
+    "run_service.provenance",
+    "said",
+    "shown",
+    "tasks.client",
+    "tasks.kinds",
+    "trackers.base"
+   ]
+  },
+  "planner.document_lives": {
+   "name": "document_lives",
+   "package": "planner",
+   "lines": 341,
+   "imports": [
+    "db",
+    "errors",
+    "goal_repos",
+    "planner.specs",
+    "prompts",
+    "run_service.provenance",
+    "said",
+    "trackers.base",
+    "work"
+   ]
+  },
+  "planner.document_review": {
+   "name": "document_review",
+   "package": "planner",
+   "lines": 490,
+   "imports": [
+    "planner.document_fix",
+    "planner.document_lives",
+    "planner.goal_types",
+    "planner.planning",
+    "planner.review_run",
+    "planner.specs",
+    "planner.tracker",
+    "prompts",
+    "said",
+    "tasks.kinds"
+   ]
+  },
+  "planner.document_story": {
+   "name": "document_story",
+   "package": "planner",
+   "lines": 126,
+   "imports": [
+    "db",
+    "errors",
+    "planner.actions",
+    "planner.document_fix",
+    "planner.document_review",
+    "planner.goal_types",
+    "planner.needs",
+    "planner.review_run",
+    "planner.store",
+    "said"
+   ]
+  },
+  "planner.draft_sizes": {
+   "name": "draft_sizes",
+   "package": "planner",
+   "lines": 209,
+   "imports": [
+    "goal_repos",
+    "planner.copies",
+    "planner.sizing",
+    "planner.tracker",
+    "work"
+   ]
+  },
+  "planner.drafting": {
+   "name": "drafting",
+   "package": "planner",
+   "lines": 250,
+   "imports": [
+    "ai",
+    "charter",
+    "config.ai_models",
+    "errors",
+    "outbound.rules",
+    "planner.tracker",
+    "prompts",
+    "run_service.paths",
+    "work"
+   ]
+  },
+  "planner.enrich": {
+   "name": "enrich",
+   "package": "planner",
+   "lines": 333,
+   "imports": [
+    "access_levels",
+    "ai",
+    "charter",
+    "config.ai_models",
+    "db",
+    "errors",
+    "goal_repos",
+    "outbound.rules",
+    "planner.goal_moves",
+    "planner.store",
+    "prompts",
+    "run_service.paths",
+    "work"
+   ]
+  },
+  "planner.epics": {
+   "name": "epics",
+   "package": "planner",
+   "lines": 79,
+   "imports": [
+    "db",
+    "planner.own_edits",
+    "planner.store",
+    "trackers.base"
+   ]
+  },
+  "planner.filings": {
+   "name": "filings",
+   "package": "planner",
+   "lines": 559,
+   "imports": [
+    "db",
+    "fallback",
+    "planner.copies",
+    "run_service.provenance",
+    "trackers.base",
+    "work"
+   ]
+  },
+  "planner.first_changes": {
+   "name": "first_changes",
+   "package": "planner",
+   "lines": 316,
+   "imports": [
+    "config.kinds",
+    "db",
+    "errors",
+    "passes",
+    "planner.auto_split",
+    "planner.goal_issue",
+    "planner.muxxy_devs",
+    "planner.splits",
+    "planner.store",
+    "planner.sweep",
+    "prompts",
+    "run_service.routing",
+    "said",
+    "spend",
+    "supervisor.failures",
+    "supervisor.first_change",
+    "supervisor.ledger",
+    "supervisor.too_large",
+    "tasks.client",
+    "trackers.base",
+    "trackers.refs"
+   ]
+  },
+  "planner.fix_issue": {
+   "name": "fix_issue",
+   "package": "planner",
+   "lines": 330,
+   "imports": [
+    "access_levels",
+    "db",
+    "errors",
+    "inbound",
+    "passes",
+    "planner.completing",
+    "planner.issue_builder",
+    "planner.issue_fix",
+    "planner.plan_view",
+    "planner.plans",
+    "planner.sizing",
+    "planner.store",
+    "planner.sweep",
+    "planner.taking_in",
+    "planner.tracker",
+    "run_service.provenance",
+    "shown",
+    "spend",
+    "tasks.client",
+    "trackers.base"
+   ]
+  },
+  "planner.follow_on": {
+   "name": "follow_on",
+   "package": "planner",
+   "lines": 70,
+   "imports": [
+    "db",
+    "planner.progress",
+    "planner.store",
+    "prompts"
+   ]
+  },
+  "planner.follow_ups": {
+   "name": "follow_ups",
+   "package": "planner",
+   "lines": 432,
+   "imports": [
+    "db",
+    "issue_text",
+    "planner.filings",
+    "planner.issue_builder",
+    "planner.splits",
+    "planner.sweep",
+    "planner.themes",
+    "planner.wakes",
+    "run_service.provenance",
+    "tasks.reviews",
+    "trackers.base"
+   ]
+  },
+  "planner.former_devs": {
+   "name": "former_devs",
+   "package": "planner",
+   "lines": 145,
+   "imports": [
+    "db",
+    "errors",
+    "events.client",
+    "passes",
+    "planner.goal_moves",
+    "planner.muxxy_devs",
+    "planner.store",
+    "planner.sweep",
+    "run_service.provenance",
+    "shown",
+    "supervisor.pulls",
+    "tasks.client",
+    "work"
+   ]
+  },
+  "planner.gateway_version_api": {
+   "name": "gateway_version_api",
+   "package": "planner",
+   "lines": 48,
+   "imports": [
+    "environment",
+    "remote",
+    "retrying",
+    "spoken"
+   ]
+  },
+  "planner.github_api": {
+   "name": "github_api",
+   "package": "planner",
+   "lines": 296,
+   "imports": [
+    "db",
+    "errors",
+    "github_user",
+    "planner.reach"
+   ]
+  },
+  "planner.goal_activity": {
+   "name": "goal_activity",
+   "package": "planner",
+   "lines": 35,
+   "imports": []
+  },
+  "planner.goal_changes": {
+   "name": "goal_changes",
+   "package": "planner",
+   "lines": 136,
+   "imports": [
+    "db",
+    "errors",
+    "inbound",
+    "planner.store"
+   ]
+  },
+  "planner.goal_changes_apply": {
+   "name": "goal_changes_apply",
+   "package": "planner",
+   "lines": 131,
+   "imports": [
+    "errors",
+    "planner.goal_moves",
+    "planner.goal_types",
+    "planner.plan_review",
+    "planner.planning",
+    "planner.plans",
+    "said",
+    "tasks.client"
+   ]
+  },
+  "planner.goal_cleanup": {
+   "name": "goal_cleanup",
+   "package": "planner",
+   "lines": 51,
+   "imports": [
+    "db",
+    "planner.store",
+    "work"
+   ]
+  },
+  "planner.goal_costs": {
+   "name": "goal_costs",
+   "package": "planner",
+   "lines": 80,
+   "imports": [
+    "kept",
+    "planner.cost_facts",
+    "said",
+    "work"
+   ]
+  },
+  "planner.goal_edits": {
+   "name": "goal_edits",
+   "package": "planner",
+   "lines": 260,
+   "imports": [
+    "access_levels",
+    "db",
+    "errors",
+    "owners",
+    "planner.actions",
+    "planner.board",
+    "planner.goal_changes",
+    "planner.goal_moves",
+    "planner.goal_types",
+    "planner.plan_api",
+    "planner.planning",
+    "planner.plans",
+    "planner.repo_pick",
+    "planner.store",
+    "said",
+    "shown",
+    "spoken",
+    "tasks.rows",
+    "tasks.store",
+    "work"
+   ]
+  },
+  "planner.goal_issue": {
+   "name": "goal_issue",
+   "package": "planner",
+   "lines": 63,
+   "imports": [
+    "db",
+    "planner.issue_builder",
+    "planner.link_changes",
+    "planner.store",
+    "planner.sweep"
+   ]
+  },
+  "planner.goal_moves": {
+   "name": "goal_moves",
+   "package": "planner",
+   "lines": 378,
+   "imports": [
+    "access_levels",
+    "auth",
+    "db",
+    "display",
+    "errors",
+    "events.client",
+    "owners",
+    "planner.goal_types",
+    "planner.muxxy_devs",
+    "planner.notices",
+    "planner.store",
+    "scheduler.admission",
+    "shown",
+    "work"
+   ]
+  },
+  "planner.goal_save": {
+   "name": "goal_save",
+   "package": "planner",
+   "lines": 336,
+   "imports": [
+    "access_levels",
+    "db",
+    "errors",
+    "inbound",
+    "owners",
+    "planner.budget_api",
+    "planner.cancel_issues",
+    "planner.goal_changes",
+    "planner.goal_changes_apply",
+    "planner.goal_edits",
+    "planner.issue_repo",
+    "planner.link_changes",
+    "planner.membership",
+    "planner.muxxy_devs",
+    "planner.plan_review",
+    "planner.self_healing",
+    "planner.store",
+    "planner.sweep",
+    "planner.tracker_progress",
+    "run_service.provenance",
+    "spoken",
+    "stop_steps.stops",
+    "supervisor.pulls",
+    "work"
+   ]
+  },
+  "planner.goal_standing": {
+   "name": "goal_standing",
+   "package": "planner",
+   "lines": 217,
+   "imports": [
+    "outside",
+    "planner.actions",
+    "planner.needs",
+    "said",
+    "supervisor.goals"
+   ]
+  },
+  "planner.goal_types": {
+   "name": "goal_types",
+   "package": "planner",
+   "lines": 623,
+   "imports": [
+    "config.advanced",
+    "db",
+    "errors",
+    "fallback",
+    "health.settings",
+    "owners",
+    "planner.goal_moves",
+    "planner.store",
+    "run_service.paths",
+    "said",
+    "spoken"
+   ]
+  },
+  "planner.goals": {
+   "name": "goals",
+   "package": "planner",
+   "lines": 87,
+   "imports": [
+    "planner.goal_moves",
+    "planner.plans",
+    "planner.start_after",
+    "planner.store"
+   ]
+  },
+  "planner.health_api": {
+   "name": "health_api",
+   "package": "planner",
+   "lines": 396,
+   "imports": [
+    "db",
+    "errors",
+    "health.brief",
+    "health.causes",
+    "health.destination",
+    "health.event_checks",
+    "health.filing",
+    "health.moves",
+    "health.rules",
+    "health.settings",
+    "health.store",
+    "health.summary",
+    "health.verifying",
+    "inbound",
+    "outside",
+    "planner.actions",
+    "planner.aside_api",
+    "planner.self_healing",
+    "tasks.client",
+    "work"
+   ]
+  },
+  "planner.informs": {
+   "name": "informs",
+   "package": "planner",
+   "lines": 332,
+   "imports": [
+    "config.model_alerts",
+    "costs.machine",
+    "db",
+    "display",
+    "events.types",
+    "health.store",
+    "kept",
+    "owners",
+    "planner.actions"
+   ]
+  },
+  "planner.intake": {
+   "name": "intake",
+   "package": "planner",
+   "lines": 238,
+   "imports": [
+    "db",
+    "errors",
+    "planner.goal_types",
+    "planner.person_steps",
+    "planner.plan_holds",
+    "planner.plan_review",
+    "planner.planning",
+    "planner.planning_spend",
+    "planner.plans",
+    "planner.store"
+   ]
+  },
+  "planner.invite_email": {
+   "name": "invite_email",
+   "package": "planner",
+   "lines": 122,
+   "imports": [
+    "errors"
+   ]
+  },
+  "planner.issue_builder": {
+   "name": "issue_builder",
+   "package": "planner",
+   "lines": 923,
+   "imports": [
+    "ai",
+    "errors",
+    "issue_text",
+    "logins",
+    "outbound.credentials",
+    "planner.assignees",
+    "planner.completing",
+    "planner.copies",
+    "planner.filings",
+    "planner.muxxy_devs",
+    "planner.own_edits",
+    "planner.ready",
+    "planner.sizing",
+    "planner.splits",
+    "planner.tracker",
+    "retrying",
+    "run_service.provenance",
+    "run_service.writing",
+    "spend",
+    "trackers.base"
+   ]
+  },
+  "planner.issue_finder": {
+   "name": "issue_finder",
+   "package": "planner",
+   "lines": 315,
+   "imports": [
+    "errors",
+    "goal_repos",
+    "passes",
+    "planner.epics",
+    "planner.refs",
+    "planner.store",
+    "trackers.base",
+    "trackers.registry"
+   ]
+  },
+  "planner.issue_fix": {
+   "name": "issue_fix",
+   "package": "planner",
+   "lines": 52,
+   "imports": [
+    "db"
+   ]
+  },
+  "planner.issue_repo": {
+   "name": "issue_repo",
+   "package": "planner",
+   "lines": 175,
+   "imports": [
+    "goal_repos",
+    "planner.link_changes",
+    "planner.person_steps",
+    "planner.plans",
+    "planner.splits",
+    "planner.store"
+   ]
+  },
+  "planner.issue_task": {
+   "name": "issue_task",
+   "package": "planner",
+   "lines": 68,
+   "imports": [
+    "outside",
+    "planner.copies",
+    "planner.repos",
+    "planner.splits",
+    "planner.tracker"
+   ]
+  },
+  "planner.key_check": {
+   "name": "key_check",
+   "package": "planner",
+   "lines": 62,
+   "imports": [
+    "errors",
+    "remote",
+    "user_keys"
+   ]
+  },
+  "planner.label_watch": {
+   "name": "label_watch",
+   "package": "planner",
+   "lines": 388,
+   "imports": [
+    "config.advanced",
+    "db",
+    "events.client",
+    "github_user",
+    "goal_repos",
+    "owners",
+    "passes",
+    "planner.epics",
+    "planner.link_changes",
+    "planner.muxxy_devs",
+    "planner.planning",
+    "planner.reach",
+    "planner.repo_pick",
+    "planner.repos",
+    "planner.store",
+    "planner.sweep",
+    "planner.tracker",
+    "planner.watch",
+    "said",
+    "trackers.base",
+    "trackers.jira",
+    "trackers.own",
+    "trackers.registry",
+    "work"
+   ]
+  },
+  "planner.later_work": {
+   "name": "later_work",
+   "package": "planner",
+   "lines": 267,
+   "imports": [
+    "config.advanced",
+    "db",
+    "planner.goal_moves",
+    "planner.goal_types",
+    "planner.plan_review",
+    "planner.planning",
+    "planner.plans",
+    "planner.store",
+    "prompts"
+   ]
+  },
+  "planner.left_out": {
+   "name": "left_out",
+   "package": "planner",
+   "lines": 74,
+   "imports": [
+    "planner.plans",
+    "planner.splits",
+    "run_service.provenance",
+    "trackers.base"
+   ]
+  },
+  "planner.lessons": {
+   "name": "lessons",
+   "package": "planner",
+   "lines": 502,
+   "imports": [
+    "acting",
+    "ai",
+    "config.ai_models",
+    "config.skills",
+    "db",
+    "errors",
+    "outbound.rules",
+    "planner.decisions",
+    "planner.repo_rules",
+    "planner.sizing",
+    "planner.store",
+    "prompts",
+    "tasks.reviews",
+    "work"
+   ]
+  },
+  "planner.lessons_api": {
+   "name": "lessons_api",
+   "package": "planner",
+   "lines": 72,
+   "imports": [
+    "inbound",
+    "owners",
+    "planner.decisions",
+    "planner.lessons",
+    "planner.repo_rules",
+    "spoken"
+   ]
+  },
+  "planner.link_changes": {
+   "name": "link_changes",
+   "package": "planner",
+   "lines": 100,
+   "imports": [
+    "events.client",
+    "planner.plan_holds"
+   ]
+  },
+  "planner.membership": {
+   "name": "membership",
+   "package": "planner",
+   "lines": 124,
+   "imports": [
+    "db",
+    "errors",
+    "events.client",
+    "inbound",
+    "planner.planning",
+    "planner.store",
+    "shown",
+    "stop_steps.stops",
+    "tasks.client",
+    "work"
+   ]
+  },
+  "planner.merge_checks": {
+   "name": "merge_checks",
+   "package": "planner",
+   "lines": 30,
+   "imports": []
+  },
+  "planner.milestones": {
+   "name": "milestones",
+   "package": "planner",
+   "lines": 153,
+   "imports": [
+    "db",
+    "owners",
+    "planner.notices",
+    "planner.store",
+    "tasks.client"
+   ]
+  },
+  "planner.muxxy_devs": {
+   "name": "muxxy_devs",
+   "package": "planner",
+   "lines": 585,
+   "imports": [
+    "access_levels",
+    "auth",
+    "db",
+    "environment",
+    "errors",
+    "health.settings",
+    "logins",
+    "owners",
+    "planner.tracker",
+    "planner.users",
+    "trackers.base",
+    "trackers.own",
+    "work"
+   ]
+  },
+  "planner.naming": {
+   "name": "naming",
+   "package": "planner",
+   "lines": 156,
+   "imports": [
+    "ai",
+    "errors",
+    "outbound.rules",
+    "owners",
+    "planner.updates",
+    "prompts",
+    "spend",
+    "tasks.store",
+    "user_keys",
+    "work"
+   ]
+  },
+  "planner.narratives": {
+   "name": "narratives",
+   "package": "planner",
+   "lines": 528,
+   "imports": [
+    "config.advanced",
+    "config.ai_models",
+    "db",
+    "display",
+    "errors",
+    "events.client",
+    "inbound",
+    "owners",
+    "passes",
+    "planner.assignees",
+    "planner.drafting",
+    "planner.overview",
+    "planner.planning",
+    "planner.plans",
+    "planner.store",
+    "planner.updates",
+    "planner.voice",
+    "prompts",
+    "spend",
+    "supervisor.ledger",
+    "work"
+   ]
+  },
+  "planner.needs": {
+   "name": "needs",
+   "package": "planner",
+   "lines": 889,
+   "imports": [
+    "access_levels",
+    "acting",
+    "config.model_alerts",
+    "costs.autoscale",
+    "db",
+    "github_app",
+    "github_user",
+    "health.destination",
+    "health.filing",
+    "health.settings",
+    "health.store",
+    "kept",
+    "outside",
+    "owners",
+    "planner.actions",
+    "planner.base_fix",
+    "planner.budget",
+    "planner.check_limits",
+    "planner.filings",
+    "planner.github_api",
+    "planner.goal_moves",
+    "planner.informs",
+    "planner.membership",
+    "planner.plan_pass",
+    "planner.plan_questions",
+    "planner.plan_review",
+    "planner.planning",
+    "planner.plans",
+    "planner.stages",
+    "planner.start_after",
+    "planner.store",
+    "planner.suggestions",
+    "planner.users",
+    "planner.yolo",
+    "run_service.base_repair",
+    "said",
+    "shown",
+    "supervisor.failures",
+    "supervisor.rules",
+    "work"
+   ]
+  },
+  "planner.next_steps": {
+   "name": "next_steps",
+   "package": "planner",
+   "lines": 450,
+   "imports": [
+    "db",
+    "display",
+    "errors",
+    "events.client",
+    "goal_repos",
+    "owners",
+    "planner.goal_types",
+    "planner.narratives",
+    "planner.overview",
+    "planner.plan_api",
+    "planner.specs",
+    "planner.started_items",
+    "planner.store",
+    "planner.updates",
+    "planner.whats_left",
+    "prompts",
+    "said",
+    "spend"
+   ]
+  },
+  "planner.notices": {
+   "name": "notices",
+   "package": "planner",
+   "lines": 186,
+   "imports": [
+    "db",
+    "said",
+    "spoken",
+    "work"
+   ]
+  },
+  "planner.outside_api": {
+   "name": "outside_api",
+   "package": "planner",
+   "lines": 92,
+   "imports": [
+    "db",
+    "outside",
+    "planner.needs",
+    "planner.store",
+    "run_service.base_repair",
+    "shown",
+    "supervisor.failures"
+   ]
+  },
+  "planner.overview": {
+   "name": "overview",
+   "package": "planner",
+   "lines": 1390,
+   "imports": [
+    "access_levels",
+    "ai",
+    "config.advanced",
+    "config.ai_models",
+    "db",
+    "display",
+    "errors",
+    "events.pages",
+    "inbound",
+    "outbound.rules",
+    "owners",
+    "planner.actions",
+    "planner.board",
+    "planner.drafting",
+    "planner.membership",
+    "planner.needs",
+    "planner.planning",
+    "planner.store",
+    "planner.updates",
+    "planner.users",
+    "planner.voice",
+    "prompts",
+    "run_service.writing",
+    "said",
+    "shown",
+    "spend",
+    "supervisor.ledger",
+    "work"
+   ]
+  },
+  "planner.own_edits": {
+   "name": "own_edits",
+   "package": "planner",
+   "lines": 159,
+   "imports": [
+    "db",
+    "errors",
+    "planner.copies",
+    "tasks.rows",
+    "trackers.base"
+   ]
+  },
+  "planner.person_hold_api": {
+   "name": "person_hold_api",
+   "package": "planner",
+   "lines": 176,
+   "imports": [
+    "access_levels",
+    "db",
+    "errors",
+    "planner.goal_changes",
+    "planner.goal_moves",
+    "planner.goal_types",
+    "planner.issue_repo",
+    "planner.link_changes",
+    "planner.person_steps",
+    "planner.plan_holds",
+    "planner.plan_pass",
+    "planner.plans",
+    "planner.splits",
+    "planner.store",
+    "spoken"
+   ]
+  },
+  "planner.person_steps": {
+   "name": "person_steps",
+   "package": "planner",
+   "lines": 54,
+   "imports": [
+    "problems",
+    "run_service.shared",
+    "said"
+   ]
+  },
+  "planner.pickup_api": {
+   "name": "pickup_api",
+   "package": "planner",
+   "lines": 34,
+   "imports": [
+    "planner.ready"
+   ]
+  },
+  "planner.plan_api": {
+   "name": "plan_api",
+   "package": "planner",
+   "lines": 933,
+   "imports": [
+    "access_levels",
+    "config.advanced",
+    "config.store",
+    "db",
+    "errors",
+    "inbound",
+    "overrides",
+    "owners",
+    "passes",
+    "planner.actions",
+    "planner.base_fix",
+    "planner.enrich",
+    "planner.fix_issue",
+    "planner.goal_changes",
+    "planner.goal_changes_apply",
+    "planner.goal_moves",
+    "planner.goal_types",
+    "planner.intake",
+    "planner.plan_holds",
+    "planner.plan_pass",
+    "planner.plan_questions",
+    "planner.plan_review",
+    "planner.plan_steps",
+    "planner.plan_view",
+    "planner.plan_waits",
+    "planner.planning",
+    "planner.planning_spend",
+    "planner.plans",
+    "planner.ready",
+    "planner.review_run",
+    "planner.sound",
+    "planner.specs",
+    "planner.store",
+    "planner.suggestions",
+    "planner.sweep",
+    "planner.yolo",
+    "said",
+    "trackers.own",
+    "work"
+   ]
+  },
+  "planner.plan_holds": {
+   "name": "plan_holds",
+   "package": "planner",
+   "lines": 373,
+   "imports": [
+    "db",
+    "planner.copies",
+    "planner.goal_types",
+    "planner.intake",
+    "planner.link_changes",
+    "planner.planning",
+    "planner.plans",
+    "planner.sound",
+    "planner.split_rule",
+    "planner.splits",
+    "planner.store",
+    "planner.tracker",
+    "planner.yolo",
+    "said"
+   ]
+  },
+  "planner.plan_pass": {
+   "name": "plan_pass",
+   "package": "planner",
+   "lines": 105,
+   "imports": [
+    "db",
+    "health.goals",
+    "planner.intake",
+    "planner.plan_review",
+    "planner.plans",
+    "planner.ready",
+    "planner.review_run",
+    "work"
+   ]
+  },
+  "planner.plan_questions": {
+   "name": "plan_questions",
+   "package": "planner",
+   "lines": 181,
+   "imports": [
+    "display",
+    "planner.intake",
+    "planner.plan_pass",
+    "planner.plan_waits",
+    "planner.plans"
+   ]
+  },
+  "planner.plan_review": {
+   "name": "plan_review",
+   "package": "planner",
+   "lines": 425,
+   "imports": [
+    "config.advanced",
+    "db",
+    "planner.plan_pass",
+    "planner.planning",
+    "planner.planning_spend",
+    "planner.plans",
+    "planner.review_run",
+    "planner.specs",
+    "planner.tracker",
+    "prompts",
+    "said",
+    "tasks.kinds"
+   ]
+  },
+  "planner.plan_steps": {
+   "name": "plan_steps",
+   "package": "planner",
+   "lines": 67,
+   "imports": [
+    "planner.document_fix",
+    "planner.goal_types",
+    "planner.stages"
+   ]
+  },
+  "planner.plan_view": {
+   "name": "plan_view",
+   "package": "planner",
+   "lines": 205,
+   "imports": [
+    "planner.plan_pass",
+    "planner.plan_waits",
+    "planner.plans"
+   ]
+  },
+  "planner.plan_waits": {
+   "name": "plan_waits",
+   "package": "planner",
+   "lines": 494,
+   "imports": [
+    "db",
+    "errors",
+    "events.client",
+    "planner.epics",
+    "planner.planning",
+    "planner.plans",
+    "planner.refs",
+    "planner.review_run",
+    "planner.store",
+    "planner.sweep",
+    "planner.take_back",
+    "planner.tracker",
+    "planner.yolo",
+    "trackers.base"
+   ]
+  },
+  "planner.planning": {
+   "name": "planning",
+   "package": "planner",
+   "lines": 1519,
+   "imports": [
+    "config.kinds",
+    "config.store",
+    "db",
+    "errors",
+    "events.client",
+    "goal_repos",
+    "health.store",
+    "overrides",
+    "planner.branch_checks",
+    "planner.document_review",
+    "planner.draft_sizes",
+    "planner.drafting",
+    "planner.epics",
+    "planner.follow_on",
+    "planner.goal_changes",
+    "planner.intake",
+    "planner.issue_builder",
+    "planner.issue_repo",
+    "planner.later_work",
+    "planner.left_out",
+    "planner.link_changes",
+    "planner.membership",
+    "planner.person_steps",
+    "planner.plan_holds",
+    "planner.plan_pass",
+    "planner.planning_spend",
+    "planner.plans",
+    "planner.ready",
+    "planner.self_healing",
+    "planner.specs",
+    "planner.split_rule",
+    "planner.splits",
+    "planner.store",
+    "planner.stuck_causes",
+    "planner.tracker",
+    "planner.voice",
+    "prompts",
+    "run_service.activities",
+    "run_service.own_checks",
+    "run_service.writing",
+    "shown",
+    "supervisor.failures",
+    "tasks.client",
+    "trackers.base"
+   ]
+  },
+  "planner.planning_spend": {
+   "name": "planning_spend",
+   "package": "planner",
+   "lines": 211,
+   "imports": [
+    "display",
+    "events.pages"
+   ]
+  },
+  "planner.plans": {
+   "name": "plans",
+   "package": "planner",
+   "lines": 1345,
+   "imports": [
+    "call_provenance",
+    "issue_text",
+    "planner.person_steps",
+    "planner.split_rule",
+    "trackers.refs",
+    "trackers.registry"
+   ]
+  },
+  "planner.progress": {
+   "name": "progress",
+   "package": "planner",
+   "lines": 198,
+   "imports": [
+    "planner.actions",
+    "planner.ready",
+    "planner.splits",
+    "supervisor.explain",
+    "supervisor.pulls"
+   ]
+  },
+  "planner.public_pages": {
+   "name": "public_pages",
+   "package": "planner",
+   "lines": 271,
+   "imports": [
+    "errors"
+   ]
+  },
+  "planner.pull_request_goal": {
+   "name": "pull_request_goal",
+   "package": "planner",
+   "lines": 295,
+   "imports": [
+    "db",
+    "errors",
+    "local_repos",
+    "owners",
+    "planner.goal_types",
+    "planner.muxxy_devs",
+    "planner.plans",
+    "planner.store",
+    "spoken",
+    "tasks.kinds",
+    "work"
+   ]
+  },
+  "planner.reach": {
+   "name": "reach",
+   "package": "planner",
+   "lines": 271,
+   "imports": [
+    "acting",
+    "fallback",
+    "github_user",
+    "owners",
+    "passes",
+    "planner.dev_repo",
+    "planner.github_api",
+    "planner.muxxy_devs"
+   ]
+  },
+  "planner.ready": {
+   "name": "ready",
+   "package": "planner",
+   "lines": 266,
+   "imports": [
+    "db",
+    "events.client",
+    "goal_repos",
+    "issue_text",
+    "planner.filings",
+    "planner.link_changes",
+    "planner.sizing",
+    "planner.store",
+    "planner.tracker",
+    "planner.yolo",
+    "trackers.base"
+   ]
+  },
+  "planner.ready_api": {
+   "name": "ready_api",
+   "package": "planner",
+   "lines": 113,
+   "imports": [
+    "access_levels",
+    "db",
+    "errors",
+    "passes",
+    "planner.plan_pass",
+    "planner.ready",
+    "planner.store",
+    "planner.sweep",
+    "trackers.base"
+   ]
+  },
+  "planner.recent_repos": {
+   "name": "recent_repos",
+   "package": "planner",
+   "lines": 42,
+   "imports": [
+    "db",
+    "owners",
+    "tasks.rows"
+   ]
+  },
+  "planner.refresh": {
+   "name": "refresh",
+   "package": "planner",
+   "lines": 287,
+   "imports": [
+    "db",
+    "errors",
+    "events.client",
+    "inbound",
+    "owners",
+    "planner.filings",
+    "planner.goal_moves",
+    "planner.issue_task",
+    "planner.muxxy_devs",
+    "planner.own_edits",
+    "planner.ready",
+    "planner.store",
+    "planner.sweep",
+    "planner.tracker",
+    "spoken",
+    "stop_steps.checked",
+    "tasks.client",
+    "tasks.kinds",
+    "trackers.base",
+    "work"
+   ]
+  },
+  "planner.refs": {
+   "name": "refs",
+   "package": "planner",
+   "lines": 77,
+   "imports": [
+    "trackers.base",
+    "trackers.github",
+    "trackers.registry"
+   ]
+  },
+  "planner.repo_access": {
+   "name": "repo_access",
+   "package": "planner",
+   "lines": 70,
+   "imports": [
+    "acting",
+    "errors",
+    "inbound",
+    "owners",
+    "planner.muxxy_devs",
+    "planner.reach",
+    "planner.repos"
+   ]
+  },
+  "planner.repo_health": {
+   "name": "repo_health",
+   "package": "planner",
+   "lines": 429,
+   "imports": [
+    "acting",
+    "db",
+    "kept",
+    "owners",
+    "planner.base_fix",
+    "planner.goal_standing",
+    "planner.goal_types",
+    "planner.membership",
+    "planner.reach",
+    "planner.repos",
+    "planner.store",
+    "run_service.base_repair",
+    "said",
+    "shown",
+    "work"
+   ]
+  },
+  "planner.repo_pick": {
+   "name": "repo_pick",
+   "package": "planner",
+   "lines": 304,
+   "imports": [
+    "ai",
+    "config.ai_models",
+    "db",
+    "errors",
+    "github_user",
+    "outbound.rules",
+    "owners",
+    "planner.muxxy_devs",
+    "planner.planning",
+    "planner.reach",
+    "planner.specs",
+    "planner.store",
+    "planner.tracker",
+    "prompts",
+    "run_service.paths",
+    "work"
+   ]
+  },
+  "planner.repo_rules": {
+   "name": "repo_rules",
+   "package": "planner",
+   "lines": 230,
+   "imports": []
+  },
+  "planner.repos": {
+   "name": "repos",
+   "package": "planner",
+   "lines": 257,
+   "imports": [
+    "config.advanced",
+    "config.store",
+    "environment",
+    "fallback",
+    "overrides",
+    "planner.themes",
+    "run_service.paths",
+    "run_service.provenance_headers"
+   ]
+  },
+  "planner.restart_checks_api": {
+   "name": "restart_checks_api",
+   "package": "planner",
+   "lines": 127,
+   "imports": [
+    "errors",
+    "outside",
+    "run_service.checks_again",
+    "supervisor.failures",
+    "supervisor.pulls"
+   ]
+  },
+  "planner.review_run": {
+   "name": "review_run",
+   "package": "planner",
+   "lines": 787,
+   "imports": [
+    "config.advanced",
+    "config.skills",
+    "config.store",
+    "db",
+    "errors",
+    "goal_repos",
+    "planner.planning",
+    "planner.planning_spend",
+    "said",
+    "shown"
+   ]
+  },
+  "planner.rows": {
+   "name": "rows",
+   "package": "planner",
+   "lines": 35,
+   "imports": []
+  },
+  "planner.running_time": {
+   "name": "running_time",
+   "package": "planner",
+   "lines": 168,
+   "imports": [
+    "events.pages",
+    "planner.goal_types",
+    "planner.planning_spend"
+   ]
+  },
+  "planner.security_alerts": {
+   "name": "security_alerts",
+   "package": "planner",
+   "lines": 333,
+   "imports": [
+    "db",
+    "errors",
+    "fallback",
+    "planner.filings",
+    "planner.issue_builder",
+    "planner.repos",
+    "planner.themes",
+    "run_service.provenance",
+    "trackers.base"
+   ]
+  },
+  "planner.self_healing": {
+   "name": "self_healing",
+   "package": "planner",
+   "lines": 238,
+   "imports": [
+    "access_levels",
+    "auth",
+    "errors",
+    "health.settings",
+    "owners",
+    "planner.cost_facts",
+    "planner.goal_types",
+    "planner.membership",
+    "planner.planning_spend",
+    "planner.store",
+    "planner.watch",
+    "shown",
+    "spoken",
+    "trackers.registry"
+   ]
+  },
+  "planner.service": {
+   "name": "service",
+   "package": "planner",
+   "lines": 4779,
+   "imports": [
+    "access_levels",
+    "acting",
+    "auth",
+    "charter",
+    "clients",
+    "config.advanced",
+    "config.api",
+    "config.catalog",
+    "config.kinds",
+    "config.programs",
+    "config.store",
+    "console_links",
+    "costs.api",
+    "costs.autoscale",
+    "db",
+    "environment",
+    "errors",
+    "events.announced",
+    "events.following",
+    "events.pages",
+    "fallback",
+    "github_app",
+    "github_user",
+    "health.assess",
+    "health.checks",
+    "health.filing",
+    "health.goals",
+    "health.rules",
+    "health.settings",
+    "health.store",
+    "health.summary",
+    "inbound",
+    "kept",
+    "outbound.rules",
+    "outside",
+    "overrides",
+    "owners",
+    "passes",
+    "planner.actions",
+    "planner.activity",
+    "planner.acts_as_api",
+    "planner.aside",
+    "planner.aside_api",
+    "planner.assignees",
+    "planner.auto_split",
+    "planner.base_fix",
+    "planner.board",
+    "planner.branch_checks",
+    "planner.budget_api",
+    "planner.cancel_issues",
+    "planner.cancel_tasks_api",
+    "planner.check_limits",
+    "planner.close_removed",
+    "planner.completing",
+    "planner.cost_facts",
+    "planner.decisions_api",
+    "planner.document_flow",
+    "planner.document_improve",
+    "planner.document_lives",
+    "planner.document_review",
+    "planner.drafting",
+    "planner.epics",
+    "planner.filings",
+    "planner.first_changes",
+    "planner.follow_on",
+    "planner.follow_ups",
+    "planner.former_devs",
+    "planner.gateway_version_api",
+    "planner.github_api",
+    "planner.goal_activity",
+    "planner.goal_changes",
+    "planner.goal_changes_apply",
+    "planner.goal_cleanup",
+    "planner.goal_costs",
+    "planner.goal_edits",
+    "planner.goal_moves",
+    "planner.goal_save",
+    "planner.goal_standing",
+    "planner.goal_types",
+    "planner.goals",
+    "planner.health_api",
+    "planner.intake",
+    "planner.invite_email",
+    "planner.issue_finder",
+    "planner.issue_repo",
+    "planner.label_watch",
+    "planner.later_work",
+    "planner.lessons",
+    "planner.lessons_api",
+    "planner.link_changes",
+    "planner.membership",
+    "planner.merge_checks",
+    "planner.milestones",
+    "planner.muxxy_devs",
+    "planner.naming",
+    "planner.narratives",
+    "planner.needs",
+    "planner.next_steps",
+    "planner.notices",
+    "planner.outside_api",
+    "planner.overview",
+    "planner.person_hold_api",
+    "planner.person_steps",
+    "planner.pickup_api",
+    "planner.plan_api",
+    "planner.plan_pass",
+    "planner.plan_review",
+    "planner.plan_waits",
+    "planner.planning",
+    "planner.planning_spend",
+    "planner.plans",
+    "planner.progress",
+    "planner.public_pages",
+    "planner.pull_request_goal",
+    "planner.reach",
+    "planner.ready",
+    "planner.ready_api",
+    "planner.recent_repos",
+    "planner.refresh",
+    "planner.refs",
+    "planner.repo_access",
+    "planner.repo_health",
+    "planner.repo_pick",
+    "planner.repos",
+    "planner.restart_checks_api",
+    "planner.review_run",
+    "planner.running_time",
+    "planner.security_alerts",
+    "planner.self_healing",
+    "planner.settings",
+    "planner.shipped",
+    "planner.similar_goals",
+    "planner.sizing",
+    "planner.sizing_api",
+    "planner.spec_draft",
+    "planner.spec_files",
+    "planner.specs",
+    "planner.speech_api",
+    "planner.split_rule",
+    "planner.splits",
+    "planner.stage_deps",
+    "planner.stages",
+    "planner.start_after",
+    "planner.start_items",
+    "planner.store",
+    "planner.stuck_follow_ups",
+    "planner.suggestions",
+    "planner.sweep",
+    "planner.sysadmin",
+    "planner.take_back",
+    "planner.talk",
+    "planner.talk_api",
+    "planner.talk_tools",
+    "planner.themes",
+    "planner.tracker",
+    "planner.trust_api",
+    "planner.unstick_api",
+    "planner.updates",
+    "planner.user_keys_api",
+    "planner.users",
+    "planner.voice",
+    "planner.wakes",
+    "planner.watch",
+    "planner.yolo",
+    "prompts",
+    "retrying",
+    "run_service.base_failures",
+    "run_service.provenance",
+    "said",
+    "sorting",
+    "spend",
+    "spoken",
+    "supervisor.explain",
+    "supervisor.failures",
+    "supervisor.ledger",
+    "supervisor.loop",
+    "supervisor.pulls",
+    "supervisor.rules",
+    "tasks.client",
+    "tasks.kinds",
+    "tasks.spend",
+    "trackers.accounts",
+    "trackers.base",
+    "trackers.jira",
+    "trackers.registry",
+    "user_keys",
+    "work"
+   ]
+  },
+  "planner.settings": {
+   "name": "settings",
+   "package": "planner",
+   "lines": 111,
+   "imports": []
+  },
+  "planner.shipped": {
+   "name": "shipped",
+   "package": "planner",
+   "lines": 177,
+   "imports": [
+    "acting",
+    "errors",
+    "events.client",
+    "local_repos",
+    "tasks.client",
+    "work"
+   ]
+  },
+  "planner.similar_goals": {
+   "name": "similar_goals",
+   "package": "planner",
+   "lines": 277,
+   "imports": [
+    "access_levels",
+    "ai",
+    "config.kinds",
+    "db",
+    "errors",
+    "owners",
+    "planner.goal_types",
+    "planner.planning",
+    "planner.store",
+    "work"
+   ]
+  },
+  "planner.sizing": {
+   "name": "sizing",
+   "package": "planner",
+   "lines": 414,
+   "imports": [
+    "ai",
+    "charter",
+    "config.ai_models",
+    "db",
+    "errors",
+    "events.client",
+    "issue_text",
+    "outbound.rules",
+    "planner.copies",
+    "planner.link_changes",
+    "planner.split_rule",
+    "planner.store",
+    "planner.tracker",
+    "prompts",
+    "retrying",
+    "run_service.paths",
+    "spend",
+    "work"
+   ]
+  },
+  "planner.sizing_api": {
+   "name": "sizing_api",
+   "package": "planner",
+   "lines": 228,
+   "imports": [
+    "access_levels",
+    "db",
+    "errors",
+    "inbound",
+    "passes",
+    "planner.actions",
+    "planner.auto_split",
+    "planner.copies",
+    "planner.fix_issue",
+    "planner.link_changes",
+    "planner.ready",
+    "planner.sizing",
+    "planner.split_issue",
+    "planner.splits",
+    "planner.store",
+    "planner.sweep",
+    "planner.undo_split",
+    "spend",
+    "supervisor.failures"
+   ]
+  },
+  "planner.sound": {
+   "name": "sound",
+   "package": "planner",
+   "lines": 139,
+   "imports": [
+    "planner.plans",
+    "planner.split_rule",
+    "planner.splits",
+    "said"
+   ]
+  },
+  "planner.spec_draft": {
+   "name": "spec_draft",
+   "package": "planner",
+   "lines": 171,
+   "imports": [
+    "errors",
+    "goal_repos",
+    "planner.drafting",
+    "planner.enrich",
+    "planner.spec_files",
+    "planner.specs",
+    "prompts",
+    "spoken",
+    "work"
+   ]
+  },
+  "planner.spec_files": {
+   "name": "spec_files",
+   "package": "planner",
+   "lines": 157,
+   "imports": [
+    "display",
+    "errors",
+    "local_repos",
+    "planner.document_lives",
+    "planner.specs"
+   ]
+  },
+  "planner.specs": {
+   "name": "specs",
+   "package": "planner",
+   "lines": 232,
+   "imports": [
+    "db",
+    "errors",
+    "planner.goal_types",
+    "planner.tracker",
+    "prompts"
+   ]
+  },
+  "planner.speech_api": {
+   "name": "speech_api",
+   "package": "planner",
+   "lines": 136,
+   "imports": [
+    "ai",
+    "environment",
+    "errors",
+    "inbound",
+    "remote",
+    "retrying",
+    "said",
+    "user_keys",
+    "work"
+   ]
+  },
+  "planner.split_issue": {
+   "name": "split_issue",
+   "package": "planner",
+   "lines": 199,
+   "imports": [
+    "db",
+    "errors",
+    "planner.assignees",
+    "planner.issue_builder",
+    "planner.link_changes",
+    "planner.splits",
+    "planner.store",
+    "planner.sweep",
+    "tasks.client",
+    "trackers.base"
+   ]
+  },
+  "planner.split_rule": {
+   "name": "split_rule",
+   "package": "planner",
+   "lines": 51,
+   "imports": [
+    "config.advanced",
+    "prompts"
+   ]
+  },
+  "planner.splits": {
+   "name": "splits",
+   "package": "planner",
+   "lines": 565,
+   "imports": [
+    "ai",
+    "charter",
+    "config.ai_models",
+    "errors",
+    "issue_text",
+    "outbound.rules",
+    "planner.assignees",
+    "planner.board",
+    "planner.closing",
+    "planner.own_edits",
+    "planner.split_rule",
+    "planner.updates",
+    "prompts",
+    "run_service.provenance",
+    "scheduler.admission",
+    "shown",
+    "supervisor.failures",
+    "trackers.base",
+    "work"
+   ]
+  },
+  "planner.stage_deps": {
+   "name": "stage_deps",
+   "package": "planner",
+   "lines": 24,
+   "imports": [
+    "planner.store"
+   ]
+  },
+  "planner.stages": {
+   "name": "stages",
+   "package": "planner",
+   "lines": 293,
+   "imports": [
+    "db",
+    "planner.actions",
+    "planner.document_fix",
+    "planner.document_flow",
+    "planner.document_improve",
+    "planner.document_review",
+    "planner.goal_standing",
+    "planner.goal_types",
+    "planner.plan_review",
+    "planner.plans",
+    "planner.specs",
+    "planner.stage_deps",
+    "planner.store",
+    "planner.yolo",
+    "said"
+   ]
+  },
+  "planner.start_after": {
+   "name": "start_after",
+   "package": "planner",
+   "lines": 166,
+   "imports": [
+    "planner.specs",
+    "planner.store"
+   ]
+  },
+  "planner.start_items": {
+   "name": "start_items",
+   "package": "planner",
+   "lines": 257,
+   "imports": [
+    "access_levels",
+    "errors",
+    "planner.goal_types",
+    "planner.next_steps",
+    "planner.started_items",
+    "planner.store",
+    "planner.whats_left",
+    "spoken",
+    "trackers.registry"
+   ]
+  },
+  "planner.started_items": {
+   "name": "started_items",
+   "package": "planner",
+   "lines": 115,
+   "imports": [
+    "db",
+    "errors",
+    "planner.goal_types",
+    "planner.store"
+   ]
+  },
+  "planner.store": {
+   "name": "store",
+   "package": "planner",
+   "lines": 2011,
+   "imports": [
+    "access_levels",
+    "auth",
+    "config.advanced",
+    "config.store",
+    "db",
+    "display",
+    "errors",
+    "goal_repos",
+    "owners",
+    "planner.budget",
+    "planner.goal_types",
+    "planner.link_changes",
+    "planner.muxxy_devs",
+    "planner.pull_request_goal",
+    "sorting",
+    "work"
+   ]
+  },
+  "planner.stuck_causes": {
+   "name": "stuck_causes",
+   "package": "planner",
+   "lines": 56,
+   "imports": [
+    "db",
+    "planner.tracker",
+    "prompts",
+    "supervisor.rules",
+    "supervisor.standing",
+    "tasks.rows"
+   ]
+  },
+  "planner.stuck_follow_ups": {
+   "name": "stuck_follow_ups",
+   "package": "planner",
+   "lines": 172,
+   "imports": [
+    "db",
+    "errors",
+    "inbound",
+    "planner.filings",
+    "planner.store",
+    "spoken",
+    "trackers.base"
+   ]
+  },
+  "planner.suggestions": {
+   "name": "suggestions",
+   "package": "planner",
+   "lines": 523,
+   "imports": [
+    "ai",
+    "charter",
+    "config.ai_models",
+    "db",
+    "errors",
+    "outbound.rules",
+    "planner.plan_pass",
+    "planner.planning",
+    "planner.plans",
+    "planner.split_rule",
+    "planner.updates",
+    "planner.voice",
+    "prompts",
+    "spend",
+    "work"
+   ]
+  },
+  "planner.sweep": {
+   "name": "sweep",
+   "package": "planner",
+   "lines": 1969,
+   "imports": [
+    "acting",
+    "config.store",
+    "db",
+    "errors",
+    "events.client",
+    "goal_repos",
+    "health.store",
+    "planner.aside",
+    "planner.budget_api",
+    "planner.copies",
+    "planner.cost_facts",
+    "planner.covered",
+    "planner.document_fix",
+    "planner.epics",
+    "planner.filings",
+    "planner.follow_ups",
+    "planner.goal_moves",
+    "planner.goal_types",
+    "planner.intake",
+    "planner.issue_builder",
+    "planner.issue_repo",
+    "planner.issue_task",
+    "planner.later_work",
+    "planner.link_changes",
+    "planner.membership",
+    "planner.muxxy_devs",
+    "planner.own_edits",
+    "planner.person_steps",
+    "planner.plan_holds",
+    "planner.pull_request_goal",
+    "planner.ready",
+    "planner.refresh",
+    "planner.sizing",
+    "planner.splits",
+    "planner.store",
+    "planner.taking_in",
+    "planner.tracker",
+    "planner.tracker_progress",
+    "planner.tracker_replies",
+    "planner.watch",
+    "remote",
+    "run_service.base_activities",
+    "run_service.base_failures",
+    "run_service.events",
+    "scheduler.admission",
+    "shown",
+    "stop_steps.checked",
+    "stop_steps.stops",
+    "supervisor.failures",
+    "supervisor.goals",
+    "supervisor.pulls",
+    "tasks.client",
+    "tasks.kinds",
+    "trackers.base",
+    "trackers.jira",
+    "work"
+   ]
+  },
+  "planner.sysadmin": {
+   "name": "sysadmin",
+   "package": "planner",
+   "lines": 257,
+   "imports": [
+    "access_levels",
+    "config.store",
+    "costs.store",
+    "inbound",
+    "kept",
+    "owners",
+    "planner.activity",
+    "planner.goal_types",
+    "planner.progress",
+    "planner.store",
+    "planner.trust_over_time",
+    "planner.user_activity",
+    "scheduler.slots",
+    "shown",
+    "tasks.rows",
+    "work"
+   ]
+  },
+  "planner.take_back": {
+   "name": "take_back",
+   "package": "planner",
+   "lines": 61,
+   "imports": [
+    "db",
+    "events.client",
+    "planner.link_changes",
+    "planner.ready",
+    "planner.store",
+    "planner.sweep",
+    "work"
+   ]
+  },
+  "planner.taking_in": {
+   "name": "taking_in",
+   "package": "planner",
+   "lines": 410,
+   "imports": [
+    "config.kinds",
+    "db",
+    "display",
+    "planner.assignees",
+    "planner.copies",
+    "planner.filings",
+    "planner.issue_builder",
+    "planner.link_changes",
+    "planner.sizing",
+    "planner.split_issue",
+    "planner.splits",
+    "planner.store",
+    "planner.tracker",
+    "run_service.routing",
+    "said",
+    "supervisor.failures",
+    "supervisor.ledger",
+    "supervisor.too_large",
+    "trackers.base"
+   ]
+  },
+  "planner.talk": {
+   "name": "talk",
+   "package": "planner",
+   "lines": 386,
+   "imports": [
+    "ai",
+    "config.skills",
+    "errors",
+    "inbound",
+    "owners",
+    "passes",
+    "planner.planning",
+    "planner.talk_commands",
+    "planner.talk_lines",
+    "planner.talk_tools",
+    "planner.talk_turns",
+    "planner.voice",
+    "prompts",
+    "talk_frames",
+    "work"
+   ]
+  },
+  "planner.talk_api": {
+   "name": "talk_api",
+   "package": "planner",
+   "lines": 85,
+   "imports": [
+    "ai",
+    "config.ai_models",
+    "inbound",
+    "planner.talk",
+    "planner.talk_lines",
+    "planner.talk_tools",
+    "run_service.routing",
+    "spoken",
+    "user_keys",
+    "work"
+   ]
+  },
+  "planner.talk_commands": {
+   "name": "talk_commands",
+   "package": "planner",
+   "lines": 418,
+   "imports": [
+    "errors",
+    "passes",
+    "planner.talk_tools",
+    "planner.talk_yes",
+    "said"
+   ]
+  },
+  "planner.talk_lines": {
+   "name": "talk_lines",
+   "package": "planner",
+   "lines": 223,
+   "imports": [
+    "db",
+    "passes",
+    "planner.talk_commands",
+    "planner.talk_tools",
+    "said",
+    "work"
+   ]
+  },
+  "planner.talk_tools": {
+   "name": "talk_tools",
+   "package": "planner",
+   "lines": 461,
+   "imports": [
+    "errors",
+    "passes",
+    "planner.goal_moves",
+    "planner.membership",
+    "planner.needs",
+    "said",
+    "shown"
+   ]
+  },
+  "planner.talk_turns": {
+   "name": "talk_turns",
+   "package": "planner",
+   "lines": 49,
+   "imports": []
+  },
+  "planner.talk_yes": {
+   "name": "talk_yes",
+   "package": "planner",
+   "lines": 37,
+   "imports": []
+  },
+  "planner.themes": {
+   "name": "themes",
+   "package": "planner",
+   "lines": 170,
+   "imports": [
+    "config.advanced",
+    "planner.repos",
+    "run_service.paths"
+   ]
+  },
+  "planner.tracker": {
+   "name": "tracker",
+   "package": "planner",
+   "lines": 42,
+   "imports": [
+    "issue_text",
+    "trackers.base",
+    "trackers.github"
+   ]
+  },
+  "planner.tracker_progress": {
+   "name": "tracker_progress",
+   "package": "planner",
+   "lines": 279,
+   "imports": [
+    "db",
+    "planner.assignees",
+    "planner.closing",
+    "planner.own_edits",
+    "planner.store",
+    "run_service.provenance",
+    "run_service.run_provenance",
+    "run_service.shared",
+    "said",
+    "shown",
+    "supervisor.failures",
+    "trackers.base",
+    "trackers.router"
+   ]
+  },
+  "planner.tracker_replies": {
+   "name": "tracker_replies",
+   "package": "planner",
+   "lines": 101,
+   "imports": [
+    "db",
+    "planner.person_steps",
+    "planner.store",
+    "run_service.provenance",
+    "trackers.base"
+   ]
+  },
+  "planner.trust": {
+   "name": "trust",
+   "package": "planner",
+   "lines": 491,
+   "imports": [
+    "access_levels",
+    "config.trust",
+    "db",
+    "errors",
+    "events.client",
+    "planner.notices",
+    "planner.users",
+    "tasks.rows",
+    "work"
+   ]
+  },
+  "planner.trust_api": {
+   "name": "trust_api",
+   "package": "planner",
+   "lines": 206,
+   "imports": [
+    "access_levels",
+    "config.trust",
+    "db",
+    "errors",
+    "inbound",
+    "owners",
+    "planner.change_authors",
+    "planner.tracker",
+    "planner.trust",
+    "planner.users",
+    "spoken"
+   ]
+  },
+  "planner.trust_over_time": {
+   "name": "trust_over_time",
+   "package": "planner",
+   "lines": 60,
+   "imports": [
+    "config.trust",
+    "db",
+    "planner.trust"
+   ]
+  },
+  "planner.undo_split": {
+   "name": "undo_split",
+   "package": "planner",
+   "lines": 203,
+   "imports": [
+    "access_levels",
+    "db",
+    "errors",
+    "inbound",
+    "passes",
+    "planner.closing",
+    "planner.link_changes",
+    "planner.membership",
+    "planner.splits",
+    "planner.store",
+    "planner.sweep",
+    "run_service.provenance",
+    "stop_steps.stops",
+    "trackers.base",
+    "work"
+   ]
+  },
+  "planner.unstick_api": {
+   "name": "unstick_api",
+   "package": "planner",
+   "lines": 145,
+   "imports": [
+    "access_levels",
+    "db",
+    "owners",
+    "planner.membership",
+    "planner.needs",
+    "planner.store",
+    "shown",
+    "supervisor.moves",
+    "supervisor.standing",
+    "tasks.client"
+   ]
+  },
+  "planner.updates": {
+   "name": "updates",
+   "package": "planner",
+   "lines": 815,
+   "imports": [
+    "ai",
+    "config.advanced",
+    "config.ai_models",
+    "db",
+    "errors",
+    "outbound.rules",
+    "planner.actions",
+    "planner.assignees",
+    "planner.base_fix",
+    "planner.board",
+    "planner.document_fix",
+    "planner.document_review",
+    "planner.drafting",
+    "planner.filings",
+    "planner.goal_moves",
+    "planner.goal_types",
+    "planner.left_out",
+    "planner.membership",
+    "planner.needs",
+    "planner.plan_pass",
+    "planner.plan_review",
+    "planner.planning",
+    "planner.plans",
+    "planner.ready",
+    "planner.review_run",
+    "planner.sound",
+    "planner.splits",
+    "planner.stages",
+    "planner.store",
+    "planner.suggestions",
+    "planner.voice",
+    "planner.yolo",
+    "prompts",
+    "run_service.writing",
+    "said",
+    "shown",
+    "spend",
+    "supervisor.failures",
+    "supervisor.ledger",
+    "work"
+   ]
+  },
+  "planner.user_activity": {
+   "name": "user_activity",
+   "package": "planner",
+   "lines": 180,
+   "imports": [
+    "costs.series",
+    "owners",
+    "planner.activity",
+    "planner.goal_types",
+    "planner.progress",
+    "planner.review_run"
+   ]
+  },
+  "planner.user_keys_api": {
+   "name": "user_keys_api",
+   "package": "planner",
+   "lines": 387,
+   "imports": [
+    "config.ai_models",
+    "config.store",
+    "db",
+    "environment",
+    "errors",
+    "inbound",
+    "overrides",
+    "owners",
+    "planner.key_check",
+    "remote",
+    "run_service.routing",
+    "said",
+    "user_keys"
+   ]
+  },
+  "planner.users": {
+   "name": "users",
+   "package": "planner",
+   "lines": 489,
+   "imports": [
+    "db",
+    "errors",
+    "events.client",
+    "owners",
+    "planner.goal_moves",
+    "planner.store",
+    "planner.trust",
+    "planner.trust_api",
+    "user_keys",
+    "work"
+   ]
+  },
+  "planner.voice": {
+   "name": "voice",
+   "package": "planner",
+   "lines": 69,
+   "imports": [
+    "prompts"
+   ]
+  },
+  "planner.wakes": {
+   "name": "wakes",
+   "package": "planner",
+   "lines": 96,
+   "imports": [
+    "passes",
+    "planner.plan_holds"
+   ]
+  },
+  "planner.watch": {
+   "name": "watch",
+   "package": "planner",
+   "lines": 291,
+   "imports": [
+    "access_levels",
+    "config.store",
+    "db",
+    "errors",
+    "owners",
+    "planner.goal_moves",
+    "planner.goal_types",
+    "planner.store",
+    "work"
+   ]
+  },
+  "planner.whats_left": {
+   "name": "whats_left",
+   "package": "planner",
+   "lines": 373,
+   "imports": [
+    "db",
+    "errors",
+    "events.pages",
+    "kept",
+    "planner.cancel_issues",
+    "planner.follow_ups",
+    "planner.goal_moves",
+    "planner.left_out",
+    "planner.plans",
+    "planner.refs",
+    "planner.started_items",
+    "planner.store",
+    "planner.sweep",
+    "said",
+    "trackers.base",
+    "work"
+   ]
+  },
+  "planner.yolo": {
+   "name": "yolo",
+   "package": "planner",
+   "lines": 373,
+   "imports": [
+    "config.kinds",
+    "config.store",
+    "db",
+    "outside",
+    "planner.plan_api",
+    "planner.plan_pass",
+    "planner.wakes",
+    "supervisor.moves"
+   ]
+  },
+  "problems": {
+   "name": "problems",
+   "package": "core",
+   "lines": 526,
+   "imports": [
+    "errors"
+   ]
+  },
+  "prompts": {
+   "name": "prompts",
+   "package": "core",
+   "lines": 203,
+   "imports": [
+    "errors"
+   ]
+  },
+  "remote": {
+   "name": "remote",
+   "package": "core",
+   "lines": 654,
+   "imports": [
+    "errors",
+    "retrying",
+    "said"
+   ]
+  },
+  "retrying": {
+   "name": "retrying",
+   "package": "core",
+   "lines": 293,
+   "imports": [
+    "outside",
+    "user_keys"
+   ]
+  },
+  "row_rules": {
+   "name": "row_rules",
+   "package": "core",
+   "lines": 259,
+   "imports": [
+    "access_levels",
+    "db",
+    "migrations",
+    "owners"
+   ]
+  },
+  "run_service.acting_interceptor": {
+   "name": "acting_interceptor",
+   "package": "run_service",
+   "lines": 37,
+   "imports": [
+    "acting",
+    "run_service.shared",
+    "work"
+   ]
+  },
+  "run_service.activities": {
+   "name": "activities",
+   "package": "run_service",
+   "lines": 4372,
+   "imports": [
+    "call_provenance",
+    "charter",
+    "clients",
+    "config.advanced",
+    "config.kinds",
+    "config.skills",
+    "db",
+    "display",
+    "errors",
+    "events.types",
+    "issue_text",
+    "outbound.rules",
+    "outside",
+    "passes",
+    "planner.repos",
+    "planner.store",
+    "planner.tracker",
+    "prompts",
+    "remote",
+    "run_service.base_activities",
+    "run_service.base_checks",
+    "run_service.base_failures",
+    "run_service.base_repair",
+    "run_service.change_gate",
+    "run_service.chatroom",
+    "run_service.checks_again",
+    "run_service.disk_watch",
+    "run_service.document_fix",
+    "run_service.earlier_rounds",
+    "run_service.events",
+    "run_service.guidance",
+    "run_service.harness_client",
+    "run_service.merge_as",
+    "run_service.merge_credit",
+    "run_service.own_checks",
+    "run_service.owner_route",
+    "run_service.pr_summary",
+    "run_service.prompt_activities",
+    "run_service.provenance",
+    "run_service.provenance_headers",
+    "run_service.repo_holder",
+    "run_service.routing",
+    "run_service.run_files",
+    "run_service.run_grants",
+    "run_service.run_provenance",
+    "run_service.run_server",
+    "run_service.sandbox",
+    "run_service.security_review",
+    "run_service.shared",
+    "run_service.summaries",
+    "run_service.writing",
+    "said",
+    "scheduler.client",
+    "spend",
+    "supervisor.failures",
+    "tasks.client",
+    "tasks.kinds",
+    "tasks.workflow_changes",
+    "user_keys",
+    "work"
+   ]
+  },
+  "run_service.base_activities": {
+   "name": "base_activities",
+   "package": "run_service",
+   "lines": 99,
+   "imports": [
+    "db",
+    "run_service.change_gate",
+    "run_service.provenance",
+    "run_service.shared",
+    "said",
+    "stop_steps.stops"
+   ]
+  },
+  "run_service.base_checks": {
+   "name": "base_checks",
+   "package": "run_service",
+   "lines": 356,
+   "imports": [
+    "db",
+    "fallback",
+    "planner.repos",
+    "planner.store",
+    "prompts",
+    "run_service.activities",
+    "run_service.events",
+    "run_service.sandbox",
+    "run_service.shared",
+    "work"
+   ]
+  },
+  "run_service.base_failures": {
+   "name": "base_failures",
+   "package": "run_service",
+   "lines": 122,
+   "imports": [
+    "supervisor.failures",
+    "supervisor.pulls"
+   ]
+  },
+  "run_service.base_repair": {
+   "name": "base_repair",
+   "package": "run_service",
+   "lines": 508,
+   "imports": [
+    "config.kinds",
+    "db",
+    "errors",
+    "outside",
+    "run_service.checks_again",
+    "run_service.routing",
+    "supervisor.failures"
+   ]
+  },
+  "run_service.budget_activities": {
+   "name": "budget_activities",
+   "package": "run_service",
+   "lines": 173,
+   "imports": [
+    "clients",
+    "run_service.goal_grants",
+    "run_service.task_activities",
+    "tasks.client",
+    "tasks.spend"
+   ]
+  },
+  "run_service.change_facts": {
+   "name": "change_facts",
+   "package": "run_service",
+   "lines": 64,
+   "imports": [
+    "run_service.activities",
+    "run_service.security_review",
+    "tasks.approvals"
+   ]
+  },
+  "run_service.change_gate": {
+   "name": "change_gate",
+   "package": "run_service",
+   "lines": 362,
+   "imports": [
+    "clients",
+    "db",
+    "planner.change_authors",
+    "planner.muxxy_devs",
+    "planner.trust",
+    "planner.users",
+    "run_service.change_facts",
+    "run_service.events",
+    "run_service.shared",
+    "tasks.approvals",
+    "tasks.pushes",
+    "work"
+   ]
+  },
+  "run_service.chatroom": {
+   "name": "chatroom",
+   "package": "run_service",
+   "lines": 68,
+   "imports": [
+    "chatroom.client",
+    "clients",
+    "passes",
+    "run_service.shared",
+    "tasks.kinds"
+   ]
+  },
+  "run_service.checks_again": {
+   "name": "checks_again",
+   "package": "run_service",
+   "lines": 543,
+   "imports": [
+    "db",
+    "run_service.events",
+    "supervisor.failures",
+    "supervisor.ledger",
+    "tasks.store"
+   ]
+  },
+  "run_service.disk_watch": {
+   "name": "disk_watch",
+   "package": "run_service",
+   "lines": 116,
+   "imports": [
+    "config.advanced",
+    "display",
+    "remote",
+    "run_service.run_folders",
+    "run_service.sandbox"
+   ]
+  },
+  "run_service.document_fix": {
+   "name": "document_fix",
+   "package": "run_service",
+   "lines": 124,
+   "imports": [
+    "clients",
+    "db",
+    "planner.document_fix",
+    "run_service.provenance",
+    "run_service.security_review",
+    "tasks.client",
+    "tasks.kinds"
+   ]
+  },
+  "run_service.earlier_rounds": {
+   "name": "earlier_rounds",
+   "package": "run_service",
+   "lines": 208,
+   "imports": [
+    "planner.tracker",
+    "prompts",
+    "run_service.shared",
+    "tasks.reviews"
+   ]
+  },
+  "run_service.egress_check": {
+   "name": "egress_check",
+   "package": "run_service",
+   "lines": 211,
+   "imports": [
+    "environment",
+    "run_service.sandbox"
+   ]
+  },
+  "run_service.errors_interceptor": {
+   "name": "errors_interceptor",
+   "package": "run_service",
+   "lines": 108,
+   "imports": [
+    "errors"
+   ]
+  },
+  "run_service.events": {
+   "name": "events",
+   "package": "run_service",
+   "lines": 107,
+   "imports": [
+    "clients",
+    "events.client"
+   ]
+  },
+  "run_service.fake_gateway": {
+   "name": "fake_gateway",
+   "package": "run_service",
+   "lines": 505,
+   "imports": [
+    "environment"
+   ]
+  },
+  "run_service.goal_grants": {
+   "name": "goal_grants",
+   "package": "run_service",
+   "lines": 60,
+   "imports": [
+    "db"
+   ]
+  },
+  "run_service.guidance": {
+   "name": "guidance",
+   "package": "run_service",
+   "lines": 393,
+   "imports": [
+    "clients",
+    "db",
+    "issue_text",
+    "planner.repo_rules",
+    "prompts",
+    "run_service.events",
+    "run_service.shared",
+    "tasks.store",
+    "work"
+   ]
+  },
+  "run_service.harness_client": {
+   "name": "harness_client",
+   "package": "run_service",
+   "lines": 133,
+   "imports": [
+    "errors",
+    "remote",
+    "run_service.run_server",
+    "run_service.sandbox"
+   ]
+  },
+  "run_service.merge_as": {
+   "name": "merge_as",
+   "package": "run_service",
+   "lines": 104,
+   "imports": [
+    "acting",
+    "planner.muxxy_devs",
+    "run_service.change_gate",
+    "run_service.events",
+    "run_service.provenance",
+    "run_service.shared",
+    "tasks.approvals",
+    "work"
+   ]
+  },
+  "run_service.merge_credit": {
+   "name": "merge_credit",
+   "package": "run_service",
+   "lines": 57,
+   "imports": [
+    "db",
+    "logins",
+    "owners",
+    "planner.change_authors",
+    "planner.github_api",
+    "planner.muxxy_devs",
+    "planner.store",
+    "run_service.provenance",
+    "tasks.rows",
+    "work"
+   ]
+  },
+  "run_service.own_checks": {
+   "name": "own_checks",
+   "package": "run_service",
+   "lines": 89,
+   "imports": [
+    "prompts"
+   ]
+  },
+  "run_service.owner_route": {
+   "name": "owner_route",
+   "package": "run_service",
+   "lines": 113,
+   "imports": [
+    "environment",
+    "errors",
+    "remote",
+    "retrying",
+    "user_keys"
+   ]
+  },
+  "run_service.paths": {
+   "name": "paths",
+   "package": "run_service",
+   "lines": 24,
+   "imports": [
+    "environment"
+   ]
+  },
+  "run_service.pause_activities": {
+   "name": "pause_activities",
+   "package": "run_service",
+   "lines": 94,
+   "imports": [
+    "prompts",
+    "run_service.sandbox",
+    "run_service.shared"
+   ]
+  },
+  "run_service.pr_summary": {
+   "name": "pr_summary",
+   "package": "run_service",
+   "lines": 163,
+   "imports": [
+    "run_service.provenance"
+   ]
+  },
+  "run_service.prompt_activities": {
+   "name": "prompt_activities",
+   "package": "run_service",
+   "lines": 124,
+   "imports": [
+    "run_service.events",
+    "run_service.run_provenance"
+   ]
+  },
+  "run_service.provenance": {
+   "name": "provenance",
+   "package": "run_service",
+   "lines": 226,
+   "imports": [
+    "console_links",
+    "run_service.writing"
+   ]
+  },
+  "run_service.provenance_headers": {
+   "name": "provenance_headers",
+   "package": "run_service",
+   "lines": 283,
+   "imports": [
+    "config.advanced",
+    "planner.repos",
+    "run_service.paths"
+   ]
+  },
+  "run_service.remote_sandbox": {
+   "name": "remote_sandbox",
+   "package": "run_service",
+   "lines": 166,
+   "imports": [
+    "clients",
+    "remote",
+    "run_service.disk_watch",
+    "run_service.run_files",
+    "run_service.sandbox",
+    "run_service.sandbox_agent_client"
+   ]
+  },
+  "run_service.repo_holder": {
+   "name": "repo_holder",
+   "package": "run_service",
+   "lines": 59,
+   "imports": [
+    "db",
+    "errors",
+    "owners",
+    "planner.muxxy_devs",
+    "planner.store",
+    "tasks.store"
+   ]
+  },
+  "run_service.restart_activities": {
+   "name": "restart_activities",
+   "package": "run_service",
+   "lines": 61,
+   "imports": [
+    "run_service.events",
+    "run_service.provenance"
+   ]
+  },
+  "run_service.resume_activities": {
+   "name": "resume_activities",
+   "package": "run_service",
+   "lines": 230,
+   "imports": [
+    "db",
+    "run_service.base_activities",
+    "run_service.events",
+    "run_service.routing",
+    "run_service.shared",
+    "run_service.task_activities",
+    "supervisor.failures",
+    "tasks.approvals",
+    "tasks.client"
+   ]
+  },
+  "run_service.routing": {
+   "name": "routing",
+   "package": "run_service",
+   "lines": 423,
+   "imports": [
+    "config.kinds",
+    "config.store",
+    "environment",
+    "errors",
+    "overrides",
+    "planner.user_keys_api",
+    "run_service.paths",
+    "run_service.shared"
+   ]
+  },
+  "run_service.rows": {
+   "name": "rows",
+   "package": "run_service",
+   "lines": 55,
+   "imports": []
+  },
+  "run_service.run_files": {
+   "name": "run_files",
+   "package": "run_service",
+   "lines": 565,
+   "imports": [
+    "errors",
+    "run_service.disk_watch",
+    "run_service.sandbox"
+   ]
+  },
+  "run_service.run_folders": {
+   "name": "run_folders",
+   "package": "run_service",
+   "lines": 276,
+   "imports": [
+    "config.advanced",
+    "config.kinds",
+    "db",
+    "fallback",
+    "run_service.sandbox",
+    "tasks.store"
+   ]
+  },
+  "run_service.run_grants": {
+   "name": "run_grants",
+   "package": "run_service",
+   "lines": 97,
+   "imports": [
+    "environment",
+    "errors",
+    "remote"
+   ]
+  },
+  "run_service.run_provenance": {
+   "name": "run_provenance",
+   "package": "run_service",
+   "lines": 183,
+   "imports": [
+    "errors"
+   ]
+  },
+  "run_service.run_server": {
+   "name": "run_server",
+   "package": "run_service",
+   "lines": 178,
+   "imports": [
+    "clients",
+    "db",
+    "run_service.sandbox",
+    "run_service.shared"
+   ]
+  },
+  "run_service.sandbox": {
+   "name": "sandbox",
+   "package": "run_service",
+   "lines": 928,
+   "imports": [
+    "capacity",
+    "config.advanced",
+    "display",
+    "environment",
+    "errors",
+    "fallback",
+    "passes",
+    "run_service.disk_watch",
+    "run_service.paths",
+    "run_service.remote_sandbox",
+    "run_service.shared"
+   ]
+  },
+  "run_service.sandbox_agent": {
+   "name": "sandbox_agent",
+   "package": "run_service",
+   "lines": 379,
+   "imports": [
+    "auth",
+    "config.kinds",
+    "costs.machine",
+    "environment",
+    "errors",
+    "inbound",
+    "passes",
+    "run_service.paths",
+    "run_service.run_files",
+    "run_service.run_folders",
+    "run_service.sandbox",
+    "run_service.shared",
+    "said"
+   ]
+  },
+  "run_service.sandbox_agent_client": {
+   "name": "sandbox_agent_client",
+   "package": "run_service",
+   "lines": 89,
+   "imports": [
+    "remote",
+    "retrying"
+   ]
+  },
+  "run_service.security_review": {
+   "name": "security_review",
+   "package": "run_service",
+   "lines": 203,
+   "imports": [
+    "display",
+    "errors",
+    "prompts",
+    "tasks.store",
+    "tasks.workflow_changes"
+   ]
+  },
+  "run_service.shared": {
+   "name": "shared",
+   "package": "run_service",
+   "lines": 963,
+   "imports": [
+    "environment"
+   ]
+  },
+  "run_service.slot_activities": {
+   "name": "slot_activities",
+   "package": "run_service",
+   "lines": 46,
+   "imports": [
+    "clients",
+    "run_service.run_server",
+    "run_service.shared"
+   ]
+  },
+  "run_service.start": {
+   "name": "start",
+   "package": "run_service",
+   "lines": 73,
+   "imports": [
+    "errors",
+    "run_service.sandbox",
+    "run_service.shared",
+    "run_service.workflows"
+   ]
+  },
+  "run_service.starter": {
+   "name": "starter",
+   "package": "run_service",
+   "lines": 257,
+   "imports": [
+    "environment",
+    "passes",
+    "run_service.harness_client",
+    "run_service.sandbox",
+    "run_service.shared",
+    "run_service.workflows"
+   ]
+  },
+  "run_service.summaries": {
+   "name": "summaries",
+   "package": "run_service",
+   "lines": 276,
+   "imports": [
+    "remote",
+    "run_service.pr_summary",
+    "said"
+   ]
+  },
+  "run_service.task_activities": {
+   "name": "task_activities",
+   "package": "run_service",
+   "lines": 466,
+   "imports": [
+    "clients",
+    "config.advanced",
+    "config.store",
+    "db",
+    "events.client",
+    "outside",
+    "remote",
+    "run_service.events",
+    "run_service.goal_grants",
+    "run_service.routing",
+    "run_service.shared",
+    "said",
+    "supervisor.failures",
+    "tasks.client",
+    "tasks.kinds"
+   ]
+  },
+  "run_service.tasks": {
+   "name": "tasks",
+   "package": "run_service",
+   "lines": 184,
+   "imports": [
+    "clients",
+    "errors",
+    "run_service.harness_client",
+    "run_service.run_grants",
+    "run_service.run_server",
+    "run_service.sandbox",
+    "run_service.shared",
+    "run_service.workflows",
+    "tasks.client"
+   ]
+  },
+  "run_service.worker": {
+   "name": "worker",
+   "package": "run_service",
+   "lines": 285,
+   "imports": [
+    "charter",
+    "clients",
+    "config.advanced",
+    "config.skills",
+    "environment",
+    "errors",
+    "fallback",
+    "local_repos",
+    "logs",
+    "outbound.rules",
+    "outside",
+    "passes",
+    "problems",
+    "prompts",
+    "run_service.acting_interceptor",
+    "run_service.activities",
+    "run_service.base_activities",
+    "run_service.base_checks",
+    "run_service.budget_activities",
+    "run_service.change_gate",
+    "run_service.errors_interceptor",
+    "run_service.events",
+    "run_service.pause_activities",
+    "run_service.prompt_activities",
+    "run_service.provenance_headers",
+    "run_service.restart_activities",
+    "run_service.resume_activities",
+    "run_service.routing",
+    "run_service.run_folders",
+    "run_service.shared",
+    "run_service.slot_activities",
+    "run_service.task_activities",
+    "run_service.workflows"
+   ]
+  },
+  "run_service.workflows": {
+   "name": "workflows",
+   "package": "run_service",
+   "lines": 4618,
+   "imports": [
+    "budget_request",
+    "display",
+    "outside",
+    "run_service.activities",
+    "run_service.base_activities",
+    "run_service.base_checks",
+    "run_service.budget_activities",
+    "run_service.change_gate",
+    "run_service.document_fix",
+    "run_service.pause_activities",
+    "run_service.prompt_activities",
+    "run_service.restart_activities",
+    "run_service.resume_activities",
+    "run_service.run_provenance",
+    "run_service.security_review",
+    "run_service.shared",
+    "run_service.slot_activities",
+    "run_service.task_activities",
+    "said",
+    "shown",
+    "supervisor.failures",
+    "supervisor.pulls",
+    "tasks.kinds"
+   ]
+  },
+  "run_service.writing": {
+   "name": "writing",
+   "package": "run_service",
+   "lines": 706,
+   "imports": [
+    "ai",
+    "config.advanced",
+    "config.ai_models",
+    "config.skills",
+    "config.store",
+    "errors",
+    "overrides",
+    "passes",
+    "planner.voice",
+    "prompts",
+    "run_service.paths",
+    "said",
+    "spend",
+    "work"
+   ]
+  },
+  "said": {
+   "name": "said",
+   "package": "core",
+   "lines": 3047,
+   "imports": [
+    "check_endings",
+    "display",
+    "errors",
+    "outside",
+    "planner.person_steps",
+    "planner.plan_holds",
+    "planner.plans",
+    "planner.splits",
+    "planner.voice",
+    "supervisor.explain",
+    "supervisor.failures"
+   ]
+  },
+  "scheduler.admission": {
+   "name": "admission",
+   "package": "scheduler",
+   "lines": 984,
+   "imports": [
+    "db",
+    "display",
+    "errors",
+    "events.client",
+    "local_repos",
+    "outside",
+    "passes",
+    "run_service.goal_grants",
+    "run_service.sandbox",
+    "said",
+    "scheduler.drain",
+    "scheduler.holds",
+    "scheduler.servers",
+    "scheduler.slots",
+    "shown",
+    "supervisor.pulls",
+    "tasks.client",
+    "tasks.kinds",
+    "tasks.spend"
+   ]
+  },
+  "scheduler.client": {
+   "name": "client",
+   "package": "scheduler",
+   "lines": 67,
+   "imports": [
+    "environment",
+    "fallback",
+    "remote",
+    "retrying",
+    "run_service.sandbox",
+    "said"
+   ]
+  },
+  "scheduler.drain": {
+   "name": "drain",
+   "package": "scheduler",
+   "lines": 99,
+   "imports": [
+    "db",
+    "scheduler.admission"
+   ]
+  },
+  "scheduler.holds": {
+   "name": "holds",
+   "package": "scheduler",
+   "lines": 148,
+   "imports": [
+    "db",
+    "said"
+   ]
+  },
+  "scheduler.servers": {
+   "name": "servers",
+   "package": "scheduler",
+   "lines": 640,
+   "imports": [
+    "clients",
+    "config.kinds",
+    "costs.machine",
+    "db",
+    "errors",
+    "outside",
+    "passes",
+    "retrying",
+    "run_service.paths",
+    "run_service.run_folders",
+    "run_service.sandbox",
+    "run_service.shared",
+    "said"
+   ]
+  },
+  "scheduler.service": {
+   "name": "service",
+   "package": "scheduler",
+   "lines": 247,
+   "imports": [
+    "auth",
+    "clients",
+    "db",
+    "errors",
+    "fallback",
+    "inbound",
+    "passes",
+    "run_service.sandbox",
+    "run_service.shared",
+    "run_service.start",
+    "said",
+    "scheduler.admission",
+    "scheduler.client",
+    "scheduler.drain",
+    "scheduler.servers",
+    "scheduler.slots",
+    "spoken"
+   ]
+  },
+  "scheduler.slots": {
+   "name": "slots",
+   "package": "scheduler",
+   "lines": 455,
+   "imports": [
+    "db",
+    "local_repos",
+    "run_service.routing",
+    "run_service.sandbox",
+    "run_service.shared",
+    "run_service.workflows",
+    "scheduler.servers"
+   ]
+  },
+  "shown": {
+   "name": "shown",
+   "package": "core",
+   "lines": 286,
+   "imports": [
+    "planner.store",
+    "supervisor.failures",
+    "supervisor.moves"
+   ]
+  },
+  "signals": {
+   "name": "signals",
+   "package": "core",
+   "lines": 371,
+   "imports": [
+    "errors",
+    "events.announced",
+    "events.types",
+    "health.event_checks",
+    "planner.former_devs",
+    "planner.informs",
+    "planner.notices"
+   ]
+  },
+  "skill_chain": {
+   "name": "skill_chain",
+   "package": "core",
+   "lines": 135,
+   "imports": [
+    "ai",
+    "config.skills",
+    "prompts",
+    "retrying",
+    "work"
+   ]
+  },
+  "smoke": {
+   "name": "smoke",
+   "package": "core",
+   "lines": 150,
+   "imports": [
+    "clients",
+    "config.store",
+    "environment",
+    "local_repos",
+    "scheduler.admission",
+    "scheduler.drain",
+    "shown"
+   ]
+  },
+  "sorting": {
+   "name": "sorting",
+   "package": "core",
+   "lines": 40,
+   "imports": []
+  },
+  "spend": {
+   "name": "spend",
+   "package": "core",
+   "lines": 458,
+   "imports": [
+    "call_provenance",
+    "config.advanced",
+    "db",
+    "display",
+    "errors",
+    "tasks.rows",
+    "work"
+   ]
+  },
+  "spoken": {
+   "name": "spoken",
+   "package": "core",
+   "lines": 252,
+   "imports": [
+    "access_levels",
+    "errors"
+   ]
+  },
+  "stop_steps.checked": {
+   "name": "checked",
+   "package": "stop_steps",
+   "lines": 127,
+   "imports": [
+    "errors",
+    "stop_steps.stops",
+    "tasks.store"
+   ]
+  },
+  "stop_steps.compare": {
+   "name": "compare",
+   "package": "stop_steps",
+   "lines": 273,
+   "imports": [
+    "display",
+    "events.pages",
+    "stop_steps.decide",
+    "stop_steps.facts",
+    "stop_steps.past",
+    "stop_steps.steps",
+    "stop_steps.stops",
+    "stop_steps.table",
+    "supervisor.failures",
+    "tasks.store"
+   ]
+  },
+  "stop_steps.conditions": {
+   "name": "conditions",
+   "package": "stop_steps",
+   "lines": 144,
+   "imports": [
+    "stop_steps.facts",
+    "stop_steps.steps",
+    "stop_steps.stops"
+   ]
+  },
+  "stop_steps.decide": {
+   "name": "decide",
+   "package": "stop_steps",
+   "lines": 543,
+   "imports": [
+    "stop_steps.conditions",
+    "stop_steps.facts",
+    "stop_steps.steps",
+    "stop_steps.stops",
+    "stop_steps.table"
+   ]
+  },
+  "stop_steps.facts": {
+   "name": "facts",
+   "package": "stop_steps",
+   "lines": 1234,
+   "imports": [
+    "acting",
+    "budget_request",
+    "config.advanced",
+    "config.ai_models",
+    "config.store",
+    "db",
+    "errors",
+    "events.pages",
+    "outside",
+    "owners",
+    "planner.github_api",
+    "planner.membership",
+    "planner.muxxy_devs",
+    "planner.splits",
+    "planner.store",
+    "planner.updates",
+    "planner.user_keys_api",
+    "run_service.budget_activities",
+    "run_service.disk_watch",
+    "run_service.goal_grants",
+    "run_service.routing",
+    "run_service.run_folders",
+    "run_service.security_review",
+    "run_service.task_activities",
+    "said",
+    "scheduler.admission",
+    "shown",
+    "stop_steps.conditions",
+    "stop_steps.steps",
+    "stop_steps.stops",
+    "stop_steps.table",
+    "supervisor.failures",
+    "supervisor.first_change",
+    "supervisor.ledger",
+    "supervisor.loop",
+    "supervisor.remedies.drive",
+    "supervisor.rules",
+    "supervisor.standing",
+    "supervisor.too_large",
+    "tasks.approvals",
+    "tasks.kinds",
+    "tasks.service",
+    "tasks.spend",
+    "tasks.store",
+    "work"
+   ]
+  },
+  "stop_steps.noted": {
+   "name": "noted",
+   "package": "stop_steps",
+   "lines": 114,
+   "imports": [
+    "db",
+    "passes",
+    "stop_steps.checked",
+    "stop_steps.decide",
+    "stop_steps.facts",
+    "stop_steps.steps",
+    "stop_steps.stops",
+    "tasks.store",
+    "work"
+   ]
+  },
+  "stop_steps.past": {
+   "name": "past",
+   "package": "stop_steps",
+   "lines": 322,
+   "imports": [
+    "stop_steps.conditions",
+    "stop_steps.decide",
+    "stop_steps.facts",
+    "stop_steps.steps",
+    "stop_steps.stops",
+    "stop_steps.table",
+    "supervisor.failures"
+   ]
+  },
+  "stop_steps.steps": {
+   "name": "steps",
+   "package": "stop_steps",
+   "lines": 115,
+   "imports": []
+  },
+  "stop_steps.stops": {
+   "name": "stops",
+   "package": "stop_steps",
+   "lines": 1147,
+   "imports": [
+    "errors",
+    "events.pages",
+    "problems",
+    "run_service.rows",
+    "stop_steps.conditions",
+    "stop_steps.steps",
+    "stop_steps.table",
+    "supervisor.failures",
+    "supervisor.pulls",
+    "tasks.rows"
+   ]
+  },
+  "stop_steps.table": {
+   "name": "table",
+   "package": "stop_steps",
+   "lines": 299,
+   "imports": [
+    "outside",
+    "stop_steps.conditions",
+    "stop_steps.steps",
+    "stop_steps.stops",
+    "supervisor.failures"
+   ]
+  },
+  "stop_steps.waiting": {
+   "name": "waiting",
+   "package": "stop_steps",
+   "lines": 223,
+   "imports": [
+    "acting",
+    "db",
+    "planner.check_limits",
+    "stop_steps.conditions",
+    "stop_steps.decide",
+    "stop_steps.facts",
+    "stop_steps.table",
+    "supervisor.standing",
+    "work"
+   ]
+  },
+  "supervisor.diagnose": {
+   "name": "diagnose",
+   "package": "supervisor",
+   "lines": 104,
+   "imports": [
+    "ai",
+    "charter",
+    "errors",
+    "outbound.rules",
+    "planner.updates",
+    "prompts",
+    "said",
+    "supervisor.failures",
+    "user_keys",
+    "work"
+   ]
+  },
+  "supervisor.explain": {
+   "name": "explain",
+   "package": "supervisor",
+   "lines": 426,
+   "imports": [
+    "budget_request",
+    "display",
+    "outside",
+    "said",
+    "supervisor.failures",
+    "supervisor.moves"
+   ]
+  },
+  "supervisor.failures": {
+   "name": "failures",
+   "package": "supervisor",
+   "lines": 1315,
+   "imports": [
+    "check_endings",
+    "outside",
+    "planner.muxxy_devs"
+   ]
+  },
+  "supervisor.first_change": {
+   "name": "first_change",
+   "package": "supervisor",
+   "lines": 52,
+   "imports": [
+    "config.kinds",
+    "planner.filings",
+    "planner.goal_types",
+    "run_service.routing",
+    "said",
+    "supervisor.failures",
+    "supervisor.ledger",
+    "tasks.kinds"
+   ]
+  },
+  "supervisor.goals": {
+   "name": "goals",
+   "package": "supervisor",
+   "lines": 23,
+   "imports": []
+  },
+  "supervisor.ledger": {
+   "name": "ledger",
+   "package": "supervisor",
+   "lines": 212,
+   "imports": [
+    "db",
+    "owners",
+    "said",
+    "supervisor.failures"
+   ]
+  },
+  "supervisor.loop": {
+   "name": "loop",
+   "package": "supervisor",
+   "lines": 1815,
+   "imports": [
+    "acting",
+    "config.kinds",
+    "db",
+    "errors",
+    "events.client",
+    "fallback",
+    "health.checks",
+    "outside",
+    "owners",
+    "passes",
+    "planner.check_limits",
+    "planner.cost_facts",
+    "planner.membership",
+    "planner.store",
+    "planner.user_keys_api",
+    "planner.wakes",
+    "remote",
+    "retrying",
+    "run_service.base_failures",
+    "run_service.checks_again",
+    "run_service.routing",
+    "run_service.start",
+    "said",
+    "scheduler.admission",
+    "shown",
+    "spend",
+    "stop_steps.stops",
+    "stop_steps.waiting",
+    "supervisor.diagnose",
+    "supervisor.explain",
+    "supervisor.failures",
+    "supervisor.first_change",
+    "supervisor.ledger",
+    "supervisor.pulls",
+    "supervisor.remedies.drive",
+    "supervisor.remedies.raise_limit",
+    "supervisor.remedies.registry",
+    "supervisor.rules",
+    "supervisor.standing",
+    "supervisor.stops",
+    "supervisor.too_large",
+    "tasks.client",
+    "tasks.kinds",
+    "user_keys",
+    "waits",
+    "work"
+   ]
+  },
+  "supervisor.moves": {
+   "name": "moves",
+   "package": "supervisor",
+   "lines": 494,
+   "imports": [
+    "said",
+    "shown",
+    "supervisor.explain",
+    "supervisor.failures",
+    "supervisor.rules",
+    "tasks.kinds"
+   ]
+  },
+  "supervisor.pulls": {
+   "name": "pulls",
+   "package": "supervisor",
+   "lines": 196,
+   "imports": [
+    "errors",
+    "supervisor.failures",
+    "tasks.kinds"
+   ]
+  },
+  "supervisor.remedies.cancel_for_goal": {
+   "name": "cancel_for_goal",
+   "package": "supervisor",
+   "lines": 15,
+   "imports": []
+  },
+  "supervisor.remedies.drive": {
+   "name": "drive",
+   "package": "supervisor",
+   "lines": 125,
+   "imports": [
+    "config.kinds",
+    "stop_steps.checked",
+    "supervisor.loop",
+    "supervisor.rules",
+    "tasks.client",
+    "tasks.store"
+   ]
+  },
+  "supervisor.remedies.end_at_pull_request": {
+   "name": "end_at_pull_request",
+   "package": "supervisor",
+   "lines": 19,
+   "imports": [
+    "planner.sweep"
+   ]
+  },
+  "supervisor.remedies.end_hold": {
+   "name": "end_hold",
+   "package": "supervisor",
+   "lines": 26,
+   "imports": []
+  },
+  "supervisor.remedies.raise_limit": {
+   "name": "raise_limit",
+   "package": "supervisor",
+   "lines": 151,
+   "imports": [
+    "budget_request",
+    "config.kinds",
+    "config.store",
+    "display",
+    "planner.store",
+    "run_service.routing",
+    "supervisor.ledger",
+    "supervisor.moves",
+    "tasks.client"
+   ]
+  },
+  "supervisor.remedies.recover": {
+   "name": "recover",
+   "package": "supervisor",
+   "lines": 32,
+   "imports": [
+    "supervisor.loop",
+    "tasks.store"
+   ]
+  },
+  "supervisor.remedies.registry": {
+   "name": "registry",
+   "package": "supervisor",
+   "lines": 42,
+   "imports": [
+    "supervisor.remedies.cancel_for_goal",
+    "supervisor.remedies.drive",
+    "supervisor.remedies.end_at_pull_request",
+    "supervisor.remedies.end_hold",
+    "supervisor.remedies.raise_limit",
+    "supervisor.remedies.recover",
+    "supervisor.remedies.restart_checks",
+    "supervisor.remedies.start_over",
+    "supervisor.remedies.stop_at_pull_request",
+    "supervisor.remedies.stronger",
+    "supervisor.remedies.wait"
+   ]
+  },
+  "supervisor.remedies.restart_checks": {
+   "name": "restart_checks",
+   "package": "supervisor",
+   "lines": 39,
+   "imports": [
+    "config.kinds",
+    "run_service.routing"
+   ]
+  },
+  "supervisor.remedies.start_over": {
+   "name": "start_over",
+   "package": "supervisor",
+   "lines": 34,
+   "imports": [
+    "config.kinds",
+    "run_service.routing",
+    "supervisor.ledger",
+    "supervisor.remedies.drive"
+   ]
+  },
+  "supervisor.remedies.stop_at_pull_request": {
+   "name": "stop_at_pull_request",
+   "package": "supervisor",
+   "lines": 51,
+   "imports": [
+    "planner.sweep",
+    "stop_steps.stops",
+    "supervisor.pulls"
+   ]
+  },
+  "supervisor.remedies.stronger": {
+   "name": "stronger",
+   "package": "supervisor",
+   "lines": 50,
+   "imports": [
+    "config.kinds",
+    "run_service.routing",
+    "supervisor.ledger",
+    "supervisor.remedies.drive"
+   ]
+  },
+  "supervisor.remedies.wait": {
+   "name": "wait",
+   "package": "supervisor",
+   "lines": 11,
+   "imports": []
+  },
+  "supervisor.rules": {
+   "name": "rules",
+   "package": "supervisor",
+   "lines": 2195,
+   "imports": [
+    "display",
+    "errors",
+    "outside",
+    "said",
+    "shown",
+    "supervisor.failures",
+    "supervisor.moves",
+    "supervisor.pulls",
+    "tasks.store"
+   ]
+  },
+  "supervisor.standing": {
+   "name": "standing",
+   "package": "supervisor",
+   "lines": 251,
+   "imports": [
+    "outside",
+    "said",
+    "supervisor.rules"
+   ]
+  },
+  "supervisor.stops": {
+   "name": "stops",
+   "package": "supervisor",
+   "lines": 62,
+   "imports": [
+    "events.client",
+    "owners",
+    "said",
+    "shown",
+    "supervisor.rules"
+   ]
+  },
+  "supervisor.too_large": {
+   "name": "too_large",
+   "package": "supervisor",
+   "lines": 71,
+   "imports": [
+    "config.kinds",
+    "run_service.routing",
+    "supervisor.failures",
+    "supervisor.ledger",
+    "supervisor.loop"
+   ]
+  },
+  "talk_frames": {
+   "name": "talk_frames",
+   "package": "core",
+   "lines": 21,
+   "imports": []
+  },
+  "tasks.approval_api": {
+   "name": "approval_api",
+   "package": "tasks",
+   "lines": 611,
+   "imports": [
+    "db",
+    "events.client",
+    "events.pages",
+    "inbound",
+    "owners",
+    "planner.change_authors",
+    "planner.muxxy_devs",
+    "planner.trust",
+    "run_service.change_facts",
+    "run_service.change_gate",
+    "run_service.security_review",
+    "said",
+    "stop_steps.checked",
+    "stop_steps.noted",
+    "stop_steps.steps",
+    "supervisor.failures",
+    "tasks.approvals",
+    "tasks.refreshing",
+    "tasks.reviews",
+    "tasks.store",
+    "work"
+   ]
+  },
+  "tasks.approvals": {
+   "name": "approvals",
+   "package": "tasks",
+   "lines": 435,
+   "imports": [
+    "db",
+    "errors",
+    "planner.muxxy_devs",
+    "tasks.pushes",
+    "work"
+   ]
+  },
+  "tasks.client": {
+   "name": "client",
+   "package": "tasks",
+   "lines": 316,
+   "imports": [
+    "environment",
+    "errors",
+    "owners",
+    "remote",
+    "stop_steps.checked",
+    "stop_steps.stops",
+    "supervisor.goals"
+   ]
+  },
+  "tasks.kinds": {
+   "name": "kinds",
+   "package": "tasks",
+   "lines": 49,
+   "imports": []
+  },
+  "tasks.leaderboard": {
+   "name": "leaderboard",
+   "package": "tasks",
+   "lines": 63,
+   "imports": [
+    "run_service.paths"
+   ]
+  },
+  "tasks.performance": {
+   "name": "performance",
+   "package": "tasks",
+   "lines": 318,
+   "imports": []
+  },
+  "tasks.pushes": {
+   "name": "pushes",
+   "package": "tasks",
+   "lines": 48,
+   "imports": [
+    "db",
+    "work"
+   ]
+  },
+  "tasks.questions": {
+   "name": "questions",
+   "package": "tasks",
+   "lines": 167,
+   "imports": [
+    "ai",
+    "errors",
+    "events.client",
+    "inbound",
+    "outbound.rules",
+    "owners",
+    "planner.updates",
+    "prompts",
+    "tasks.store",
+    "work"
+   ]
+  },
+  "tasks.refreshing": {
+   "name": "refreshing",
+   "package": "tasks",
+   "lines": 53,
+   "imports": [
+    "clients",
+    "errors",
+    "stop_steps.steps",
+    "tasks.client",
+    "tasks.store",
+    "work"
+   ]
+  },
+  "tasks.reviewers": {
+   "name": "reviewers",
+   "package": "tasks",
+   "lines": 80,
+   "imports": [
+    "tasks.reviews"
+   ]
+  },
+  "tasks.reviews": {
+   "name": "reviews",
+   "package": "tasks",
+   "lines": 134,
+   "imports": [
+    "call_provenance"
+   ]
+  },
+  "tasks.rows": {
+   "name": "rows",
+   "package": "tasks",
+   "lines": 69,
+   "imports": []
+  },
+  "tasks.run_times": {
+   "name": "run_times",
+   "package": "tasks",
+   "lines": 83,
+   "imports": [
+    "events.client",
+    "events.pages",
+    "kept",
+    "remote",
+    "tasks.performance",
+    "work"
+   ]
+  },
+  "tasks.service": {
+   "name": "service",
+   "package": "tasks",
+   "lines": 1589,
+   "imports": [
+    "access_levels",
+    "auth",
+    "budget_request",
+    "clients",
+    "config.store",
+    "db",
+    "display",
+    "errors",
+    "events.client",
+    "events.following",
+    "events.pages",
+    "inbound",
+    "local_repos",
+    "owners",
+    "passes",
+    "planner.document_fix",
+    "planner.repos",
+    "planner.store",
+    "planner.trust",
+    "prompts",
+    "run_service.task_activities",
+    "said",
+    "scheduler.holds",
+    "shown",
+    "sorting",
+    "spoken",
+    "stop_steps.checked",
+    "stop_steps.noted",
+    "stop_steps.steps",
+    "stop_steps.stops",
+    "supervisor.explain",
+    "supervisor.failures",
+    "supervisor.goals",
+    "supervisor.ledger",
+    "supervisor.moves",
+    "supervisor.pulls",
+    "supervisor.remedies.drive",
+    "supervisor.remedies.raise_limit",
+    "supervisor.rules",
+    "supervisor.standing",
+    "tasks.approval_api",
+    "tasks.kinds",
+    "tasks.leaderboard",
+    "tasks.performance",
+    "tasks.questions",
+    "tasks.refreshing",
+    "tasks.reviewers",
+    "tasks.reviews",
+    "tasks.run_times",
+    "tasks.spend",
+    "tasks.steering",
+    "tasks.store",
+    "tasks.workflow_changes",
+    "work"
+   ]
+  },
+  "tasks.spend": {
+   "name": "spend",
+   "package": "tasks",
+   "lines": 160,
+   "imports": [
+    "events.pages",
+    "run_service.shared"
+   ]
+  },
+  "tasks.steering": {
+   "name": "steering",
+   "package": "tasks",
+   "lines": 62,
+   "imports": [
+    "inbound",
+    "run_service.shared",
+    "tasks.performance"
+   ]
+  },
+  "tasks.store": {
+   "name": "store",
+   "package": "tasks",
+   "lines": 1596,
+   "imports": [
+    "access_levels",
+    "auth",
+    "display",
+    "errors",
+    "owners",
+    "run_service.task_activities",
+    "said",
+    "scheduler.holds",
+    "shown",
+    "sorting",
+    "stop_steps.checked",
+    "stop_steps.steps",
+    "stop_steps.stops",
+    "supervisor.failures",
+    "supervisor.goals",
+    "supervisor.pulls",
+    "supervisor.standing",
+    "tasks.kinds"
+   ]
+  },
+  "tasks.workflow_changes": {
+   "name": "workflow_changes",
+   "package": "tasks",
+   "lines": 112,
+   "imports": [
+    "errors"
+   ]
+  },
+  "trackers.accounts": {
+   "name": "accounts",
+   "package": "trackers",
+   "lines": 145,
+   "imports": [
+    "db",
+    "trackers.base",
+    "trackers.registry"
+   ]
+  },
+  "trackers.base": {
+   "name": "base",
+   "package": "trackers",
+   "lines": 657,
+   "imports": [
+    "errors",
+    "trackers.registry"
+   ]
+  },
+  "trackers.github": {
+   "name": "github",
+   "package": "trackers",
+   "lines": 532,
+   "imports": [
+    "acting",
+    "github_app",
+    "github_user",
+    "issue_text",
+    "logins",
+    "planner.reach",
+    "trackers.base",
+    "trackers.spacing",
+    "work"
+   ]
+  },
+  "trackers.jira": {
+   "name": "jira",
+   "package": "trackers",
+   "lines": 1849,
+   "imports": [
+    "environment",
+    "goal_repos",
+    "issue_text",
+    "passes",
+    "remote",
+    "said",
+    "trackers.accounts",
+    "trackers.base",
+    "trackers.registry"
+   ]
+  },
+  "trackers.own": {
+   "name": "own",
+   "package": "trackers",
+   "lines": 350,
+   "imports": [
+    "db",
+    "issue_text",
+    "planner.rows",
+    "trackers.base"
+   ]
+  },
+  "trackers.refs": {
+   "name": "refs",
+   "package": "trackers",
+   "lines": 46,
+   "imports": [
+    "trackers.github",
+    "trackers.jira",
+    "trackers.own"
+   ]
+  },
+  "trackers.registry": {
+   "name": "registry",
+   "package": "trackers",
+   "lines": 111,
+   "imports": [
+    "config.store",
+    "run_service.paths",
+    "trackers.base",
+    "trackers.github",
+    "trackers.jira",
+    "trackers.own"
+   ]
+  },
+  "trackers.router": {
+   "name": "router",
+   "package": "trackers",
+   "lines": 300,
+   "imports": [
+    "trackers.base",
+    "trackers.own",
+    "trackers.registry"
+   ]
+  },
+  "trackers.spacing": {
+   "name": "spacing",
+   "package": "trackers",
+   "lines": 35,
+   "imports": []
+  },
+  "user_keys": {
+   "name": "user_keys",
+   "package": "core",
+   "lines": 444,
+   "imports": [
+    "environment",
+    "errors",
+    "owners",
+    "remote"
+   ]
+  },
+  "versioning": {
+   "name": "versioning",
+   "package": "core",
+   "lines": 138,
+   "imports": []
+  },
+  "waits": {
+   "name": "waits",
+   "package": "core",
+   "lines": 203,
+   "imports": [
+    "scheduler.holds",
+    "stop_steps.waiting",
+    "supervisor.failures",
+    "supervisor.rules"
+   ]
+  },
+  "work": {
+   "name": "work",
+   "package": "core",
+   "lines": 227,
+   "imports": [
+    "access_levels",
+    "acting",
+    "owners",
+    "user_keys"
+   ]
+  }
+ }
+}

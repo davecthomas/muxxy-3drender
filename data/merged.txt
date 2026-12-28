@@ -1,0 +1,125 @@
+feat repo decisions tab
+feat repo decisions chat
+feat repo decisions
+feat agent chat
+feat skill chain
+fix agent chat
+feat stop check
+fix costs page
+feat show provenance
+fix call provenance
+feat call provenance
+fix call costs
+fix ai models
+feat ai models
+feat ai model catalog
+feat headroom
+feat servers in deploy
+feat servers section
+feat server placement
+feat sandbox agent
+feat chatroom
+fix repos activity cache
+feat stop events
+fix retry wait overflow
+feat stop decide
+fix run grants add up
+fix ended run record
+feat stop record
+fix plan new tasks state
+fix user activity table
+fix plan read only names
+fix goal page true state
+fix server words
+fix task sandbox words
+feat autoscale one switch
+fix talk lines kept
+feat reuse tests rule
+feat inbox vm resized
+fix outage recovery
+fix a turn per goal
+fix proxy control address
+feat open read only pages
+fix one turn per goal
+feat scale view
+fix step slider
+feat safe resize
+feat a slot is a sandbox
+feat dependents shown
+feat wake goal turn
+feat announce changes
+feat follow events
+fix free waiters
+fix pinned model keys
+feat run step up
+feat tracker login
+fix posted by muxxy
+fix smoke rolls back
+feat muxxy dev console
+feat muxxy dev app access
+feat muxxy dev approvals
+fix display date ranges
+fix display console
+feat read only console
+fix display settings read
+fix display services
+feat read only areas
+fix celebration leaves
+feat display
+feat read only goals
+feat advanced settings
+feat sysadmin stop
+feat all users goals
+feat celebrate
+feat user activity
+feat repos activity
+fix document goal stages
+feat spend limit fields
+feat document review
+fix document goal
+fix goal stop
+feat stop after
+fix document improve
+feat goal type cards
+feat document improve
+feat goal types
+fix no restart gap
+fix slow pages
+fix slow reads per page
+feat muxxy dev role
+fix one repo goal repo
+fix github refusal words
+feat asks from kinds
+feat issue builder split
+feat goal membership
+fix issue builder
+fix plan follows goal
+fix one task per issue
+feat system lane removal
+feat health removals
+feat self healing goal
+feat health fix by task
+feat health label
+fix blocked by kind
+fix whats left review
+feat whats left start
+feat whats left panel
+feat whats left read
+fix restart counts
+fix rounds asked
+fix base stopped
+fix check notes
+fix aside by cause
+fix outage holds failed
+fix pages say stopped
+fix failed by cause
+fix path words
+fix fix again stronger
+fix fix changed nothing
+fix limit is the repos
+fix stopped not failed
+feat logs model calls
+fix base check owners
+fix one runner
+feat cost attribution
+feat gateway image

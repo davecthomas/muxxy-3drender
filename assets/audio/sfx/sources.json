@@ -1,0 +1,38 @@
+[
+ {
+  "id": 261002,
+  "name": "UnderWater.wav",
+  "by": "Sclolex",
+  "license": "CC0 1.0",
+  "use": "ambience and the guide's bubbles"
+ },
+ {
+  "id": 482167,
+  "name": "Underwater Ambience.wav",
+  "by": "Tim_Verberne",
+  "license": "CC0 1.0",
+  "use": "ambience"
+ },
+ {
+  "id": 484187,
+  "name": "Underwater Movement.wav",
+  "by": "Tim_Verberne",
+  "license": "CC0 1.0",
+  "use": "the guide swimming"
+ },
+ {
+  "id": 578490,
+  "name": "Heavy stone door opens",
+  "by": "PostProdDog",
+  "license": "CC0 1.0",
+  "use": "stone moving"
+ },
+ {
+  "id": 797762,
+  "name": "humpback_whales_and_orcas_ambient_underwater_recording",
+  "by": "raiden04",
+  "license": "CC BY 4.0",
+  "use": "far off, at rare random moments",
+  "credit": "Whale and orca recordings: raiden04 on Freesound, from data by Rychen et al., ETH Zürich, 2023. CC BY 4.0."
+ }
+]

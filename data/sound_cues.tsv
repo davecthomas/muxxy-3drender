@@ -1,0 +1,11 @@
+# Sounds placed by hand. section, the words they start on, seconds before (-) or after (+) those words, sound, level (1 is normal), what is happening
+1	This is Muxxy	-0.3	stone	1.0	the tagline stone rises
+4	You approve	-0.1	stone	0.9	the bar over the gate lifts
+5	The kill switch	-0.5	stone	0.7	the first gate opens
+5	the goal	-0.4	stone	0.55	the next gates open
+6	a bad night	-0.7	shark	1.0	the shark comes down out of the light
+6	a bad night	0.6	ink	1.0	Muxxy startles and inks
+12	a person wrote	-0.4	stone	0.7	the pull request turns to face us
+16	a label to	-0.2	stone	0.8	the eye opens
+19	in the morning	-0.2	stone	0.8	the tagline stone rises
+19	Ask for an	-0.4	stone	0.9	the closing stone rises

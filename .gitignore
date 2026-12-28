@@ -1,0 +1,16 @@
+# Rendered or built by the make commands
+/build/
+/film/
+/scenes/*.blend
+/scenes/*.blend1
+
+# Installers and tools for one kind of computer (see README, "What it needs")
+/vendor/
+
+# Old drafts, kept on the author's computer
+/archive/
+
+__pycache__/
+*.pyc
+.DS_Store
+.claude/
