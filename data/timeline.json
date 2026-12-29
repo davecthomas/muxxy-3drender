@@ -1,4 +1,52 @@
 {
+ "0": {
+  "start": 0.4,
+  "end": 15.49,
+  "cues": [
+   {
+    "words": "Coding with agents",
+    "at": 0.4,
+    "frame": 10,
+    "event": "Work panels light on black, one after another",
+    "shot": null
+   },
+   {
+    "words": "too many things",
+    "at": 5.0,
+    "frame": 120,
+    "event": "The panels multiply around the words TOO MUCH TO TRACK",
+    "shot": null
+   },
+   {
+    "words": "too many decisions",
+    "at": 6.44,
+    "frame": 155,
+    "event": "Questions cover them: APPROVE?, MERGE?, WHICH MODEL?",
+    "shot": null
+   },
+   {
+    "words": "keep your laptop",
+    "at": 7.98,
+    "frame": 192,
+    "event": "The camera draws back, and all of it is inside a laptop screen",
+    "shot": null
+   },
+   {
+    "words": "so much work",
+    "at": 9.72,
+    "frame": 233,
+    "event": "The screen fills to its edges",
+    "shot": null
+   },
+   {
+    "words": "What if you",
+    "at": 14.5,
+    "frame": 348,
+    "event": "The panels go dark, and nine quiet lines light in their place",
+    "shot": null
+   }
+  ]
+ },
  "1": {
   "start": 0.4,
   "end": 46.24,

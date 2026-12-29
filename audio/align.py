@@ -2,7 +2,7 @@
 Writes data/words.json: {section: [[word, start, end], ...]} in seconds. Timing the same recording twice can move a word slightly, so name only the sections that were recorded again."""
 import json, os, re, sys, difflib, subprocess, numpy as np
 from faster_whisper import WhisperModel
-m = WhisperModel("vendor/whisper-base.en" if os.path.isdir("vendor/whisper-base.en") else "base.en", device="cpu", compute_type="int8", cpu_threads=4); want = [f"{int(a):02d}" for a in sys.argv[1:]]; out = json.load(open("data/words.json")) if want else {}
+m = WhisperModel("vendor/whisper-base.en" if os.path.isdir("vendor/whisper-base.en") else "base.en", device="cpu", compute_type="int8", cpu_threads=4); want = [f"{int(a):02d}" if a.isdigit() else a for a in sys.argv[1:]]; out = json.load(open("data/words.json")) if want else {}
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 for line in open("data/script.tsv"):
     k, text = line.rstrip("\n").split("\t", 1); script = text.split()

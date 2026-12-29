@@ -1,0 +1,19 @@
+{
+ "1": {
+  "why": "The first cut explained what the small stones, large buildings, channels and cables stand for. That slowed the opening, so one line about the Event service takes its place.",
+  "drop": [778, 846],
+  "narration_until": "Each small stone",
+  "take": "01b",
+  "take_at": 37.15,
+  "skip": ["01F"],
+  "notes": {
+   "01G": "Out of a burst of bubbles, over the city. The buildings light one after another, and work runs along the aqueducts.",
+   "01I": "Behind the Planner. Amber beads run along the model cables. Then the sign lights, EVENT SERVICE, and violet beads run into it."
+  },
+  "cues": [
+   ["Agents make decisions", "Blocks of work ride along the aqueducts"],
+   ["The Event service", "The sign lights: EVENT SERVICE"],
+   ["every step", "Violet beads run along the event cable"]
+  ]
+ }
+}
