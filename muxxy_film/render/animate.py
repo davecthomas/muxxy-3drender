@@ -3,14 +3,14 @@ blender -b FILE.blend -P muxxy_film/render/animate.py -- OUT WIDTH SAMPLES FPS L
 The camera reaches each storyboard frame on its cue word. The guide swims with it, and points one arm at each thing as the narration names it."""
 import sys, os, time, json; sys.dont_write_bytecode = True; sys.path.insert(0, os.path.abspath(f"{__file__}/../../.."))
 from muxxy_film.core.common import *; from muxxy_film.sets.ruin import warp; from muxxy_film.characters import octopus; from muxxy_film.shots import film; from muxxy_film.fx import water; from muxxy_film.characters import life; from muxxy_film.fx import tide; from muxxy_film.shots import cues, acts; from muxxy_film.props import names; import numpy as np
-from muxxy_film.shots import acts2, acts3
+from muxxy_film.shots import acts2, acts3, acts4
 A = sys.argv[sys.argv.index("--")+1:]; OUT, W, SMP, FPS, LIMIT = A[0], int(A[1]), int(A[2]), int(A[3]), float(A[4]); NS = [int(x) for x in A[5:]]; LEAD, TAIL = 1.0, 1.2
 TL = json.load(open(f"{ROOT}/data/timeline.json")); WORDS = json.load(open(f"{ROOT}/data/words.json")); UPV = Vector((0,0,1))
 ease = lambda t: (lambda x: x*x*x*(x*(6*x-15)+10))(min(1.0, max(0.0, t)))
 def said(n, phrase, frm=0):
     T = [cues.norm(w[0]) for w in WORDS[f"{n:02d}"]]; q = [cues.norm(x) for x in phrase.split()]; i = next((i for i in range(frm, len(T)-len(q)+1) if T[i:i+len(q)] == q), None); return (None, frm) if i is None else (LEAD+WORDS[f"{n:02d}"][i][1], i)
 LIFE = {1:[("whale",0),("manta",3),("fish",5),("fish",6),("fish",8),("crab",8)],2:["fish","crab","crab","jelly","eel"],3:["fish","crab","jelly"],4:["manta","fish","crab"],5:["eel","fish","jelly"],6:["fish","fish"],7:["eel","fish","crab"],8:["jelly","fish","fish"],9:["fish","eel"],10:["crab","fish","jelly","angler","jelly"],
-        11:["fish","manta","crab"],12:["fish","jelly"],13:["fish","manta","crab"],14:["jelly","jelly","crab","fish"],15:["whale","fish","manta"],16:["fish","jelly","jelly","manta"],17:["jelly","jelly","eel","fish"],18:["fish","crab","jelly"],19:["whale","manta","manta"]}
+        11:["fish","manta","crab"],12:["fish","jelly"],13:["fish","manta","crab"],14:["jelly","jelly","crab","fish"],15:["whale","fish","manta"],16:["fish","jelly","jelly","manta"],17:["jelly","jelly","eel","fish"],18:["fish","crab","jelly"],19:["whale","manta","manta"],20:["fish"]}
 S = bpy.context.scene; c = coll("Shot")
 if W: S, c = water.stage(W, SMP); S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = int(os.environ.get("QUAL", 93)); S.render.use_persistent_data = True
 if os.environ.get("CLIP_CPU"): S.cycles.device = "CPU"
@@ -293,7 +293,7 @@ STILL = [(o, np.array([tuple(o.matrix_world @ Vector(v)) for v in o.bound_box]))
 STILL = [(o, b.min(0), b.max(0)) for o, b in STILL]
 def near_only(s):
     """Stone and light too far off to show through the water is left out of this scene."""
-    C = np.array([tuple(s.camera(t)[0]) for t in np.arange(0, s.end+.5, .5)]); top = C[:,2].max(); reach = 210 if top > 30 else 165; n = 0
+    C = np.array([tuple(s.camera(t)[0]) for t in np.arange(0, s.end+.5, .5)]); top = C[:,2].max(); reach = getattr(ACT.get(s.n), "reach", 0) or (210 if top > 30 else 165); n = 0
     for o, a, b in STILL:
         d = np.linalg.norm(np.maximum(np.maximum(a-C, C-b), 0), axis=1).min(); em = o.type == "LIGHT" or "light" in o.name or "channel" in o.name; h = d > (reach*.85 if em else reach); n += h
         if o.hide_render != h: o.hide_render = bool(h)
@@ -331,7 +331,7 @@ if "one" in EXP: S.cycles.samples = 1
 if "nodn" in EXP: S.cycles.use_denoising = False
 if "nocomp" in EXP: S.render.use_compositing = False
 for s in SH:
-    cull(s); near_only(s)
+    cull(s); near_only(s); sea.clear(*(getattr(ACT.get(s.n), "water", None) or ()))
     for o in S.objects:                  # the signs on the far shore wait for their own scene
         if o.name.startswith("Glyph ") and o.name.endswith("light"): o.hide_render = s.n == 1
     R = Rest(s); T0 = time.time(); N_ = int(s.end*FPS)
