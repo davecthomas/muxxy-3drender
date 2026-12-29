@@ -45,13 +45,13 @@ class Group:
 class Slab(Group):
     """A stone tablet that faces the camera. It can write itself, line by line, and each line can change color."""
     def __init__(s, name, title, w, h, c, lines=0, seed=0, size=.62, thick=.42):
-        super().__init__(name, c); before = set(c.objects); ty = h/2-size*.95 if lines else 0; s.words = []
+        super().__init__(name, c); before = set(c.objects); ty = h/2-size*.95 if lines else 0; s.words = []; W_ = [(q, ty-(i-.5*title.count("\n"))*size*1.28) for i, q in enumerate(title.split("\n"))] if title else []
         for tr in range(4):              # some letters defeat the cutter at one size and not at the next
-            o = city.carve(name, [(title, size*(1-.03*tr), 0, ty)] if title and tr < 3 else [("·", .3, 0, 0)], w, h, (0,0,0), "S", c, depth=.16, thick=thick)
+            o = city.carve(name, [(q, size*(1-.03*tr), 0, y) for q, y in W_] if title and tr < 3 else [("·", .3, 0, 0)], w, h, (0,0,0), "S", c, depth=.16, thick=thick)
             if not title or tr == 3 or len(o.data.polygons) >= 12: break
             [bpy.data.objects.remove(q) for q in list(c.objects) if q not in before]
-        if title:
-            me = city.text_mesh(title, size, -.10, -.035, 3); xs = [v.co.x for v in me.vertices]; k = min(1.0, w*.90/(max(xs)-min(xs))); me.transform(Matrix.Translation((0,ty,0)) @ Matrix.Diagonal((k,k,1,1))); me.materials.clear(); g = obj(f"{name} letters", me, c, [glow_mat()]); g["mark"] = 1; g.matrix_world = city.frame((0,0,0), "S"); s.words.append(g)
+        for title_, ty in W_:
+            me = city.text_mesh(title_, size, -.10, -.035, 3); xs = [v.co.x for v in me.vertices]; k = min(1.0, w*.90/(max(xs)-min(xs))); me.transform(Matrix.Translation((0,ty,0)) @ Matrix.Diagonal((k,k,1,1))); me.materials.clear(); g = obj(f"{name} letters", me, c, [glow_mat()]); g["mark"] = 1; g.matrix_world = city.frame((0,0,0), "S"); s.words.append(g)
         [s.add(o) for o in list(c.objects) if o not in before and o is not s.root]
         r = random.Random(seed); s.lines = []; s.w, s.h = w, h; y = h/2-(size*1.9 if title else .35); st = (y+h/2-.22)/max(1, lines)
         for i in range(lines):

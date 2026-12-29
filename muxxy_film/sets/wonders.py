@@ -93,15 +93,18 @@ def wordmark(C):
             e = o.evaluated_get(dg); me = e.to_mesh(); b = len(V); V += [o.matrix_world @ v.co for v in me.vertices]; F += [tuple(i+b for i in p.vertices) for p in me.polygons]; e.to_mesh_clear()
         return V, F
     V, _ = pull(); xs, ys = [v.x for v in V], [v.y for v in V]; wd = max(xs)-min(xs); cx, cy = (max(xs)+min(xs))/2, (max(ys)+min(ys))/2; k = new[0].matrix_world.to_scale().x; out = []
-    def solid(name, depth, bev, grow, z, mat):
-        for o in new: d = o.data; d.extrude = depth*wd/k; d.bevel_depth = bev*wd/k; d.bevel_resolution = 3; d.offset = grow*wd/k
-        V, F = pull(); o = mesh(name, [((v.x-cx)/wd, (v.y-cy)/wd, v.z/wd+z) for v in V], F, C, [mat]); o.hide_render = True; out.append(o); return o
+    def solid(name, depth, mat):
+        """Each letter is cut out square and solid, and only then are its edges worn round. Rounding the outline first leaves letters with thin curls without a front."""
+        for o in new: d = o.data; d.extrude = depth*wd/k; d.bevel_depth = d.offset = 0
+        V, F = pull(); o = mesh(name, [((v.x-cx)/wd, (v.y-cy)/wd, v.z/wd) for v in V], F, C, [mat]); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); left = sum(len(e.link_faces) == 1 for e in bm.edges); bm.to_mesh(o.data); bm.free(); assert left == 0, f"{left} open edges in the {name}"
+        r = o.modifiers.new("Solid", "REMESH"); r.mode = "VOXEL"; r.voxel_size = .0016; r.use_smooth_shade = True; w = o.modifiers.new("Worn", "SMOOTH"); w.factor = .5; w.iterations = 14
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data = me; me.shade_smooth(); o.hide_render = True; out.append(o); return o
     m, n = material("Wordmark")
     if n:
         g = n("ShaderNodeTexCoord").outputs["Object"]; a = n("ShaderNodeTexNoise", Vector=g, Scale=9.0, Detail=9.0, Roughness=.68).outputs[0]; b = n("ShaderNodeTexNoise", Vector=g, Scale=70.0, Detail=5.0, Roughness=.7).outputs[0]
         ramp = n("ShaderNodeMapRange", {"interpolation_type":"SMOOTHSTEP"}, Value=a, From_Min=.40, From_Max=.66, To_Min=0, To_Max=.62).outputs[0]
         col = n("ShaderNodeMix", {"data_type":"RGBA"}, i0=ramp, i6=PURPLE, i7=srgb("#2a2440")).outputs[2]; bump = n("ShaderNodeBump", Strength=.5, Distance=.02, Height=b).outputs[0]
         n("ShaderNodeOutputMaterial", Surface=n("ShaderNodeBsdfPrincipled", Base_Color=col, Roughness=.46, Normal=bump, Emission_Color=PURPLE, Emission_Strength=.05).outputs[0])
-    solid("Wordmark", .040, .010, -.008, 0, m)
+    solid("Wordmark", .050, m)
     for o in new: bpy.data.objects.remove(o)
     return out[0]

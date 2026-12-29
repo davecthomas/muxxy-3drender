@@ -20,6 +20,9 @@ _o = bpy.data.objects["Octopus"]; _c = _o.users_collection[0]; [bpy.data.objects
 SOFT = None
 if os.environ.get("GUIDE", "first") == "new":          # the soft Muxxy takes over. The first one stays in the scene, unseen
     from muxxy_film.characters.guide import Guide; SOFT = Guide(_c); [setattr(o, "hide_render", True) for o in guide_all]; guide_all += SOFT.parts
+GONE = ("PRIVATE","AGENT CHAT","DECISION","SHAFT AGENT CHAT","GATE FREE SANDBOX","aq edge-chat","cable chat-","cable worker-chat","name chatroom.","name run_service.chatroom")          # signs and pipes of what Muxxy no longer has, or that are named better now
+for o in S.objects:
+    if o.name.startswith(GONE): o.hide_render = True
 GROW = ("Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubble","Floor weed","kit "); hidden = [o for o in S.objects if o.hide_render or o.name.startswith(("Sandbox lid",))]
 def solid():
     """Hide what light and swimmers pass through, so rays only meet stone."""

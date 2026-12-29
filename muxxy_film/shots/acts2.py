@@ -10,7 +10,7 @@ class Sc(Act):
     def face(s, i): f = s.sh.Q[i] @ Vector((0,0,-1)); return math.atan2(f.y, f.x)-math.pi/2, .8*math.asin(f.z)
     def turn(s, t):
         f = s.sh.camera(t)[1] @ Vector((0,0,-1)); return math.atan2(f.y, f.x)-math.pi/2, .8*math.asin(f.z)
-    def slab(s, title, w, h, lines=0, seed=0, **k): return Slab(f"{title or 'Lines'} {seed} s{s.n}", title, w, h, s.c, lines, seed, **k)
+    def slab(s, title, w, h, lines=0, seed=0, **k): return Slab(f"{(title or 'Lines').replace(chr(10), ' ')} {seed} s{s.n}", title, w, h, s.c, lines, seed, **k)
     def named(s, text, size, w, c, face="S"):
         """The letters of a name already carved in the city, ready to fill with light when it is spoken."""
         me = city.text_mesh(text, size, -.24, .03, 3); xs = [v.co.x for v in me.vertices]; k = min(1.0, w*.90/(max(xs)-min(xs))); me.transform(city.frame(c, face) @ Matrix.Diagonal((k,k,1,1)))
@@ -35,6 +35,24 @@ class Hand(Sc):
     def build(s):
         s.idea = s.slab("IDEA", 3.6, 1.7, 1, 3, size=.72); s.doc = s.slab("DESIGN", 3.0, 3.7, 8, 5, size=.60); s.iss = [s.slab("ISSUE", 2.5, 1.35, 1, 11+i, size=.56) for i in range(3)]; s.pr = s.slab("PULL REQUEST", 3.9, 2.9, 5, 9, size=.58); s.lab = s.slab("LABEL", 2.6, 1.05, 0, 0, size=.62)
         s.many = [s.slab("ISSUE", 2.2, 1.35, 1, 21+i, size=.5) for i in range(7)]; s.goal = s.slab("GOAL", 4.6, 2.2, 0, 1, size=1.35, thick=.6); s.id = s.slab("WHO YOU ARE", 4.4, 1.15, 0, 2, size=.66); s.ro = s.slab("YOUR ROLE", 4.4, 1.15, 0, 3, size=.66); s.k1, s.k2 = Mark("Known", "tick", s.c), Mark("Allowed", "tick", s.c); s.scan = s.bar("Sign-in light", 6.4); s.pf = Puff("Goal made", s.c, 2, 14)
+        # the field of task sandboxes, seen from above: the main server's bells first, then three rows on the added servers
+        B = [tuple(o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector())/8)) for o in sorted(bpy.data.objects, key=lambda o: o.name) if o.name.startswith("Agent block") and o.name != "Agent block" and o.type == "MESH"]
+        near = sorted((p for p in B if p[0] < 170), key=lambda p: (round((p[1]-143)/13), p[0])); far = sorted((p for p in B if p[0] > 170), key=lambda p: (round((p[0]-191.5)/12.5), p[1])); s.B = near+far; s.nn = len(near); s.row = [round((p[0]-191.5)/12.5) for p in far]
+        s.sw = Swarm("Tasks for the field", s.c, (3.4,.8,2.5)); s.lm = [point(f"Task sandbox at work {i}", (p[0]+.6,p[1]-2.6,p[2]+3.4), s.c, (.25,.85,1) if i < s.nn else (1,.62,.25), 0, .8) for i, p in enumerate(s.B)]
+        for l in s.lm: l.visible_volume_scatter = False
+        s.fd = s.slab("TASK SANDBOXES", 9.4, 1.7, 0, 40, size=1.0, thick=.6); s.au = s.slab("AUTO-SCALING", 7.8, 1.7, 0, 41, size=1.0, thick=.6); s.gl = [s.slab("GOAL", 3.4, 1.6, 0, 50+i, size=.9) for i in range(6)]
+    def day(s, t): return 1-.42*ramp(t, s.T("in task sandboxes")-.55, .2)          # dimmer over the field, so each light that comes on is seen
+    def field(s, t):
+        """One task to a sandbox. When more people bring goals, the next row of added servers takes their tasks."""
+        T, P = s.T, s.P; rz, rx = s.turn(t); a = T("in task sandboxes")-.45; d = T("auto-scaling"); e = T("adds more"); m = T("more people"); X, Z = [], []
+        for i, p in enumerate(s.B):
+            k = i-s.nn; t0 = a+i*.035 if k < 0 else (e-.55, e+.15, m+.55)[s.row[k]]+(k % 6)*.07; u = clamp((t-t0)/1.0); land = t0+1.0
+            if 0 < u < 1:
+                q0 = np.array(P(2,-.9+.09*(i % 10),1.12+.05*(i % 3),22)) if k < 0 else np.array(P(2,.25+.12*(k % 6),1.12,24)) if s.row[k] < 2 else np.array(P(2,-.05+.16*(k % 6),.40,26)); q = q0+(np.array(p)+np.array((0,-2.2,3.0))-q0)*ease(u); X.append(q); Z.append(min(1, u*6)*(1-.4*u))
+            s.lm[i].data.energy = (7000 if k < 0 else 9000)*ramp(t, land-.1, .3)*(1+.8*(1-ramp(t, land+.2, .7)))
+        s.sw.set(np.array(X) if X else np.zeros((0,3)), np.array(Z))
+        s.fd.put(P(2,-.47,.70,8.5), rz, .60*pop(t, a+.35, .4), rx=rx); s.fd.title(1.2, "cyan"); s.au.put(P(2,.50,.70,8.5), rz, .60*pop(t, d-.1, .4), rx=rx); s.au.title(1.2, "amber")
+        for i, o in enumerate(s.gl): x = -.05+.16*i; t0 = m-.45+i*.09; s.go(o, t, (t0, P(2,1.25-.1*i,.14,17), 0), (t0+.55, P(2,x,.36,22), 1), (m+.45+i*.07, P(2,x,.38,24), .9), (m+.75+i*.07, P(2,x,.36,26), 0), sd=i, bob=.03); o.title(1.0, "amber")
     def at(s, t, tip):
         T, P = s.T, s.P; j = T("The Edge", -1.5); C = P(1,-.24,.22,16); a = [T(q) for q in ("An idea","A design document","Issues from","A pull request","Or a label")]; rise = lambda x, t0: ((t0-.15, P(0,x,-.05,24), 0), (t0+.75, P(0,x*1.02,.44,13), 1))
         off = lambda i, x: ((j+i*.07, P(0,x*1.02,.44,13), 1), (j+.7+i*.07, C, 0))
@@ -46,7 +64,7 @@ class Hand(Sc):
         b = T("Muxxy takes every")                    # every issue that gets the label comes in, now and later
         for i, o in enumerate(s.many): t0 = b-.2+i*.42; k = ramp(t, t0, .3); s.go(o, t, (t0, P(0,1.3,.12-.12*(i % 3),13), 0), (t0+.7, P(0,.80,.16-.14*(i % 3),12.6), 1), (t0+1.0, P(0,.80,.16-.14*(i % 3),12.6), 1), (t0+2.0, P(0,-.02,-.02,15), .25), (t0+2.15, P(0,-.10,-.02,16), 0), sd=i); q = ramp(t, t0+.7, .15); o.title(.8, "violet" if q > .5 else "gold"); o.write(1, "violet" if q > .5 else "cyan")
         # the goal, checked and sent on
-        e = T("checks who you"); g = T("sends the goal"); m = j+.75; Z = P(1,-.24,-.12,13); s.pf.at(C, t-m, 1.1); s.goal.title(1.1, "amber" if t < g else "cyan"); s.go(s.goal, t, (m-.05, C, 0), (m+.35, C, 1.1), (m+.5, C, 1.05), (e-.4, Z, .9), (g-.1, Z, .9), (g+.9, W((0,-7,8)), .85), (g+1.9, W((-2.6,12,7.6)), .85), (g+4, W((-1,46,10)), 1.0), sd=3)
+        e = T("checks who you"); g = T("The work then"); m = j+.75; s.field(t); Z = P(1,-.24,-.12,13); s.pf.at(C, t-m, 1.1); s.goal.title(1.1, "amber" if t < g else "cyan"); s.go(s.goal, t, (m-.05, C, 0), (m+.35, C, 1.1), (m+.5, C, 1.05), (e-.4, Z, .9), (g-.1, Z, .9), (g+.9, W((0,-7,8)), .85), (g+1.9, W((-2.6,12,7.6)), .85), (g+4, W((-1,46,10)), 1.0), sd=3)
         s.sweep(s.scan, t, P(1,-.55,-.08,12), P(1,.72,-.08,12), e-.1, 1.1); q = T("what your role")
         out = 1-ramp(t, g, .5)
         for o, mk, y, t0 in ((s.id, s.k1, .50, e), (s.ro, s.k2, .18, q)): p = P(1,-.70,y,13); o.put(p, s.turn(t)[0], pop(t, t0-.15, .4)*out, rx=s.turn(t)[1]); o.title(.9); mk.set(P(1,-.46,y,12.7), .95*pop(t, t0+.65, .35)*out, "green", 1.0, *s.turn(t))
@@ -83,10 +101,10 @@ class Plan(Sc):
         s.rv.pose(P(1,.86,-.02,8.6), t, 1.9*pop(t, m-.3, .5)*(1-ramp(t, w, .5)), 1.75, 1.0 if h < t < f+.8 else 0, ramp(t, m-.1, .5), ramp(t, m+.2, .3), "amber"); s.sweep(s.scan, t, P(1,.16,-.12,9.0), P(1,.76,-.12,9.0), h-.1, 1.0); s.ok.set(P(1,.46,-.06,8.8), 2.1*pop(t, y+.25, .4)*(1-ramp(t, w, .4)), "green", 1.0, rz, rx)
 class Gates(Sc):
     """5. One task climbs through every gate in order, and each gate says its name. Then tasks that touch different files go together."""
-    SG = ((62.9,50.6,8.9),(69.5,50.8,13.2),(76.0,50.9,17.9),(82.4,50.9,23.0),(88.6,50.6,28.6),(94.5,50.1,34.6)); NM = ("KILL SWITCH","OUTSIDE SYSTEMS","GOAL","BUDGET","FILES","FREE SANDBOX")
-    def build(s): s.t0 = s.slab("TASK", 3.0, 2.1, 2, 71, size=.80); s.q = [s.slab("TASK", 2.6, 1.9, 2, 72+i, size=.7) for i in range(3)]; s.tk = [Mark(f"Gate passed {i}", "tick", s.c, .22) for i in range(6)]; s.st = [s.slab(q, 5.2, 1.15, 0, 90+i, size=.62) for i, q in enumerate(s.NM)]; s.f = [s.slab(q, 3.2, 2.1, 2, 80+i, size=.78) for i, q in enumerate(("API","UI","DATA","DOCS"))]; s.many = Swarm("Many fronts", s.c, (1.5,.6,1.0)); r = np.random.RandomState(8); s.o = np.stack([r.uniform(-16,16,70), r.uniform(-7,7,70), r.uniform(0,2.4,70)], 1)
+    SG = ((62.9,50.6,8.9),(69.5,50.8,13.2),(76.0,50.9,17.9),(82.4,50.9,23.0),(88.6,50.6,28.6),(94.5,50.1,34.6)); NM = ("KILL SWITCH","OUTSIDE SYSTEMS","GOAL","BUDGET","FILES","AVAILABLE\nTASK SANDBOX")
+    def build(s): s.t0 = s.slab("TASK", 3.0, 2.1, 2, 71, size=.80); s.q = [s.slab("TASK", 2.6, 1.9, 2, 72+i, size=.7) for i in range(3)]; s.tk = [Mark(f"Gate passed {i}", "tick", s.c, .22) for i in range(6)]; s.st = [s.slab(q, 5.2, 1.9 if "\n" in q else 1.15, 0, 90+i, size=.62) for i, q in enumerate(s.NM)]; s.f = [s.slab(q, 3.2, 2.1, 2, 80+i, size=.78) for i, q in enumerate(("API","UI","DATA","DOCS"))]; s.many = Swarm("Many fronts", s.c, (1.5,.6,1.0)); r = np.random.RandomState(8); s.o = np.stack([r.uniform(-16,16,70), r.uniform(-7,7,70), r.uniform(0,2.4,70)], 1); had = set(bpy.data.objects); city.carve("GATE TASK SANDBOX", [("AVAILABLE",.95,0,.60),("TASK SANDBOX",1.05,0,-.55)], 10.6, 2.5, (92.38,49.7,34.55), "W", s.c, depth=.28); [setattr(v, "co", W(v.co)) for o in set(bpy.data.objects)-had if o.type == "MESH" for v in o.data.vertices]          # the top gate's sign, in place of the older one in the city file
     def at(s, t, tip):
-        T, P = s.T, s.P; rz, rx = s.turn(t); g = [T(q) for q in ("The kill switch","outside systems","the goal","its budget","the files","a free sandbox")]; a = T("Every task"); d = T("Tasks that touch"); N = P(0,-.16,.22,14.5); F = P(0,.09,.26,9.5); S = [(-.66+.035*i, -.70+.255*i) for i in range(6)]; K = [(a-.3, N, 0), (a+.5, F, 1), (g[0]-1.0, F, 1)]; out = 1-ramp(t, d-.7, .5)
+        T, P = s.T, s.P; rz, rx = s.turn(t); g = [T(q) for q in ("The kill switch","outside systems","the goal","its budget","the files","an available task")]; a = T("Every task"); d = T("Tasks that touch"); N = P(0,-.16,.22,14.5); F = P(0,.09,.26,9.5); S = [(-.66+.035*i, -.70+.255*i) for i in range(6)]; K = [(a-.3, N, 0), (a+.5, F, 1), (g[0]-1.0, F, 1)]; out = 1-ramp(t, d-.7, .5)
         for i, x in enumerate(g): p = P(1,S[i][0]+.33,S[i][1]+.02,6.0); K += [(x+.05, p, .32), (max(x+.1, (g[i+1] if i < 5 else x+1.1)-.45), p, .32)]
         K += [(g[5]+1.9, Vector(s.SG[5])+Vector((14,0,5)), 1.8), (g[5]+2.0, Vector(s.SG[5])+Vector((15,0,5)), 0)]; s.go(s.t0, t, *K, up=.3, sd=1, bob=.02); s.t0.title(1.1); s.t0.write(1, "cyan", .9); o0 = T("the same gates")-.3
         for i, (o, m, p) in enumerate(zip(s.st, s.tk, S)): o.put(P(1,*p,6.2), rz, .517*pop(t, g[i]-.25, .4)*out, rx=rx); o.title(1.3, "green" if t > g[i]+.45 else "gold"); m.set(Vector(s.SG[i])+Vector((-.9,6.2,1.0)), (1.6+.3*i)*pop(t, g[i]+.35, .35), "green", 1.0, rz, rx)

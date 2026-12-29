@@ -186,10 +186,10 @@ for i in range(10):
         if rnd.random() < .34: boxes("Task light", [(x-1.1,x+1.1,55.66,55.8,z-.42,z-.2),(x-1.5,x+1.5,56.86,56.98,z-.6,z+2.3)], C, [niche_glow]); point("Niche lamp", (x,56.2,z+2.1), L, CYAN, 26, .15)
 panel("TASK SERVICE", [("TASK SERVICE",2.5,0,0)], 25, 3.5, (62,54.85,2.35), "S", depth=.35)
 # ---------- Scheduler: tide gates in the order the admission pass checks a task. Each is higher than the last ----------
-GATES = [("KILL SWITCH",7.6),("OUTSIDE SYSTEMS",11.8),("GOAL",16.4),("BUDGET",21.4),("FILES",26.9),("FREE SANDBOX",32.8)]
+GATES = [("KILL SWITCH",7.6),("OUTSIDE SYSTEMS",11.8),("GOAL",16.4),("BUDGET",21.4),("FILES",26.9),("AVAILABLE TASK SANDBOX",32.8)]
 for i, (t, top) in enumerate(GATES):
     x = 64+6*i; aged(f"Gate {t}", [(x-1.3,x+1.3,42.6-i*.35,46.2,-2,top+3.6),(x-1.3,x+1.3,53.4,55.1+(i > 2)*1.2*(i-2),-2,top+3.6),(x-1.3,x+1.3,42.6-i*.35,55.1,top,top+3.7),(x-1.7,x+1.7,42.2-i*.35,46.5,-2,1),(x-1.6,x+1.6,42.3-i*.35,55.3,top+3.1,top+4.0)], H, [lime,green,sand_stone,giant,pale,basalt][i](), vox=.27, bite=.8)
-    panel(f"GATE {t}", [(t,1.75 if len(t) < 12 else 1.45,0,0)], 10.6, 2.5, (x-1.62,49.7,top+1.75), "W", depth=.28)
+    panel(f"GATE {t}", [(t,1.75 if len(t) < 12 else 1.45,0,0)] if len(t) < 20 else [("AVAILABLE",.95,0,.60),("TASK SANDBOX",1.05,0,-.55)], 10.6, 2.5, (x-1.62,49.7,top+1.75), "W", depth=.28)
 mass("Scheduler south", 88,102,34,43,24,H,2,m=giant(),crumble=.4,top=24); mass("Scheduler north", 88,102,58,67,26,H,2,m=giant(),crumble=.3,top=26)
 panel("SCHEDULER", [("SCHEDULER",1.9,0,0)], 12.6, 2.8, (57.0,42.2,2.3), (Vector((.80,-.60,0)),UP), depth=.28); aged("Scheduler sign", [(-6.8,6.8,-3.6,1.8,-1.2,-.05)], H, giant(), M=frame((57.0,42.2,2.3),(Vector((.80,-.60,0)),UP)))
 relief("Kill switch wheel", [arc(0,0,1.35,0,360,40)]+[[(0,0),(1.35*math.cos(a),1.35*math.sin(a))] for a in [i*math.pi/3 for i in range(6)]], frame((62.45,44.4,4.6),"W"), C, r=.17, mat=brass())
