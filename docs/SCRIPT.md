@@ -466,6 +466,7 @@ Muxxy is built with Muxxy. In seven weeks, it wrote more than five hundred of th
 | 7:11.9 | built with Muxxy | The whole city is in frame, with every channel and cable lit |
 | 7:15.5 | five hundred | Lights race along the wall of merged blocks |
 | 7:19.6 | a goal tonight | The guide settles into the pose from the logo, and the name lights |
+| 7:20.9 | what is waiting | The tagline stone rises, and both lines light: THE OPEN META-HARNESS FOR CONVERTING IDEAS TO DEPLOYED CODE, AT SCALE |
 | 7:21.5 | in the morning | The first light of day comes down through the water |
 | 7:23.5 | Ask for an | The closing stone rises: ASK FOR AN ACCOUNT TODAY, and MUXXY.WEB.APP |
 | 7:26.6 | your ideas to | Ideas swim in to one arm and leave the other as deployed code |
