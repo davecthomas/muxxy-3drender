@@ -30,7 +30,8 @@ def put(track, x, t):
 # ---------- the narration ----------
 V = {}
 def take(k): w = wave.open(f"assets/audio/narration/{k}.wav"); assert w.getframerate() == SR; return np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels()).mean(1).astype(np.float32)/32768
-for n in sorted(frames()): V[n] = take(f"{n:02d}")
+for n in sorted(frames()):
+    if W.get(f"{n:02d}"): V[n] = take(f"{n:02d}")          # the first shot has no words
 s = np.concatenate(list(V.values())); g = VOICE/np.sqrt((s[np.abs(s) > .01]**2).mean())
 def voice(v, t): put(mix, np.repeat((v*g)[:, None], 2, 1), t)
 for n, v in V.items():
@@ -40,12 +41,14 @@ for n, v in V.items():
     if "take" in e: x = take(e["take"]); talk = lambda y: np.sqrt((y[np.abs(y) > .01]**2).mean()); voice(x*(talk(V[n])/talk(x)), film_time(n, e["take_at"]))         # as loud as the rest of its section
 # ---------- the sea: two recordings, looped with long joins so no seam is heard ----------
 def loop(x, first, join=8.0):
-    j = int(join*SR); o = np.zeros((N, 2), np.float32); a = 0; x = np.concatenate([x[int(first*SR):], x[:int(first*SR)]]) if first else x; y = fade(x, join, join)
-    while a < N: e = min(len(y), N-a); o[a:a+e] += y[:e]; a += len(y)-j
+    j = int(join*SR); o = np.zeros((N, 2), np.float32); a = -j;          # it starts before the film does, so the film opens with the sea already running
+    x = np.concatenate([x[int(first*SR):], x[:int(first*SR)]]) if first else x; y = fade(x, join, join)
+    while a < N: b, e = max(0, -a), min(len(y), N-a); o[a+b:a+e] += y[b:e]; a += len(y)-j
     return o
 deep = load(261002); bed += level(loop(low(load(482167), 2400), 0), BED)+level(loop(low(deep, 260), 40), DEEP)
 swell = 1+.22*np.sin(np.arange(N)/SR*2*np.pi/13.7)+.12*np.sin(np.arange(N)/SR*2*np.pi/31.3+1); bed *= swell[:, None].astype(np.float32)
-if 0 in at0: dry = np.arange(N)/SR-at0[1]; bed *= (.10+.90*np.clip((dry+1.6)/2.6, 0, 1)**1.5)[:, None].astype(np.float32)          # on the black screen the sea is only a murmur, and it comes up as the first shot opens
+if 0 in at0:          # on the black screen the sea is only a murmur. It sinks as the ink covers the lens, and comes up again as the city opens
+    clock = np.arange(N)/SR; up = np.clip((clock-at0[1]+1.6)/2.6, 0, 1)**1.5; before = 2.4*np.clip(clock/.8, 0, 1)*np.clip((at0[0]+.2-clock)/1.1, 0, 1) if at0[0] > 0 else 0*up; bed *= (.10+.90*np.maximum(up, before))[:, None].astype(np.float32)
 # ---------- clips cut from the recordings ----------
 e, k = loud(deep); m = np.median(e); on = [i for i in range(2, len(e)-60) if e[i] > 2.1*m and e[i-1] <= 2.1*m]; bursts = []
 for i in on:
@@ -82,7 +85,7 @@ for n in sorted(frames()):
     for t in J["keys"][1:]: put(fx, stroke(SWIM, rng.uniform(-.5, .5), rng.uniform(.5, .7)), when(n, t, -.7)); count["strokes"] += 1
 for l in open("data/sound_cues.tsv"):
     if l.startswith("#") or not l.strip(): continue
-    n, words, off, what, big = l.rstrip("\n").split("\t")[:5]; n = int(n); t = when(n, said(n, words), float(off)); big = float(big)
+    n, words, off, what, big = l.rstrip("\n").split("\t")[:5]; n = int(n); t = when(n, float(words[1:]) if words.startswith("@") else said(n, words), float(off)); big = float(big)
     if t is None: continue
     count["placed"] += 1
     if what == "stone": a = int(rng.uniform(1.6, 9.0)*SR); put(fx, room(level(fade(pitch(stone[a:a+int(2.6*SR)], rng.uniform(.72, .9)), .25, .9), STONE*big)), t)

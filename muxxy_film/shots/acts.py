@@ -1,5 +1,6 @@
 """What physically happens in each scene, timed from the spoken words. An act owns its props, says where the guide's arms go, and can dim or light the city."""
 import numpy as np
+from muxxy_film.shots import moods
 from muxxy_film.core.common import *; from muxxy_film.props import props; from muxxy_film.sets import city; from muxxy_film.props.props import *; from muxxy_film.sets.ruin import warp
 STAGE = (-2,-60,12); S_ = bpy.context.scene
 def shift(): return warp(STAGE)-Vector(STAGE)
@@ -25,6 +26,10 @@ class Act:
     def dodge(s, t): return None               # a dash off its mark: (how far, in the world; how hard it is swimming)
     def nerves(s, t): return {}
     gasp = None
+    def skin(s, t):
+        """The color changes and pulses of moods.py."""
+        if not hasattr(s, "mood"): s.mood = moods.plan(s.sh.n, s.w)
+        return moods.at(s.mood, t)                  # charge [(start, seconds, strength)], cloud, stone (how far it has spread, how far it has gone again), flash
 class Drowned(Act):
     """1. The laptop closes and its work swims off. An idea becomes code. Agents get their harness, and Muxxy takes the reins. One goal is planned, written, reviewed, fixed, merged and deployed."""
     sun = (302, 33)
@@ -50,6 +55,9 @@ class Drowned(Act):
         b = T("The large buildings"); s.lamps = [(b+.35*i, warp(p), nm) for i, (p, nm) in enumerate((((58,55,11),"TASK SERVICE"),((89,49.5,26),"SCHEDULER"),((124,46,22),"TEMPORAL"),((133,96,14),"RUN SERVICE")))]
         for g in (s.code, s.tagA): pass
     def city(s, t): return .10+.90*ramp(t, s.T("keeps going"), 1.8)
+    def skin(s, t):
+        """He waits in the color of the stone. On his name a charge runs through him and his own color comes back."""
+        a = s.T("This is Muxxy")-.05; return dict(charge=[(a, 1.7, 1.0), (s.T("at scale"), 1.9, .8), (s.T("Give Muxxy"), 1.8, .8), (s.T("merges it")-.1, 1.6, 1.0), (s.T("violet ones")+.3, 1.9, .8)], stone=(1.0, clamp((t-a)/1.75)), flash=1.5*math.exp(-((t-a-.35)/.35)**2))
     def arms(s, t):
         T = s.T; g = s.sh.body(t)[0]; q = {}; a, b = T("converting ideas"), T("A harness is"); w = ramp(t, a-.7, .7)*(1-ramp(t, b-.7, .6))
         if w > 0: q[4] = (g+Vector((-6,-2.2,-.6)), w)
@@ -71,9 +79,9 @@ class Drowned(Act):
             a = k0+i*.09; u = clamp((t-a)/1.9); on = 0 < u < 1; p0 = s.lp+Vector((-.5+.12*(i % 4), -.2, 2.1-.2*i)); v = ease(u); ang = v*7+i*.7; q = p0.lerp(g+Vector((0,-.3,.4)), v)+Vector((math.cos(ang), .5*math.sin(ang), .7*math.sin(ang*1.0)))*2.2*math.sin(math.pi*v)
             o.location = q; o.rotation_euler = (0, ang*.5, ang); o.scale = (1-.75*v,)*3; lit(o, "cyan" if i % 4 else "amber", .8 if on else 0)
         # the tagline rises behind the guide, and each word lights as it is spoken
-        a, e = T("This is Muxxy"), T("A harness is"); u = ramp(t, a-.2, 1.5); v = ramp(t, e-.9, 1.3); s.tag.put(G(-6.6,-58.5,13.3-14*(1-u)+16*v), 0, 1 if a-.3 < t < e+.5 else 0, rx=-.05*v); s.tag.say([(.95+.10*math.sin(t*2.4+i*.5))*ramp(t, q-.06, .22)*(1-v) for i, q in enumerate(s.said)], tint={0:"cyan"}); s.puff3.at(G(-6.6,-57,0), t-a-.1, 3.2) if t > a else None
+        a, e = T("This is Muxxy"), T("A harness is"); u = ramp(t, a-.2, 1.5); v = ramp(t, e-2.0, 1.2); s.tag.put(G(-6.6,-58.5,13.3-14*(1-u)+16*v), 0, 1 if a-.3 < t < e-.6 else 0, rx=-.05*v); s.tag.say([(.95+.10*math.sin(t*2.4+i*.5))*ramp(t, q-.06, .22)*(1-v) for i, q in enumerate(s.said)], tint={0:"cyan"}); s.puff3.at(G(-6.6,-57,0), t-a-.1, 3.2) if t > a else None
         # an idea goes in, code comes out, and then it happens everywhere at once
-        a, b, e = T("converting ideas"), T("deployed code"), T("A harness is"); out = 1-ramp(t, e-.6, .5); s.idea.put(tip(4).lerp(g, .27)+Vector((0,-.8,.40)), .15*math.sin(t), pop(t, a-.35, .5)*out); lit_ = pop(t, b-.15, .5)*out; s.code.put(tip(7).lerp(g, .25)+Vector((0,-.8,.40)), -.12+.1*math.sin(t*1.2), lit_); s.code.write(ramp(t, b, .7)); s.idea.title(.9, "amber"); s.code.title(.9, "cyan"); s.thread.draw(tip(4), tip(7), t, "amber" if t < b else "cyan", .8*out if t > a else 0, sag=1.5, grow=ramp(t, a+.1, b-a))
+        a, b, e = T("converting ideas"), T("deployed code"), T("A harness is"); out = 1-ramp(t, e-1.9, .4); s.idea.put(tip(4).lerp(g, .27)+Vector((0,-.8,.40)), .15*math.sin(t), pop(t, a-.35, .5)*out); lit_ = pop(t, b-.15, .5)*out; s.code.put(tip(7).lerp(g, .25)+Vector((0,-.8,.40)), -.12+.1*math.sin(t*1.2), lit_); s.code.write(ramp(t, b, .7)); s.idea.title(.9, "amber"); s.code.title(.9, "cyan"); s.thread.draw(tip(4), tip(7), t, "amber" if t < b else "cyan", .8*out if t > a else 0, sag=1.5, grow=ramp(t, a+.1, b-a))
         m0 = T("at scale")-.2; u = (t-m0-s.off)/6.5; ok = (u > 0) & (u < 1); P = s.src[ok].copy(); v = u[ok][:, None]; h = np.minimum(1, v*2.6); P[:, 2:3] += 15*h*h*(3-2*h)+8*v; P[:, 1:2] += 62*np.maximum(0, v-.12)**1.6; P[:, 0:1] += 1.2*np.sin(v*9+s.off[ok][:, None]*5); s.many.set(P, s.siz[ok]*np.minimum(1, u[ok]*9)*np.minimum(1, (1-u[ok])*5))
         # one agent gets its harness and goes to work; then there are four, with Muxxy above them
         a, b, m, x = T("A harness is"), T("a coding agent"), T("A meta-harness"), T("Give Muxxy"); r = ramp(t, m-.6, 1.5); show = ramp(t, a-.9, .8)

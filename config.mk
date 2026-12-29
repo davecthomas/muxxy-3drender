@@ -16,10 +16,15 @@ QUALITY ?= 98
 # GPU or CPU. CPU is slower but needs no graphics memory.
 DEVICE ?= GPU
 
+# Which Muxxy swims through the film: first is the one the film was made with, new is the soft one with matte skin (muxxy_film/characters/guide.py).
+GUIDE ?= first
+# A folder of finished frames to put the new Muxxy into. Only the part of each frame around him is drawn again, which takes half the time. Empty draws whole frames.
+PATCH ?=
+
 # Quality of the finished video. Lower is better and larger. 16 is close to the frames themselves.
 CRF ?= 16
 # Seconds each section dissolves into the next.
 DISSOLVE ?= 0.5
 
-# The order the sections render in. The film plays them in the order of data/timeline.json: 0 to 4, then 20, then 5 to 19.
-ORDER ?= 0 2 1 3 4 20 6 7 9 10 11 12 5 8 13 15 16 17 18 19
+# The order the sections render in. The film plays them in the order of data/timeline.json: 21, 0 to 4, 20, then 5 to 19.
+ORDER ?= 21 0 2 1 3 4 20 6 7 9 10 11 12 5 8 13 15 16 17 18 19

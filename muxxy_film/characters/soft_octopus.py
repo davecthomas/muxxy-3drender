@@ -93,7 +93,13 @@ class Bind:
         C, HX, HY, wx, wy = H; f = s.hf[:, None]; L = lambda Q: Q[s.hi]*(1-f)+Q[s.hi+1]*f; l = lambda q: q[s.hi]*(1-s.hf)+q[s.hi+1]*s.hf
         rip = .035*smooth((s.zed-.9)/.8)*np.sin(s.zed*2.3-t*1.7+s.X[:, 0]*1.4); Y = L(C)+L(HX)*(s.X[:, 0]*l(wx))[:, None]+L(HY)*(s.X[:, 1]*l(wy)+rip)[:, None]; a = s.arm[:, None]; return X*a+Y*(1-a)
 
+CARRY = .8                          # how much of its speed an arm keeps from one small step to the next. Near 1 the corrections that keep its length feed back and the tip buzzes
+TURN = 3.5                          # radians a second. No piece of an arm turns faster than this, so nothing flicks
+LEAD = .5                           # metres a step. When he is carried faster than this his arms are carried with him, or the water would tear them straight
 FIRM = dict(muscle=1.0, flesh=.5, rubber=0.0, goo=0.0)          # how closely the body holds the pose its muscles ask for
+def turned(was, now, most):
+    """Directions that follow others, but turn no further than this in one step."""
+    a = np.arccos(np.clip(np.einsum("aij,aij->ai", was, now), -1, 1))[..., None]; w = np.minimum(1, most/np.maximum(a, 1e-4)); return np.where(a < 1e-3, now, unit((np.sin((1-w)*a)*was+np.sin(w*a)*now)/np.maximum(np.sin(a), 1e-3)))          # two directions that are the same have no angle to divide by
 class Soft:
     def __init__(s, name="Muxxy", c=None, kind="flesh", skin=None, seed=0, living=None, firm=None):
         s.kind, s.name, s.seed = kind, name, seed; s.firm = FIRM[kind] if firm is None else firm; c = s.c = c or coll(name); o = s.body = rest_mesh(name, c); s.suck, own = suckers(name, c); me = o.data; n = len(me.vertices); X = np.empty(n*3); me.vertices.foreach_get("co", X); s.rest = X.reshape(-1, 3)
@@ -103,6 +109,7 @@ class Soft:
         e = np.empty(len(me.edges)*2, np.int32); me.edges.foreach_get("vertices", e); s.e = e.reshape(-1, 2); s.deg = np.bincount(s.e.ravel(), minlength=n).astype(float); s.D = np.zeros((n, 3)); s.DV = np.zeros((n, 3)); s.Y1 = s.YV = None
         if kind == "goo": s.film = melt(name, c, o, s.mats[0])
     # ---- what the muscles want: how far each joint bends up and to the side, how long each piece is, and how the arm leaves the body
+    touch, newly = None, True          # touch(joints, backs, thickness, fresh) gives the joints back with the arms kept out of solid things
     def muscles(s, t, act):
         u = U_[None, :]; k = np.arange(ARMS)[:, None]; a = k+1+s.seed*3.7; own = 1+.22*np.sin(k*2.4+s.seed); shut = act.get("shut", 0.0); wide = act.get("wide", 0.0)
         lift = np.radians(-22+15*wander(t*.33*own[:, 0], a[:, 0])+12*np.sin(k[:, 0]*2.4+.6)); hang = np.radians(48+16*wander(t*.29*own, a+11)); coil = np.radians(205+115*wander(t*.26*own, a+23)+60*np.sin(k*1.9))
@@ -115,7 +122,8 @@ class Soft:
         # reaching: a bend runs out along the arm and leaves it straight behind, the way a live octopus does it
         for arm, to, amt in act.get("reach", ()):
             if amt <= 0: continue
-            d = unit(np.asarray(to)-ORG[arm]); T1 = unit(T[arm]*(1-min(1, amt*2.2))+d*min(1, amt*2.2)); S1 = unit(np.cross(T1, U[arm])); T[arm], U[arm], S[arm] = T1, np.cross(S1, T1), S1
+            d = unit(np.asarray(to)-ORG[arm]); w = float(smooth(min(1, amt*1.6))); out = RAD[arm]*1.1*max(0, .5-float(T[arm]@d))*w*(1-w); T1 = unit(T[arm]*(1-w)**1+out*2+d*w);          # an arm that has to turn right round swings outwards. The straight way would take it through his own body
+            S1 = unit(np.cross(T1, U[arm])); T[arm], U[arm], S[arm] = T1, np.cross(S1, T1), S1
             front = -.12+1.22*amt; past = smooth((U_-front)/.16); bump = np.exp(-((U_-front)/.075)**2); bump /= max(bump.sum(), 1.0); up[arm] = up[arm]*past+np.radians(165)*bump*smooth(amt*1.9)*(1-smooth((amt-.72)/.28))+np.radians(1.1)*wave[arm]*(1-past)*(.3+U_); side[arm] = side[arm]*past+np.radians(1.3)*wavs[arm]*(1-past)*(.3+U_); long[arm] = long[arm]*(1+.20*amt*(1-past))
         thick = (1+.085*np.sin(2*np.pi*(2.6*u)-t*1.9+a*2.0)*(1-u)**.5)/np.sqrt(long); return up, side, long, thick, (T, U, S)
     def follow(s, root, F0, up, side, long):
@@ -126,25 +134,28 @@ class Soft:
         return P, T_, U__, S_
     def head(s, t, M, act, dt):
         R, o = M[:3, :3], M[:3, 3]; z = np.linspace(HEAD0, HEAD1, M_); f = smooth((z-.75)/2.0); jet = act.get("jet", 0.0); fill = act.get("fill", 0.0); by = np.radians(11)*wander(t*.42, 50+s.seed)*f; bx = np.radians(9)*wander(t*.37, 60+s.seed)*f
-        C = np.zeros((M_, 3)); T = np.tile(ZED, (M_, 1)); a = b = 0.0; p = np.array([0, 0, HEAD0]); H = (HEAD1-HEAD0)/(M_-1)
-        for i in range(M_): C[i] = p; a += bx[i]*.2; b += by[i]*.2; T[i] = unit(np.array([math.sin(b), -math.sin(a), math.cos(a)*math.cos(b)])); p = p+T[i]*H*(1+.05*jet*f[i])
+        br = np.full(M_, .055*np.sin(t*1.5+s.seed)+.02*np.sin(t*2.6)); C = np.zeros((M_, 3)); T = np.tile(ZED, (M_, 1)); a = b = 0.0; p = np.array([0, 0, HEAD0]); H = (HEAD1-HEAD0)/(M_-1)
+        for i in range(M_): C[i] = p; a += bx[i]*.2; b += by[i]*.2; T[i] = unit(np.array([math.sin(b), -math.sin(a), math.cos(a)*math.cos(b)])); p = p+T[i]*H*(1+(.05*jet+.13*fill+br[i]*.8)*f[i])
         C = C@R.T+o; T = T@R.T
         if s.kind != "muscle":         # the soft top of the head swings behind the rest of it
             if s.hP is None: s.hP, s.hV = C.copy(), np.zeros_like(C)
             for _ in range(4): h = dt/4; k = (150-128*f)[:, None]*(1+2.4*s.firm); s.hV += (k*(C-s.hP)-(2*(.42+.35*s.firm)*np.sqrt(k))*s.hV)*h; s.hP += s.hV*h; s.hP[f <= 0] = C[f <= 0]
-            g = s.hP-C; g = g-T*np.einsum('ij,ij->i', g, T)[:, None]; C = C+g*np.minimum(1, .24*(1-.5*s.firm)/np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6)); T = unit(np.gradient(C, axis=0))          # it swings sideways only. Along its own length it would stretch to a point
-        X = unit(R[:, 0]-T*(T@R[:, 0])[:, None]); Y = np.cross(T, X); br = .055*np.sin(t*1.5+s.seed)+.02*np.sin(t*2.6); w = 1+f*(br+.13*fill-.09*jet)+.05*f*np.sin(z*3.2-t*2.2); return C, X, Y, w, w*(1+.05*f*np.sin(t*1.1+1))
-    def step(s, t, dt, M, act=None, flow=None):
-        """Move to time t. M is the 4 x 4 place of the head. act may hold wide, shut, jet, fill (0 to 1) and reach [(arm, point in the head's own axes, 0 to 1)]. flow(P, t) is the water."""
+            g = s.hP-C; g = g-T*np.einsum('ij,ij->i', g, T)[:, None]; C = C+g*np.minimum(1, .045*(1-.5*s.firm)/np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6)); T = unit(np.gradient(C, axis=0))          # it swings sideways only. Along its own length it would stretch to a point
+        X = unit(R[:, 0]-T*(T@R[:, 0])[:, None]); Y = np.cross(T, X); w = 1+f*(br+.13*fill-.09*jet)+.05*f*np.sin(z*3.2-t*2.2); return C, X, Y, w, w*(1+.05*f*np.sin(t*1.1+1))
+    def step(s, t, dt, M, act=None, flow=None, skin=True):
+        """Move to time t. M is the 4 x 4 place of the head. act may hold wide, shut, jet, fill (0 to 1) and reach [(arm, point in the head's own axes, 0 to 1)]. flow(P, t) is the water. Without skin only the arms and the head move on, which is quicker, for frames nobody will see."""
         act = act or {}; M = np.array(M); R = M[:3, :3]; up, side, long, thick, (T0, U0, S0) = s.muscles(t, act); flow = flow or (lambda P, t: 0*P); Rp = R.T
-        if s.arms is None: s.hP = s.hold = None
+        if s.arms is None: s.hP = s.hold = s.out = None; s.newly = True
         root = ORG@Rp+M[:3, 3]; F0 = (T0@Rp, U0@Rp, S0@Rp)
-        if s.kind == "muscle" or s.arms is None: A = s.follow(root, F0, up, side, long); s.arms = A[0].copy(); s.V = np.zeros_like(s.arms); s.last = (M, F0, up, side, long, A[1])
+        if s.kind == "muscle" or s.arms is None: A = s.follow(root, F0, up, side, long); s.arms = A[0].copy(); s.V = np.zeros_like(s.arms); s.easy = A[1]@R; s.last = (M, F0, up, side, long, A[1])
+        if s.kind != "muscle" and s.time is None and s.touch: P = s.touch(A[0].copy(), A[2], radius(U_)[None]*thick*1.08+.03, True); T_ = unit(np.gradient(P, axis=1)); U__ = unit(A[2]-T_*np.einsum("aij,aij->ai", A[2], T_)[..., None]); A = (P, T_, U__, np.cross(T_, U__))          # the first picture after a cut
         if s.kind != "muscle" and s.time is not None:
-            M0, G0, u0, s0, l0, D0 = s.last; D1 = s.follow(root, F0, up, side, long)[1]; own = .75-.35*U_*(1-s.firm); SUB = 8; h = dt/SUB; thk = 34*(1-U_)**1.2+11; work = np.ones((ARMS, 1))*(1+7*act.get("shut", 0)+2.5*act.get("wide", 0))
+            M0, G0, u0, s0, l0, D0 = s.last; D1 = s.follow(root, F0, up, side, long)[1]; s.easy = turned(s.easy, D1@R, TURN*dt); D1 = s.easy@Rp
+            own = .75-.35*U_*(1-s.firm); SUB = 8; h = dt/SUB; thk = 34*(1-U_)**1.2+11; work = np.ones((ARMS, 1))*(1+7*act.get("shut", 0)+2.5*act.get("wide", 0))
             for arm, _, amt in act.get("reach", ()): work[arm] += 7*min(1, amt*3)
             stiff = np.minimum(.5, (34*(1-U_)**1.3+7)*(1+.6*s.firm)*thk*h*h*work);          # how fast each joint answers its muscle, against water thick enough that nothing springs back
-            r0 = ORG@M0[:3, :3].T+M0[:3, 3]
+            r0 = ORG@M0[:3, :3].T+M0[:3, 3]; dr = M[:3, 3]-M0[:3, 3]; far = np.linalg.norm(dr)
+            if far > LEAD: dr = dr*(1-LEAD/far); s.arms = s.arms+dr; r0 = r0+dr
             for q in range(1, SUB+1):
                 w = q/SUB; rt = r0*(1-w)+root*w; F = [unit(a*(1-w)+b*w) for a, b in zip(G0, F0)]; aim = unit(D0*(1-w)+D1*w); uu, ss, ll = u0*(1-w)+up*w, s0*(1-w)+side*w, l0*(1-w)+long*w; P0 = s.arms; P = P0; Tn = unit(np.gradient(P, axis=1)); v = s.V-flow(P, t); along = np.einsum("aij,aij->ai", v, Tn)[..., None]*Tn
                 v = along*np.exp(-.45*thk*h)[None, :, None]+(v-along)*np.exp(-thk*h)[None, :, None]+flow(P, t); P = P+v*h; P[:, 0] = rt; T, U, S = F          # water lets an arm slide lengthways and resists it sideways
@@ -154,7 +165,7 @@ class Soft:
                     g = x-P[:, i]; n = np.linalg.norm(g, axis=1, keepdims=True); T = g/n; P[:, i+1] = P[:, i]+T*(n+(L-n)*.92); U = unit(Ua-T*np.einsum("ij,ij->i", Ua, T)[:, None]); S = np.cross(T, U)
                 e = np.diff(P, axis=1); e = unit(e); bend = np.degrees(np.arccos(np.clip(np.einsum("aij,aij->ai", e[:, 1:], e[:, :-1]), -1, 1))); w_ = .34*np.clip((bend-np.degrees(np.hypot(uu, ss))[:, 1:N-1]-10)/22, 0, 1); w_ = np.maximum(w_, np.pad((w_[:, :-2]+w_[:, 2:])/2, ((0, 0), (1, 1))))[..., None]; w_[:, 0] = 0
                 P[:, 1:-1] += w_*((P[:, :-2]+P[:, 2:])/2-P[:, 1:-1])          # flesh spreads a bend sharper than the muscles ask for out along the arm. It cannot fold
-                s.V = np.clip((P-P0)/h, -26, 26); s.arms = P
+                s.V = CARRY*np.clip((P-P0)/h, -26, 26); s.arms = P
             P = s.arms.copy()
             if s.firm > 0:          # a firm body holds its line: each piece of the arm leans from where the water left it towards where the muscles want it, a moment late, so nothing snaps
                 if s.hold is None: s.hold, s.hv = D1.copy(), np.zeros_like(D1)
@@ -163,11 +174,16 @@ class Soft:
                 for _ in range(10):          # where the two disagree the arm would crumple at one joint, so the bend is spread along it
                     b = np.degrees(np.arccos(np.clip(np.einsum("aij,aij->ai", e[:, 1:], e[:, :-1]), -1, 1))); w = np.zeros(e.shape[:2]); w[:, 1:] = b; w[:, :-1] = np.maximum(w[:, :-1], b); w = .5*np.clip((w-9)/14, 0, 1)[..., None]; w[:, :2] = 0; w[:, -1] = 0
                     e[:, 1:-1] = unit(e[:, 1:-1]+w[:, 1:-1]*((e[:, :-2]+e[:, 2:])/2-e[:, 1:-1]))
-                e = e*n; P[:, 1:] = P[:, :1]+np.cumsum(e, axis=1)
+                s.out = e@R if s.out is None else turned(s.out, e@R, 1.2*TURN*dt); e = (s.out@Rp)*n; P[:, 1:] = P[:, :1]+np.cumsum(e, axis=1)
             k = np.array([.2, .6, .2]); P = P.copy(); P[:, 1:-1] = P[:, :-2]*k[0]+P[:, 1:-1]*k[1]+P[:, 2:]*k[2]; T_ = unit(np.gradient(P, axis=1)); U__ = np.zeros_like(P); U = F0[1]
             for i in range(N): U = unit(U-T_[:, i]*np.einsum("ij,ij->i", U, T_[:, i])[:, None]); U__[:, i] = U
-            A = (P, T_, U__, np.cross(T_, U__)); s.last = (M, F0, up, side, long, D1)
-        s.time = t; H = s.head(t, M, act, dt); bil = .20+.10*np.sin(t*.8+np.arange(ARMS)*2.2)+.55*act.get("shut", 0)*(1-act.get("glide", 0))-.25*act.get("wide", 0); Q = (*A, thick); Y = s.bind(Q, H, bil, t)
+            if s.touch:          # the film's stone. The arms bend along it
+                P = s.touch(P, U__, radius(U_)[None]*thick*1.08+.03, s.time is None or s.newly); T_ = unit(np.gradient(P, axis=1)); U = F0[1]
+                for i in range(N): U = unit(U-T_[:, i]*np.einsum("ij,ij->i", U, T_[:, i])[:, None]); U__[:, i] = U
+            s.newly = False; A = (P, T_, U__, np.cross(T_, U__)); s.last = (M, F0, up, side, long, D1)
+        s.time = t; s.joints = A[0]; H = s.head(t, M, act, dt)
+        if not skin: s.Y1 = None; s.D[:] = 0; s.DV[:] = 0; return
+        bil = .20+.10*np.sin(t*.8+np.arange(ARMS)*2.2)+.55*act.get("shut", 0)*(1-act.get("glide", 0))-.25*act.get("wide", 0); Q = (*A, thick); Y = s.bind(Q, H, bil, t)
         if s.kind != "muscle": Y = s.ripple(Y, dt)
         if s.living:          # the grains that stand up in the skin when he changes
             up = s.living.bumps(s.rest, s.e)
@@ -176,7 +192,6 @@ class Soft:
         B = Matrix([[*R[i], M[i, 3]] for i in range(3)]+[[0, 0, 0, 1]]); [setattr(e, "matrix_world", B) for e in s.eyes]
         for m in s.mats:
             if m.node_tree.nodes.get("Clock"): m.node_tree.nodes["Clock"].outputs[0].default_value = t
-        s.joints = A[0]
     def ripple(s, Y, dt):
         """The skin as a thin film: each point is held to the body by a spring, and pulled along by the skin next to it."""
         if s.Y1 is None: s.Y1, s.YV = Y.copy(), np.zeros_like(Y); return Y

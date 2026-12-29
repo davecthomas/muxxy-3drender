@@ -1,25 +1,32 @@
 """Animate a scene from its recorded narration.
 blender -b FILE.blend -P muxxy_film/render/animate.py -- OUT WIDTH SAMPLES FPS LIMIT scene [scene ...]      WIDTH 0 only checks the paths and writes the sound cues.
 The camera reaches each storyboard frame on its cue word. The guide swims with it, and points one arm at each thing as the narration names it."""
-import sys, os, time, json; sys.dont_write_bytecode = True; sys.path.insert(0, os.path.abspath(f"{__file__}/../../.."))
+import sys, os, time, json, shutil; sys.dont_write_bytecode = True; sys.path.insert(0, os.path.abspath(f"{__file__}/../../.."))
 from muxxy_film.core.common import *; from muxxy_film.sets.ruin import warp; from muxxy_film.characters import octopus; from muxxy_film.shots import film; from muxxy_film.fx import water; from muxxy_film.characters import life; from muxxy_film.fx import tide; from muxxy_film.shots import cues, acts; from muxxy_film.props import names; import numpy as np
-from muxxy_film.shots import acts2, acts3, acts4
+from muxxy_film.shots import acts2, acts3, acts4, acts5
 A = sys.argv[sys.argv.index("--")+1:]; OUT, W, SMP, FPS, LIMIT = A[0], int(A[1]), int(A[2]), int(A[3]), float(A[4]); NS = [int(x) for x in A[5:]]; LEAD, TAIL = 1.0, 1.2
 TL = json.load(open(f"{ROOT}/data/timeline.json")); WORDS = json.load(open(f"{ROOT}/data/words.json")); UPV = Vector((0,0,1))
 ease = lambda t: (lambda x: x*x*x*(x*(6*x-15)+10))(min(1.0, max(0.0, t)))
 def said(n, phrase, frm=0):
     T = [cues.norm(w[0]) for w in WORDS[f"{n:02d}"]]; q = [cues.norm(x) for x in phrase.split()]; i = next((i for i in range(frm, len(T)-len(q)+1) if T[i:i+len(q)] == q), None); return (None, frm) if i is None else (LEAD+WORDS[f"{n:02d}"][i][1], i)
 LIFE = {1:[("whale",0),("manta",3),("fish",5),("fish",6),("fish",8),("crab",8)],2:["fish","crab","crab","jelly","eel"],3:["fish","crab","jelly"],4:["manta","fish","crab"],5:["eel","fish","jelly"],6:["fish","fish"],7:["eel","fish","crab"],8:["jelly","fish","fish"],9:["fish","eel"],10:["crab","fish","jelly","angler","jelly"],
-        11:["fish","manta","crab"],12:["fish","jelly"],13:["fish","manta","crab"],14:["jelly","jelly","crab","fish"],15:["whale","fish","manta"],16:["fish","jelly","jelly","manta"],17:["jelly","jelly","eel","fish"],18:["fish","crab","jelly"],19:["whale","manta","manta"],20:["fish"]}
+        11:["fish","manta","crab"],12:["fish","jelly"],13:["fish","manta","crab"],14:["jelly","jelly","crab","fish"],15:["whale","fish","manta"],16:["fish","jelly","jelly","manta"],17:["jelly","jelly","eel","fish"],18:["fish","crab","jelly"],19:["whale","manta","manta"],20:["fish"],21:[]}
 S = bpy.context.scene; c = coll("Shot")
 if W: S, c = water.stage(W, SMP); S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = int(os.environ.get("QUAL", 93)); S.render.use_persistent_data = True
 if os.environ.get("CLIP_CPU"): S.cycles.device = "CPU"
 cam = camera("Film camera", (0,0,0), (0,1,0), 24, c); S.camera = cam; cam.rotation_mode = "QUATERNION"
 _o = bpy.data.objects["Octopus"]; _c = _o.users_collection[0]; [bpy.data.objects.remove(o, do_unlink=True) for o in (*_o.children_recursive, _o)]          # the guide is made fresh from octopus.py, so it can change without a new city
 [bpy.data.materials.remove(m) for m in [bpy.data.materials.get("Octopus skin")] if m]; rig = octopus.make("Octopus", _c); PALE = bpy.data.materials["Octopus skin"].node_tree.nodes["Blanch"]; rig.name = "Octopus"; rig.rotation_mode = "QUATERNION"; bones = list(rig.pose.bones); PR, WMK = bpy.data.objects["Pull request"], bpy.data.objects["Wordmark"]; guide_all = [rig, *rig.children_recursive]
+from muxxy_film.render import patch
+SOFT, OLD_ONE = None, [o for o in guide_all if o is not rig]
+if os.environ.get("GUIDE", "first") == "new":          # the soft Muxxy takes over. The first one stays in the scene, unseen
+    from muxxy_film.characters.guide import Guide; SOFT = Guide(_c); [setattr(o, "hide_render", True) for o in guide_all]; guide_all += SOFT.parts
 GONE = ("PRIVATE","AGENT CHAT","DECISION","SHAFT AGENT CHAT","GATE FREE SANDBOX","aq edge-chat","cable chat-","cable worker-chat","name chatroom.","name run_service.chatroom")          # signs and pipes of what Muxxy no longer has, or that are named better now
-for o in S.objects:
-    if o.name.startswith(GONE): o.hide_render = True
+GONE = [o for o in S.objects if o.name.startswith(GONE)]
+def clear(on):
+    """Hide them. A patched frame keeps them, because the old frame round the patch has them too."""
+    for o in GONE: o.hide_render = on
+clear(True)
 GROW = ("Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubble","Floor weed","kit "); hidden = [o for o in S.objects if o.hide_render or o.name.startswith(("Sandbox lid",))]
 def solid():
     """Hide what light and swimmers pass through, so rays only meet stone."""
@@ -47,7 +54,8 @@ ACT = {}
 PH = 37.3                                    # seconds between one scene's strokes and the next one's, so that no two scenes swim alike
 class Shot:
     def __init__(s, n, way):
-        s.sc = next(x for x in film.SCENES if x["n"] == n); s.n = n; T = TL[str(n)]; ln = T["end"]-T["start"]; s.end = min(LIMIT, LEAD+ln+(5.0 if n == 19 else TAIL)); F = s.F = s.sc["frames"]; at = {q["shot"]: q["at"]-T["start"]+LEAD for q in T["cues"] if q["shot"]}
+        s.sc = next(x for x in film.SCENES if x["n"] == n); s.n = n; s.own = getattr(acts.ACTS.get(n), "track", None);          # an act may bring its own path for the guide and the camera
+        T = TL[str(n)]; ln = T["end"]-T["start"]; s.end = min(LIMIT, LEAD+ln+(5.0 if n == 19 else TAIL)); F = s.F = s.sc["frames"]; at = {q["shot"]: q["at"]-T["start"]+LEAD for q in T["cues"] if q["shot"]}
         s.K = [0.0]
         for f in F[1:]: s.K.append(max(at.get(f["id"], s.K[-1]+6)+f.get("late", 0), s.K[-1]+(2.0 if "go" in f or "cut" in f else 4.6)))
         D = acts.shift(); wp = lambda f, p: Vector(p)+D if f.get("stage") else warp(p)          # a stage keeps its measurements, the city bends them
@@ -62,6 +70,7 @@ class Shot:
         i = max(range(len(F)), key=lambda i: (s.K[i+1] if i+1 < len(F) else s.end)-s.K[i]); r = s.Q[i] @ Vector((1,0,0)); s.tide = tide.Tide(math.atan2(r.y, r.x)+.35, n*PH)          # the swell runs mostly across the longest shot
         s.scale = np.ones(1); s.fit(way)
     def camera(s, t):
+        if s.own: return s.own.camera(t)
         i = max(0, sum(k <= t for k in s.K)-1)
         if i == len(s.K)-1:
             u = t-s.K[i]; f = s.Q[i] @ Vector((0,0,-1)); p, q, l = s.C[i]+f*(1.6*(1-math.exp(-u*.07))), s.Q[i], s.L[i]
@@ -74,6 +83,7 @@ class Shot:
         P, Q, d = s.seg[i]; return i, i+1, ease((t+(.35 if d > .1 else 0)-(s.K[i+1]-d))/d)
     def raw(s, t, k=1.0):
         a, b, u = s.mix(t); p, q, _ = s.camera(t)
+        if s.own: return s.own.guide(t), p, q
         if s.F[a].get("stage") and s.F[b].get("stage"): return s.W[a].lerp(s.W[b], u), p, q          # on a stage it keeps its mark
         return p+q @ (s.off[a].lerp(s.off[b], u)*k), p, q
     def fit(s, way):
@@ -110,7 +120,7 @@ class Shot:
             dg = ACT[s.n].dodge(u) if s.n in ACT else None; g = g+dg[0] if dg else g
             for j, p, w in s.target(u): d = p-g; g = g+d.normalized()*min(1.0, d.length*.06)*w*k
             return g
-        g = at(t); v = (at(t+.12)-at(t-.12))/.24 if t > .12 else (at(t+.12)-g)/.12; sp = s.path(t, float(np.interp(t, np.arange(-3, s.end+1.5, s.dt)[:len(s.scale)], s.scale)))[1]; tg = s.target(t); pw = max((w for *_, w in tg), default=0); hov = max(ease((2.7-sp)/1.9), .93*pw); ia, ib, _ = s.mix(t); hov = max(hov, .94) if s.F[ia].get("stage") and s.F[ib].get("stage") else hov
+        g = at(t); v = (at(t+.12)-at(t-.12))/.24 if t > .12 else (at(t+.12)-g)/.12; sp = s.path(t, float(np.interp(t, np.arange(-3, s.end+1.5, s.dt)[:len(s.scale)], s.scale)))[1]; tg = s.target(t); pw = max((w for *_, w in tg), default=0); hov = max(ease((2.7-sp)/1.9), .93*pw); ia, ib, _ = s.mix(t); hov = max(hov, .94) if s.F[ia].get("stage") and s.F[ib].get("stage") and not s.own else hov
         dg = ACT[s.n].dodge(t) if s.n in ACT else None; hov = min(hov, 1-dg[1]) if dg else hov
         cp = s.camera(t)[0]; d = cp-g; yaw = math.atan2(d.y, d.x)+math.pi/2+.20*octopus.drift(t*.15, 51+s.n)
         for j, p, w in tg:         # turns part of the way to what it points at
@@ -118,13 +128,18 @@ class Shot:
         lean = UPV-Vector(s.tide.speed([g], t-.5)[0])*.17; lean.z = 1; qh = UPV.rotation_difference(lean.normalized()) @ Quaternion(UPV, yaw) @ Quaternion((1,0,0), .07*octopus.drift(t*.22, 57+s.n)); vd = v.normalized() if sp > .05 else UPV; qs = UPV.rotation_difference((vd+UPV*.12).normalized()) @ Quaternion(UPV, .45*octopus.drift(t*.17, 53+s.n)); return g, qs.slerp(qh, hov), hov
 def snap(): return [(b.rotation_quaternion.copy(), b.scale.copy()) for b in bones]
 ARM = {}
-tip = lambda k: rig.matrix_world @ bones[BI[f"arm{k}.13"]].tail
+tip = SOFT.tip if SOFT else lambda k: rig.matrix_world @ bones[BI[f"arm{k}.13"]].tail
 BI = {b.name: i for i, b in enumerate(bones)}
 unfurl = lambda w, i: ease(max(0.0, min(1.0, 1.65*w-.65*i/(octopus.BONES-1))))         # an arm reaches out from the body first and the tip last, and lets go the other way
 def wash(sh):
     """How the guide has been moving, twelve times a second, so that its arms can trail behind it."""
     sh.TT = np.arange(-1.5, sh.end+1, 1/12); P = np.array([tuple(sh.body(t)[0]) for t in sh.TT]); V = np.gradient(P, 1/12, axis=0); w = np.hanning(9)[1:-1]; w /= w.sum(); sh.V = np.stack([np.convolve(np.pad(V[:,i], 3, mode="edge"), w, "valid") for i in range(3)], 1)
 def place(sh, t):
+    if not SOFT: return place_first(sh, t)
+    if patch.FROM: place_first(sh, t); sh.was = bpy.context.view_layer.update() or True
+    SOFT.to(sh, ACT.get(sh.n), t, tip)
+    if not patch.FROM: rig.location = SOFT.at
+def place_first(sh, t):
     if not hasattr(sh, "V"): wash(sh)
     g, q, k = sh.body(t); qi = q.inverted()
     n_ = octopus.BONES; b = t-.10-1.0*np.arange(n_)/(n_-1); f = sh.tide.speed(np.tile(np.array(g), (n_, 1)), b)*1.45-np.stack([np.interp(b, sh.TT, sh.V[:,i]) for i in range(3)], 1)*.30; l = np.linalg.norm(f, axis=1); f *= (1.6*np.tanh(l/1.6)/np.maximum(l, 1e-6))[:, None]; W_ = [qi @ Vector(x) for x in f]
@@ -205,6 +220,9 @@ def trail(s):
     near = lambda t: track[int(min(len(track)-1, max(0, round((t+3)*12))))]; return near, water.Bubbles.births(-2.5, s.end, 1.0)
 for s in SH: s.near, s.births = trail(s); s.births = [(b[0]-s.n*PH, *b[1:]) for b in water.Bubbles.births(-2.5+s.n*PH, s.end+s.n*PH, 1.0)]; s.births = sorted(s.births+(ACT[s.n].gasp() if s.n in ACT and ACT[s.n].gasp else [])); sounds(s, s.near, s.births)
 if not W: sys.exit()
+def pr_at(s, t):
+    """Where the pull request is."""
+    a, b, u = s.mix(t); fa, fb = s.F[a], s.F[b]; pa = fa.get("pr", (-31,150,6.2)); pb = fb.get("pr", pa); return warp(tuple(x+(y-x)*u for x, y in zip(pa, pb)))+Vector((0,0,.10*math.sin(t*1.1)))
 # ---------- everything that moves besides the camera, the guide and the animals ----------
 bub, snow, frond = water.Bubbles(c), water.Snow(c), life.Fronds(c)
 beam = [spot(f"Lighthouse beam {i}", warp((30,75,61.4)), (0,0,0), c, (1,.84,.55), 2600000, 7.5, .35, .5) for i in range(2)]
@@ -242,8 +260,9 @@ def world(s, t):
     for k, base in (("stopped", CYAN), ("stopped water", (.10,.62,.70,1))): emis(FLOW[k]).inputs[0].default_value = tuple(x*(1-red)+y*red for x, y in zip(base, (1,.06,.01,1)))
     dw = ACT[n].dawn(t) if n in ACT else 0.0; up = lambda v: v+(1-v)*dw
     for o, e in SKY.items(): o.data.energy = e*up(g("sky", 1.0))
+    if SOFT: SOFT.sea = sea
     sea.rest.outputs[0].default_value = up(g("rest", 1.0)); sea.at(t*24); day = ACT[n].day(t) if n in ACT else 1.0; sea.level.outputs[0].default_value = day; sea.fill.data.energy = 24000*(.25+.75*day)
-    pa, pb = fa.get("pr", (-31,150,6.2)), fb.get("pr", fa.get("pr", (-31,150,6.2))); PR.location = warp(tuple(x+(y-x)*u for x, y in zip(pa, pb)))+Vector((0,0,.10*math.sin(t*1.1)))
+    PR.location = pr_at(s, t)
     for i, b_ in enumerate(beam): d0 = fa.get("beam", 238)+t*(16 if n == 15 else 9)+180*i-(60 if n == 15 else 0); al = math.radians(d0); d = Vector((math.sin(al), math.cos(al), math.tan(math.radians((-8 if i == 0 else 2))))); b_.location = warp((30,75,61.4))+d*2.2; b_.rotation_euler = d.to_track_quat("-Z","Y").to_euler()
     lift = ease((t-when(4, "You approve"))/1.8) if n == 4 else 0
     for o, l0 in zip(bar, bar0): o.location = l0+Vector((0,0,4.2*lift))
@@ -279,6 +298,7 @@ def cull(s):
             for i, (p, q) in enumerate(zip(s.C, s.Q)):
                 d = (P-np.array(p)) @ np.array(q.to_matrix()); z = -d[:,2]; hw = 18/s.L[i]; f = q @ Vector((0,0,-1)); f2 = np.array((f.x, f.y)); f2 /= np.linalg.norm(f2)+1e-6; e = P[:,:2]-np.array(p)[:2]; zf = e @ f2; xf = np.abs(e @ np.array((f2[1], -f2[0])))
                 ok &= ~((zf > -2) & (zf < 15) & (xf < np.maximum(zf, 0)*hw*1.05+2.0) & (abs(f.z) < .9)) if "Kelp" in o.name else ~((z > 0) & (z < 13.5) & (np.abs(d[:,0]) < z*hw+1) & (np.abs(d[:,1]) < z*hw*.5625+2.5))
+        if s.n == 21 and "Kelp" in o.name: ok &= ~((P[:,1] < -66) & (P[:,1] > -125) & (np.abs(P[:,0]+86) < 52))          # the reef needs its light
         if s.n == 6 and "Kelp" in o.name:          # one young plant stood in front of the last letter of TEMPORAL
             d = (P-np.array(s.C[0])) @ np.array(s.Q[0].to_matrix()); z = -d[:,2]; u = d[:,0]/np.maximum(z, .1)*s.L[0]/18; bad = ok & (z > 6) & (z < 30) & (u > .18) & (u < .46); ok &= ~bad
         if s.n == 13 and any(k in o.name for k in ("Coral","coral","Sponges")):          # coral on the wall behind had grown through the M of MAIN
@@ -337,7 +357,7 @@ for s in SH:
     cull(s); near_only(s); sea.clear(*(getattr(ACT.get(s.n), "water", None) or ()))
     for o in S.objects:                  # the signs on the far shore wait for their own scene
         if o.name.startswith("Glyph ") and o.name.endswith("light"): o.hide_render = s.n == 1
-    R = Rest(s); T0 = time.time(); N_ = int(s.end*FPS)
+    R = Rest(s); T0 = time.time(); N_ = int(round(s.end, 6)*FPS)
     for fr in (sorted({round((x+.8)*FPS) for x, _ in ACT[s.n].lit_names.L}) if os.environ.get("ONLY") == "names" else [round(float(x)*FPS) for x in os.environ["ONLY"].split(",") if float(x) <= s.end] if os.environ.get("ONLY") else range(N_+1)):
         fp = f"{OUT}/{s.n:02d}_{fr:04d}.jpg"
         if os.path.exists(fp) and os.path.getsize(fp) > 2000: continue
@@ -355,7 +375,15 @@ for s in SH:
             if f_.get("wipe") and 0 < u < 1:
                 r_ = np.random.RandomState(int(kc*10)); m_ = int(420*math.sin(math.pi*u)**.7)
                 for a_, b_, d_, e_ in r_.rand(m_, 4): d_ = .7+2.6*d_; P.append(p+q @ Vector(((a_-.5)*1.7*d_, ((b_-.5)*1.1+(u-.5)*(1.1+e_))*d_, -d_))); Z.append((.05+.19*e_**2)*d_*.75)
-        lk = p+q @ Vector((0,0,-10)); water.fill(bub.o, P, Z, True); snow.around(p, lk, t*24, tide=s.tide); frond.around(p, lk, t, tide=s.tide); S.frame_set(round(t*24)); S.render.filepath = fp; PT.append(time.time()); bpy.ops.render.render(write_still=True); PT.append(time.time())
+        lk = p+q @ Vector((0,0,-10)); water.fill(bub.o, P, Z, True); snow.around(p, lk, t*24, tide=s.tide); frond.around(p, lk, t, tide=s.tide); S.frame_set(round(t*24)); S.render.filepath = fp; PT.append(time.time()); box = None
+        if patch.FROM: clear(patch.whole(s.n, fr)); S.render.use_border = False
+        if patch.FROM and not patch.whole(s.n, fr):
+            bpy.context.view_layer.update(); was = f"{patch.FROM}/{s.n:02d}_{fr:04d}.jpg"; box = patch.area(S, patch.spread(OLD_ONE, cam, S), patch.spread(SOFT.parts, cam, S))
+            if box is None: shutil.copy(was, fp); print("PATCH", s.n, fr, "he is out of view", flush=True); continue
+            S.render.use_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = box; S.render.filepath = f"{OUT}/part_{s.n:02d}.jpg"
+        bpy.ops.render.render(write_still=True)
+        if box: seam = patch.blend(S.render.filepath, was, box, fp, S.render.image_settings.quality); print("PATCH", s.n, fr, f"area {100*(box[1]-box[0])*(box[3]-box[2]):.0f}%  SEAM {seam[0]:.1f} {seam[1]:.0f}  {time.time()-PT[0]:.1f} s", flush=True)
+        PT.append(time.time())
         if os.environ.get("PROF"): print("PROF", fr, [round(b-a, 2) for a, b in zip(PT, PT[1:])], flush=True)
         if fr % 20 == 0: print("ANIM", s.n, fr, "of", N_, round((time.time()-T0)/(fr+1), 2), "s a frame", flush=True)
     R.drop(); print("SCENE", s.n, "done", round(time.time()-T0), "s", flush=True)

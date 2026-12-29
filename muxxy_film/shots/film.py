@@ -6,6 +6,10 @@ def swim(at, heading, lean, t=.5, point=None): return dict(at=at, face=heading, 
 def hover(at, point=None, arms=1, t=1.3): return dict(at=at, face=0, lean=0, mode="hover", t=t, point=point, arms=arms)
 
 SCENES = [
+ dict(n=21, title="The reef", place="A coral reef outside the city", move="Swim beside the guide along the reef. He stops, and the camera drifts closer until the ink covers it.",
+  vo="", light="Sun through the surface, on bright coral. The city is a dark outline in the distance. The ink takes all of it away.",
+  frames=[
+   F("21A",(-94,-113.5,8.2),(-92,-100,9),27,hover((-92.5,-100.5,9.3),(-92,-113,9)),"Muxxy swims past coral with the camera beside him. He sees it, stops and turns, and a charge of light runs over his skin. Then he throws a cloud of ink at the lens and darts away. The ink covers everything, and the opening text comes up on that black.",stage=True)]),
  dict(n=1, title="The drowned city", place="Open water, south of the city", move="Start close on the laptop, move in on the guide, then pull back until all four agents are in frame. Chase the merged block into the city and drop to its channels and cables.",
   vo="You close your laptop, and the work keeps going. This is Muxxy, the open meta-harness for converting ideas to deployed code, at scale. A harness is the program that runs a coding agent. A meta-harness is the layer above it. It decides what work to do, gives each piece to the right model, and sees it through. Give Muxxy a goal, and it plans the work, writes the code, reviews it, fixes it, merges it, and watches it deploy. Each small stone here is a module of its code. The large buildings are its services. Light in the stone channels is work on the move. Amber cables carry calls to the models, and violet ones carry the record.",
   light="One sun, through one rippling surface. Its net of light moves over everything. The city is dark until the laptop closes, then its channels light.",

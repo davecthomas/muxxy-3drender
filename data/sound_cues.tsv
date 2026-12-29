@@ -1,4 +1,8 @@
 # Sounds placed by hand. section, the words they start on, seconds before (-) or after (+) those words, sound, level (1 is normal), what is happening
+# In a section without words, @6.0 means 6.0 seconds into it.
+21	@6.0	0	ink	0.75	Muxxy throws ink
+21	@7.0	0	ink	0.95	and throws more
+21	@8.0	0	ink	0.65	then darts away behind the cloud
 1	This is Muxxy	-0.3	stone	1.0	the tagline stone rises
 4	You approve	-0.1	stone	0.9	the bar over the gate lifts
 5	The kill switch	-0.5	stone	0.7	the first gate opens

@@ -87,7 +87,7 @@ Git ignores these folders, which the commands make as they need them:
 
 | To change | Edit | Then run |
 |---|---|---|
-| What happens in a section | `muxxy_film/shots/opening.py` (section 0, on black), `acts.py` (section 1), `acts2.py` (2 to 13), `acts3.py` (15 to 19) or `acts4.py` (20) | `make still N=7 AT=12,14.5` to see single moments, then `make redo N=7` and `make film` |
+| What happens in a section | `muxxy_film/shots/opening.py` (section 0, on black), `acts.py` (section 1), `acts2.py` (2 to 13), `acts3.py` (15 to 19), `acts4.py` (20) or `acts5.py` (21, the reef) | `make still N=7 AT=12,14.5` to see single moments, then `make redo N=7` and `make film` |
 | Camera positions, lenses and the guide's place | `muxxy_film/shots/film.py` | the same |
 | Which words start which moment | `muxxy_film/shots/cues.py` | `make cues`, then the same |
 | How the guide swims | `muxxy_film/characters/octopus.py` | `make redo` for each section, then `make film` |
@@ -105,7 +105,7 @@ A section is as long as its recording. When the narration gets longer or shorter
 
 ## The soft octopus
 
-`muxxy_film/characters/soft_octopus.py` is a new model of Muxxy for later films. This film still uses the first model. The new one has eight arms of 48 joints each, moved by the current. His skin is matte and finely grained, and it changes color. The model comes in these kinds:
+`muxxy_film/characters/soft_octopus.py` is a newer model of Muxxy. The film was made with the first model, and `make film GUIDE=new` renders it with this one. `muxxy_film/characters/guide.py` fits him to the film's paths and timing. He has eight arms of 48 joints each, moved by the current. His skin is matte and finely grained, and it changes color. The model comes in these kinds:
 
 | `KIND` | How the body moves |
 |---|---|
@@ -113,6 +113,24 @@ A section is as long as its recording. When the narration gets longer or shorter
 | `flesh` | the default, halfway between muscle and rubber: the arms trail in the water and still hold their line |
 | `rubber` | the arms hang in moving water, and a thin skin lags behind them and ripples |
 | `goo` | the rubber body, with the skin melted together again in every frame. It looks much the same from a distance and takes more than three times as long to render |
+
+His own color is purple. `muxxy_film/shots/moods.py` lists when he changes color and when a pulse of light runs through his skin, each on the words of the narration. For camouflage, his skin takes on the material behind him: stone, sand or weed. Those materials are in `muxxy_film/characters/living_skin.py`, built the same way as the ones in the city. Rippling sunlight falls on him alone while he hides, so he always shows by light and shadow.
+
+Blender's own collisions do not act on his arms, because his model moves them. `muxxy_film/characters/touch.py` makes the city solid for them. To check a section without drawing it:
+
+```
+GUIDE=new CLIP_CPU=1 blender -b scenes/muxxy-city.blend -P tools/touch_check.py -- build/check 64 1 24 999 12
+```
+
+It prints how often an arm is in stone, before and after contact, and how much the contact jolts him.
+
+The new Muxxy can also go into frames that are already finished, which takes about half the time:
+
+```
+make section N=12 GUIDE=new PATCH=build/1920w-24fps/frames OUT=build/new-muxxy
+```
+
+Only the part of each frame around him is drawn again, and its edges are blended into the finished frame. The log gives a `SEAM` value for every frame: how much the two pictures differ along that edge, from 0 to 255. Render whole frames where the narration or the scenery has changed, and list them in `WHOLE` in `muxxy_film/render/patch.py`.
 
 `make octopus` renders a 12-second swimming test. `make octopus TEST=skin` renders a 14-second camouflage test. A charge runs through him, then he takes on the colors of a stone wall. His skin comes up in grains like coarse sand. The skin is in `living_skin.py`. To try a firmness in between, set `FIRM` from 0 (rubber) to 1 (muscle). The clips go to `build/octopus`.
 
