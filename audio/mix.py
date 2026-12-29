@@ -3,7 +3,7 @@ OUT_DIR/frames/NN.json, written while a section renders, says when bubbles leave
 Every choice of clip comes from a fixed seed, so the same film always gets the same sound."""
 import functools, json, os, re, subprocess, sys, wave, numpy as np
 print = functools.partial(print, flush=True)
-sys.path.insert(0, "tools"); from plan import frames, starts, LEAD, FPS
+sys.path.insert(0, "tools"); from plan import starts, film_time, EDITS, LEAD
 SR = 48000; OUT = sys.argv[1]; rng = np.random.default_rng(2612); norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower()); W = json.load(open("data/words.json"))
 # levels: how loud each kind of sound is, against a narration of 0.13
 VOICE, BED, DEEP, BUBBLES, SWIM, STONE, SHARK, WHALE = .130, .0125, .0075, .042, .022, .046, .080, .024
@@ -21,16 +21,23 @@ def room(x, secs=1.4, hz=700, wet=.45):
 def loud(x, win=.05): k = int(win*SR); n = len(x)//k; return np.sqrt((x[:n*k].reshape(n, k, 2)**2).mean((1, 2))), k
 def said(n, words):
     q = [norm(w) for w in words.split()]; t = [norm(w[0]) for w in W[f"{n:02d}"]]; i = next((i for i in range(len(t)) if t[i:i+len(q)] == q), None); assert i is not None, f"section {n} does not say: {words}"; return LEAD+W[f"{n:02d}"][i][1]
+def when(n, t, off=0.0): t = film_time(n, t); return None if t is None else t+off
 at0, total = starts(); N = int(total*SR)+1; mix, fx, bed = (np.zeros((N, 2), np.float32) for _ in range(3))
 def put(track, x, t):
+    if t is None: return          # this moment was left out of the film
     a = int(t*SR); b = max(0, -a); e = min(len(x), N-a)
     if e > b: track[a+b:a+e] += x[b:e]
 # ---------- the narration ----------
 V = {}
-for n in range(1, 20):
-    w = wave.open(f"assets/audio/narration/{n:02d}.wav"); assert w.getframerate() == SR; V[n] = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels()).mean(1).astype(np.float32)/32768
+def take(k): w = wave.open(f"assets/audio/narration/{k}.wav"); assert w.getframerate() == SR; return np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels()).mean(1).astype(np.float32)/32768
+for n in range(1, 20): V[n] = take(f"{n:02d}")
 s = np.concatenate(list(V.values())); g = VOICE/np.sqrt((s[np.abs(s) > .01]**2).mean())
-for n, v in V.items(): put(mix, np.repeat((v*g)[:, None], 2, 1), at0[n]+LEAD)
+def voice(v, t): put(mix, np.repeat((v*g)[:, None], 2, 1), t)
+for n, v in V.items():
+    e = EDITS.get(n, {})
+    if "narration_until" in e: v = v[:int((said(n, e["narration_until"])-LEAD-.12)*SR)].copy(); v[-int(.05*SR):] *= np.linspace(1, 0, int(.05*SR))
+    voice(v, at0[n]+LEAD)
+    if "take" in e: x = take(e["take"]); talk = lambda y: np.sqrt((y[np.abs(y) > .01]**2).mean()); voice(x*(talk(V[n])/talk(x)), film_time(n, e["take_at"]))         # as loud as the rest of its section
 # ---------- the sea: two recordings, looped with long joins so no seam is heard ----------
 def loop(x, first, join=8.0):
     j = int(join*SR); o = np.zeros((N, 2), np.float32); a = 0; x = np.concatenate([x[int(first*SR):], x[:int(first*SR)]]) if first else x; y = fade(x, join, join)
@@ -67,13 +74,15 @@ for n in range(1, 20):
     for q, L in sorted(jets.items()):
         t = min(b[0] for b in L); far = float(np.mean([b[3] for b in L])); p = float(np.mean([b[2] for b in L])); near = 1/(1+.028*max(0, far-8)); amount = min(1.25, .45+len(L)/90)
         if len(L) < 6 or not -.3 < t < J["end"]-.6: continue
-        put(fx, bubble(BUBBLES*near*amount, p), at0[n]+t); count["bubbles"] += 1
-        if len(L) > 40: put(fx, bubble(BUBBLES*.6*near*amount, -p*.5), at0[n]+t+rng.uniform(.35, .9))
-        if len(L) > 24: put(fx, stroke(SWIM*.7*near, p), at0[n]+t-.35); count["strokes"] += 1
-    for t in J["keys"][1:]: put(fx, stroke(SWIM, rng.uniform(-.5, .5), rng.uniform(.5, .7)), at0[n]+t-.7); count["strokes"] += 1
+        put(fx, bubble(BUBBLES*near*amount, p), when(n, t)); count["bubbles"] += 1
+        if len(L) > 40: put(fx, bubble(BUBBLES*.6*near*amount, -p*.5), when(n, t, rng.uniform(.35, .9)))
+        if len(L) > 24: put(fx, stroke(SWIM*.7*near, p), when(n, t, -.35)); count["strokes"] += 1
+    for t in J["keys"][1:]: put(fx, stroke(SWIM, rng.uniform(-.5, .5), rng.uniform(.5, .7)), when(n, t, -.7)); count["strokes"] += 1
 for l in open("data/sound_cues.tsv"):
     if l.startswith("#") or not l.strip(): continue
-    n, words, off, what, big = l.rstrip("\n").split("\t")[:5]; n = int(n); t = at0[n]+said(n, words)+float(off); big = float(big); count["placed"] += 1
+    n, words, off, what, big = l.rstrip("\n").split("\t")[:5]; n = int(n); t = when(n, said(n, words), float(off)); big = float(big)
+    if t is None: continue
+    count["placed"] += 1
     if what == "stone": a = int(rng.uniform(1.6, 9.0)*SR); put(fx, room(level(fade(pitch(stone[a:a+int(2.6*SR)], rng.uniform(.72, .9)), .25, .9), STONE*big)), t)
     if what == "shark": put(fx, room(level(fade(low(np.concatenate([pitch(move[a:b], .34) for a, b in strokes[:2]]), 420), 1.1, 1.0), SHARK*big)), t-.6)
     if what == "ink": [put(fx, room(stroke(SHARK*big*q, z, k_)), t+d) for d, q, z, k_ in ((0,1.0,0,.55),(.10,.7,-.7,.75),(.22,.6,.7,.48))]; [put(fx, bubble(BUBBLES*1.2*big, rng.uniform(-.9, .9)), t+d) for d in (.05,.25,.5,.9,1.4)]
