@@ -148,6 +148,7 @@ class Soft:
         if s.arms is None: s.hP = s.hold = s.out = None; s.newly = True
         root = ORG@Rp+M[:3, 3]; F0 = (T0@Rp, U0@Rp, S0@Rp)
         if s.kind == "muscle" or s.arms is None: A = s.follow(root, F0, up, side, long); s.arms = A[0].copy(); s.V = np.zeros_like(s.arms); s.easy = A[1]@R; s.last = (M, F0, up, side, long, A[1])
+        if s.kind != "muscle" and s.time is None and s.touch: P = s.touch(A[0].copy(), A[2], radius(U_)[None]*thick*1.08+.03, True); T_ = unit(np.gradient(P, axis=1)); U__ = unit(A[2]-T_*np.einsum("aij,aij->ai", A[2], T_)[..., None]); A = (P, T_, U__, np.cross(T_, U__))          # the first picture after a cut
         if s.kind != "muscle" and s.time is not None:
             M0, G0, u0, s0, l0, D0 = s.last; D1 = s.follow(root, F0, up, side, long)[1]; s.easy = turned(s.easy, D1@R, TURN*dt); D1 = s.easy@Rp
             own = .75-.35*U_*(1-s.firm); SUB = 8; h = dt/SUB; thk = 34*(1-U_)**1.2+11; work = np.ones((ARMS, 1))*(1+7*act.get("shut", 0)+2.5*act.get("wide", 0))

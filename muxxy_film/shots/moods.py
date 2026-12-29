@@ -14,7 +14,7 @@ MOODS = {
  7: [pulse("The router judges"), turn("stone","Hard work gets","If a run"), pulse("next tier up"), turn("weed","goes down","the judging and", dt=-.6), pulse("work keeps moving")],
  8: [pulse("they work in"), pulse("add servers"), turn("weed","No agent in","push code", back=.7)],
  9: [pulse("the egress proxy"), turn("stone","It holds the","It prices every"), pulse("before the next")],
- 10: [pulse("AI API Unified", power=1.1), turn("weed","behind one interface","So your work"), turn("stone","When a better","Your plans your"), pulse("bring your own"), pulse("the next one", dt=-.5, power=1.2)],
+ 10: [pulse("AI API Unified", power=1.1), turn("weed","behind one interface","So your work"), turn("weed","When a better","Your plans your"), pulse("bring your own"), pulse("the next one", dt=-.5, power=1.2)],
  11: [turn("weed","If one fails","the failed job's", back=.3)],
  12: [pulse("a different model"), turn("weed","make main worse","reviews it again", back=-.4), turn("stone","Smaller findings never","for a later"), turn("sand","It can review","and merge it"), pulse("where it stops")],
  13: [pulse("can merge"), turn("stone","reports it live","one pull request")],

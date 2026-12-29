@@ -5,17 +5,17 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 SKIP = ("Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubble","Floor weed","kit ","Water ","name ","cable","port","gland","Octopus","Muxxy","Pull request","Wordmark","Lantern","Motes","School","Bubbles","Fish","Manta","Eel","Whale","Jelly","Crab","Shark","Angler","Seahorse","Reef")
 FREE = 4              # the first pieces of an arm belong to the body and do not bend away
-EASE = .16            # seconds for an arm to drift back to its own pose once the stone has gone
+EASE, REST = .16, 1.1 # seconds for an arm to drift back to its own pose once the stone has gone, and while it still rests on it. The second is slow, or the arm would tremble
 CLEAR = .05           # metres kept between skin and stone
-PUSH = 9.0            # metres a second. The fastest that stone can move an arm
-MOST = 2.0            # metres. If an arm would have to give way further than this, it slips past the stone
+PUSH, STOP = 11.0, 22 # metres a second. The fastest that a loose stone can push an arm, and that a wall can turn one aside
+LAG, SLIP = 1.1, .35  # metres and seconds. When a stone gets this far ahead of an arm that gives way to it, the arm slips past it for a moment
 FLIES = 11.0          # metres a second. A loose thing that flies past him faster than this does not take his arms along
 def world(o):
     """Where an object is now, without waiting for the scene to update."""
     return o.matrix_basis if o.parent is None else world(o.parent) @ o.matrix_parent_inverse @ o.matrix_basis
 class Stone:
     """One solid thing. Its surface is only read when an arm first comes near it."""
-    def __init__(s, o, moves): s.o, s.moves, s.tree = o, moves, None; s.box = np.array([tuple(v) for v in o.bound_box]); s.lo = s.hi = s.was = s.mid = None; s.on = False; s.place(); s.was = None
+    def __init__(s, o, moves): s.o, s.moves, s.tree = o, moves, None; s.box = np.array([tuple(v) for v in o.bound_box]); s.lo = s.hi = s.was = s.mid = None; s.on = False; d = np.sort(np.ptp(s.box, axis=0)); s.flat = d[0] < .3*d[1]; s.place(); s.was = None
     def place(s, him=None, dt=1):
         """Where it is now. him: how far he moved in this step. It keeps where it was a step ago, so that an arm it runs into is pushed and not passed through."""
         o = s.o; s.was = s.local if s.on else None; s.on = not o.hide_render and (not s.moves or (o.parent or o).scale.x > .03)
@@ -38,7 +38,7 @@ class Stone:
                 h = s.tree.ray_cast(q0, d/l, l)
                 if h[0] is not None and not (s.shut and h[1].dot(d)*s.way > 0):          # on its way out of a closed stone it may pass
                     n = (s.n @ h[1]).normalized(); n = -n if h[1].dot(d) > 0 else n; p = s.m @ q1; return p+n*(r-(p-s.m @ h[0]).dot(n))
-        h = s.tree.find_nearest(q1, (1.4 if s.shut else r)/s.k)
+        h = s.tree.find_nearest(q1, (8.0 if s.shut else r)/s.k)
         if h[0] is None: return None
         p, at = s.m @ q1, s.m @ h[0]; n = (s.n @ h[1]).normalized()*s.way; d = p-at; l = d.length
         if s.shut and d.dot(n) < 0: go = l+r; return p+(n if l < 1e-4 else -d/l)*(go if quick else min(go, .12))          # it is inside. It comes out by the shortest way, and not all at once
@@ -52,12 +52,12 @@ class Stone:
 class Touch:
     def __init__(s, city, shot):
         ok = lambda o: o.type == "MESH" and not o.name.startswith(SKIP) and not o.get("mark") and len(o.data.polygons) > 3 and "letters" not in o.name and "glow" not in o.name.lower()
-        s.still = [Stone(o, False) for o in city if ok(o) and not o.hide_render]; s.still = [q for q in s.still if q.on]; s.lo, s.hi = (np.array([getattr(q, k) for q in s.still]) for k in ("lo", "hi")); s.shot = [Stone(o, True) for o in shot if ok(o) and o.parent]; s.X = s.root = None; s.hits = 0; s.through_ = {}; s.past = set()
+        s.still = [Stone(o, False) for o in city if ok(o) and not o.hide_render]; s.still = [q for q in s.still if q.on]; s.lo, s.hi = (np.array([getattr(q, k) for q in s.still]) for k in ("lo", "hi")); s.shot = [Stone(o, True) for o in shot if ok(o) and o.parent]; s.X = s.root = None; s.hits = 0; s.through_ = {}; s.past = {}; s.met = set()
     def about(s, lo, hi, moving):
         L = [s.still[i] for i in np.flatnonzero(((s.lo < hi) & (s.hi > lo)).all(1))]; return L+[q for q in moving if (q.lo < hi).all() and (q.hi > lo).all()]
     def __call__(s, P, R, held, fresh, dt):
         """P: the joints of the arms in the world, as he would hold them in open water. R: how thick the arm is at each. held: arms that hold something, which may touch loose things."""
-        root = P[:, 0].mean(0); him = root-s.root if s.root is not None and not fresh else None; s.root = root; moving = [q for q in s.shot if q.place(him, dt) or q.on]; fresh = fresh or s.X is None; was = P if fresh else s.X; O = np.zeros_like(P) if fresh else s.O*np.exp(-dt/EASE); L = np.linalg.norm(np.diff(P, axis=1), axis=2, keepdims=True); own = P+O; X = own.copy(); lo, hi = np.minimum(was, X).min(1)-.5, np.maximum(was, X).max(1)+.5; near = [s.about(lo[a], hi[a], () if a in held else moving) for a in range(len(P))]; s.hits = 0; s.met = set(); s.near_ = {(a, id(o)) for a, L_ in enumerate(near) for o in L_ if (a, id(o)) in s.past and s.touches(P[a], o)}; near = [[o for o in L_ if (a, id(o)) not in s.near_] for a, L_ in enumerate(near)]
+        root = P[:, 0].mean(0); him = root-s.root if s.root is not None and not fresh else None; s.root = root; moving = [q for q in s.shot if q.place(him, dt) or q.on]; fresh = fresh or s.X is None; was = P if fresh else s.X; lay = {k[0] for k in s.met}; O = np.zeros_like(P) if fresh else s.O*np.exp(-dt/np.array([REST if a in lay else EASE for a in range(len(P))]))[:, None, None]; L = np.linalg.norm(np.diff(P, axis=1), axis=2, keepdims=True); own = P+O; X = own.copy(); lo, hi = np.minimum(was, X).min(1)-.5, np.maximum(was, X).max(1)+.5; near = [s.about(lo[a], hi[a], () if a in held else moving) for a in range(len(P))]; s.hits = 0; s.met = set(); loose = {id(q) for q in moving}; alive = {id(q) for q in moving if not q.flat}; s.past = {k: v-dt for k, v in s.past.items() if v > dt}; near = [[o for o in L_ if (a, id(o)) not in s.past] for a, L_ in enumerate(near)]
         for i in range(24 if fresh else 5):
             n = s.edges(X, R, near, fresh, i == 0)+s.push(X, None if fresh else was, R, near)
             if not n: break
@@ -68,16 +68,11 @@ class Touch:
             if not s.hits: X = s.length(X, L)
             s.push(X, None if fresh else was, R, near); X = s.length(X, L)
             if not fresh:
-                D = X-own; D *= np.minimum(1, PUSH*dt/np.maximum(np.linalg.norm(D, axis=2).max(1), 1e-6))[:, None, None]; X = s.length(own+D, L)
-            far = np.linalg.norm(X-P, axis=2).max(1)
-            for a in range(len(P)):          # stones that this arm slips past, until it is clear of them
-                if far[a] > MOST: s.past |= {(a, k) for b, k in s.met if b == a}
+                D = X-own; far = np.linalg.norm(D, axis=2).max(1); hit = np.array([any(k[0] == a and k[1] in loose for k in s.met) for a in range(len(P))]); D *= np.minimum(1, np.where(hit, PUSH, STOP)*dt/np.maximum(far, 1e-6))[:, None, None]; D[[a for a in np.flatnonzero(hit) if all(k[1] in alive for k in s.met if k[0] == a)]] *= .35; X = s.length(own+D, L)          # animals push softly
+                for a in np.flatnonzero(hit & (far > PUSH*dt+LAG)): s.past.update({k: SLIP for k in s.met if k[0] == a and k[1] in loose})
             s.O = X-P; s.O[np.abs(s.O) < 1e-5] = 0
         else: s.O = O*0
-        s.past = {k for k in s.past if k in s.met or k in s.near_}; s.X = X; return X
-    def touches(s, P, o):
-        """Whether an arm, as he would hold it, is still at this stone."""
-        Q = P[FREE:]@o.local[:3, :3].T+o.local[:3, 3]; m = .3/o.k; return ((Q > o.box.min(0)-m) & (Q < o.box.max(0)+m)).all(1).any()
+        s.X = X; return X
     def length(s, X, L):
         """Give every piece its own length again, from the body outwards."""
         for i in range(FREE, X.shape[1]-1): g = X[:, i+1]-X[:, i]; X[:, i+1] = X[:, i]+g*(L[:, i]/np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6))
@@ -87,6 +82,7 @@ class Touch:
         n = 0; most = 1.5 if quick else .16; s.through_ = {} if first else s.through_
         for a, O in enumerate(near):
             for o in O:
+                if o.moves and not o.flat: continue          # an animal or a block turns an arm aside joint by joint
                 if o.tree is None: o.read()
                 Q = X[a, FREE-1:]@o.local[:3, :3].T+o.local[:3, 3]; lo, hi = o.box.min(0), o.box.max(0)
                 for i in np.flatnonzero(((np.minimum(Q[:-1], Q[1:]) <= hi) & (np.maximum(Q[:-1], Q[1:]) >= lo)).all(1)):
