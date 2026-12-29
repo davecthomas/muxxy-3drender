@@ -8,4 +8,5 @@ for f in assets/fonts/Cinzel-Bold.ttf assets/logo/muxxy-wordmark.svg data/module
 [ "$(ls assets/textures/caustics | wc -l)" -ge 292 ] || no "rippling light pictures in assets/textures/caustics (run: make sea)"
 for i in 261002 482167 484187 578490 797762; do [ -s assets/audio/sfx/$i/preview.mp3 ] || no "assets/audio/sfx/$i/preview.mp3"; done
 free=$(df -k . | tail -1 | awk '{print int($4/1048576)}'); [ "$free" -ge 25 ] || echo "NOTE: only $free GB free. The final needs about 10 GB for frames."
+python3 tools/free_memory.py note
 [ $bad = 0 ] && echo "Everything is in place."; exit $bad

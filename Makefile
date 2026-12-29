@@ -10,7 +10,7 @@ SPEECH ?= $(firstword $(wildcard vendor/speech-tools/bin/python) python3)
 # The installed ffmpeg is used when there is one. If not, the copy in vendor/ is.
 export PATH := $(PATH):$(CURDIR)/vendor/ffmpeg/bin
 export BPY BLENDER WIDTH FPS SAMPLES QUALITY DEVICE CRF DISSOLVE OUT CITY
-.PHONY: help check film frames section still redo status soundtrack video sofar script timing cues voice city sea octopus
+.PHONY: help check film frames section still room room-list room-back redo status soundtrack video sofar script timing cues voice city sea octopus
 
 help:            ## show these commands
 	@grep -hE '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 14
@@ -25,6 +25,12 @@ still: $(CITY)   ## test pictures from one section:  make still N=7 AT=12,14.5
 	@tools/still.sh $(N) $(AT)
 octopus:         ## test clip of the new soft octopus:  make octopus KIND=flesh  or  make octopus KIND=flesh TEST=skin
 	@tools/octopus_test.sh $(or $(KIND),flesh) $(or $(TEST),move)
+room:            ## close other programs before a render, to free memory. Asks about each one
+	@python3 tools/free_memory.py ask
+room-list:       ## show what other programs are holding, and close nothing
+	@python3 tools/free_memory.py list
+room-back:       ## start again whatever make room closed
+	@python3 tools/free_memory.py back
 redo:            ## set one section's frames aside so it renders again:  make redo N=7
 	@tools/redo.sh $(N)
 status:          ## how much is rendered and how long is left
