@@ -15,7 +15,7 @@ def world(o):
     return o.matrix_basis if o.parent is None else world(o.parent) @ o.matrix_parent_inverse @ o.matrix_basis
 class Stone:
     """One solid thing. Its surface is only read when an arm first comes near it."""
-    def __init__(s, o, moves): s.o, s.moves, s.tree = o, moves, None; s.box = np.array([tuple(v) for v in o.bound_box]); s.lo = s.hi = s.was = s.mid = None; s.on = False; d = np.sort(np.ptp(s.box, axis=0)); s.flat = d[0] < .3*d[1]; s.place(); s.was = None
+    def __init__(s, o, moves): s.o, s.moves, s.tree = o, moves, None; s.box = np.array([tuple(v) for v in o.bound_box]); s.lo = s.hi = s.was = s.mid = None; s.on = s.full = False; d = np.sort(np.ptp(s.box, axis=0)); s.flat = d[0] < .3*d[1]; s.place(); s.was = None
     def place(s, him=None, dt=1):
         """Where it is now. him: how far he moved in this step. It keeps where it was a step ago, so that an arm it runs into is pushed and not passed through."""
         o = s.o; s.was = s.local if s.on else None; s.on = not o.hide_render and (not s.moves or (o.parent or o).scale.x > .03)
@@ -24,7 +24,7 @@ class Stone:
     def read(s):
         """An open sheet, such as a strip of light or a channel, has no inside. It is kept off from both sides."""
         me = s.o.data; n = len(me.vertices); q = np.empty(n*3, np.float32); me.vertices.foreach_get("co", q); q = q.reshape(-1, 3); s.tree = BVHTree.FromPolygons(q.tolist(), [tuple(f.vertices) for f in me.polygons])
-        e = np.empty(len(me.loops), np.int32); me.loops.foreach_get("edge_index", e); s.shut = (np.bincount(e, minlength=len(me.edges)) == 2).mean() > .97; me.calc_loop_triangles(); k = np.empty(len(me.loop_triangles)*3, np.int32); me.loop_triangles.foreach_get("vertices", k); A, B, C = (q[k.reshape(-1, 3)[:, i]].astype(float)-q.mean(0) for i in range(3)); s.way = -1.0 if np.einsum("ij,ij->i", A, np.cross(B, C)).sum() < 0 and s.shut else 1.0
+        e = np.empty(len(me.loops), np.int32); me.loops.foreach_get("edge_index", e); s.shut = (np.bincount(e, minlength=len(me.edges)) == 2).mean() > .97; me.calc_loop_triangles(); k = np.empty(len(me.loop_triangles)*3, np.int32); me.loop_triangles.foreach_get("vertices", k); A, B, C = (q[k.reshape(-1, 3)[:, i]].astype(float)-q.mean(0) for i in range(3)); v = np.einsum("ij,ij->i", A, np.cross(B, C)).sum()/6; s.way = -1.0 if v < 0 and s.shut else 1.0; s.full = bool(s.shut and abs(v) > .55*np.prod(np.ptp(q, axis=0)))          # full: a block fills its own box, an animal does not
     def within(s, q):
         """Whether a point in the stone's own axes is inside it."""
         h = s.tree.find_nearest(q); return h[0] is not None and (q-h[0]).dot(h[1])*s.way < 0
@@ -57,7 +57,7 @@ class Touch:
         L = [s.still[i] for i in np.flatnonzero(((s.lo < hi) & (s.hi > lo)).all(1))]; return L+[q for q in moving if (q.lo < hi).all() and (q.hi > lo).all()]
     def __call__(s, P, R, held, fresh, dt):
         """P: the joints of the arms in the world, as he would hold them in open water. R: how thick the arm is at each. held: arms that hold something, which may touch loose things."""
-        root = P[:, 0].mean(0); him = root-s.root if s.root is not None and not fresh else None; s.root = root; moving = [q for q in s.shot if q.place(him, dt) or q.on]; fresh = fresh or s.X is None; was = P if fresh else s.X; lay = {k[0] for k in s.met}; O = np.zeros_like(P) if fresh else s.O*np.exp(-dt/np.array([REST if a in lay else EASE for a in range(len(P))]))[:, None, None]; L = np.linalg.norm(np.diff(P, axis=1), axis=2, keepdims=True); own = P+O; X = own.copy(); lo, hi = np.minimum(was, X).min(1)-.5, np.maximum(was, X).max(1)+.5; near = [s.about(lo[a], hi[a], () if a in held else moving) for a in range(len(P))]; s.hits = 0; s.met = set(); loose = {id(q) for q in moving}; alive = {id(q) for q in moving if not q.flat}; s.past = {k: v-dt for k, v in s.past.items() if v > dt}; near = [[o for o in L_ if (a, id(o)) not in s.past] for a, L_ in enumerate(near)]
+        root = P[:, 0].mean(0); him = root-s.root if s.root is not None and not fresh else None; s.root = root; moving = [q for q in s.shot if q.place(him, dt) or q.on]; fresh = fresh or s.X is None; was = P if fresh else s.X; lay = {k[0] for k in s.met}; O = np.zeros_like(P) if fresh else s.O*np.exp(-dt/np.array([REST if a in lay else EASE for a in range(len(P))]))[:, None, None]; L = np.linalg.norm(np.diff(P, axis=1), axis=2, keepdims=True); own = P+O; X = own.copy(); lo, hi = np.minimum(was, X).min(1)-.5, np.maximum(was, X).max(1)+.5; near = [s.about(lo[a], hi[a], () if a in held else moving) for a in range(len(P))]; s.hits = 0; s.met = set(); loose = {id(q) for q in moving}; s.past = {k: v-dt for k, v in s.past.items() if v > dt}; near = [[o for o in L_ if (a, id(o)) not in s.past] for a, L_ in enumerate(near)]
         for i in range(24 if fresh else 5):
             n = s.edges(X, R, near, fresh, i == 0)+s.push(X, None if fresh else was, R, near)
             if not n: break
@@ -68,7 +68,7 @@ class Touch:
             if not s.hits: X = s.length(X, L)
             s.push(X, None if fresh else was, R, near); X = s.length(X, L)
             if not fresh:
-                D = X-own; far = np.linalg.norm(D, axis=2).max(1); hit = np.array([any(k[0] == a and k[1] in loose for k in s.met) for a in range(len(P))]); D *= np.minimum(1, np.where(hit, PUSH, STOP)*dt/np.maximum(far, 1e-6))[:, None, None]; D[[a for a in np.flatnonzero(hit) if all(k[1] in alive for k in s.met if k[0] == a)]] *= .35; X = s.length(own+D, L)          # animals push softly
+                D = X-own; far = np.linalg.norm(D, axis=2).max(1); hit = np.array([any(k[0] == a and k[1] in loose for k in s.met) for a in range(len(P))]); alive = {id(q) for q in moving if not (q.flat or q.full)}; D *= np.minimum(1, np.where(hit, PUSH, STOP)*dt/np.maximum(far, 1e-6))[:, None, None]; D[[a for a in np.flatnonzero(hit) if all(k[1] in alive for k in s.met if k[0] == a)]] *= .35; X = s.length(own+D, L)          # animals push softly
                 for a in np.flatnonzero(hit & (far > PUSH*dt+LAG)): s.past.update({k: SLIP for k in s.met if k[0] == a and k[1] in loose})
             s.O = X-P; s.O[np.abs(s.O) < 1e-5] = 0
         else: s.O = O*0
@@ -82,8 +82,8 @@ class Touch:
         n = 0; most = 1.5 if quick else .16; s.through_ = {} if first else s.through_
         for a, O in enumerate(near):
             for o in O:
-                if o.moves and not o.flat: continue          # an animal or a block turns an arm aside joint by joint
                 if o.tree is None: o.read()
+                if o.moves and not (o.flat or o.full): continue          # an animal turns an arm aside joint by joint
                 Q = X[a, FREE-1:]@o.local[:3, :3].T+o.local[:3, 3]; lo, hi = o.box.min(0), o.box.max(0)
                 for i in np.flatnonzero(((np.minimum(Q[:-1], Q[1:]) <= hi) & (np.maximum(Q[:-1], Q[1:]) >= lo)).all(1)):
                     u, v = Vector(Q[i]), Vector(Q[i+1]); d = v-u; l = d.length

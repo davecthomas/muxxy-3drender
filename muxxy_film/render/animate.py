@@ -357,7 +357,7 @@ for s in SH:
     cull(s); near_only(s); sea.clear(*(getattr(ACT.get(s.n), "water", None) or ()))
     for o in S.objects:                  # the signs on the far shore wait for their own scene
         if o.name.startswith("Glyph ") and o.name.endswith("light"): o.hide_render = s.n == 1
-    R = Rest(s); T0 = time.time(); N_ = int(s.end*FPS)
+    R = Rest(s); T0 = time.time(); N_ = int(round(s.end, 6)*FPS)
     for fr in (sorted({round((x+.8)*FPS) for x, _ in ACT[s.n].lit_names.L}) if os.environ.get("ONLY") == "names" else [round(float(x)*FPS) for x in os.environ["ONLY"].split(",") if float(x) <= s.end] if os.environ.get("ONLY") else range(N_+1)):
         fp = f"{OUT}/{s.n:02d}_{fr:04d}.jpg"
         if os.path.exists(fp) and os.path.getsize(fp) > 2000: continue
