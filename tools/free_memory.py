@@ -53,7 +53,9 @@ def survey():
 
 def show(L):
     print("Memory other programs are holding:\n")
-    for x in L: print(f"  {x['mb']/1024:5.1f} GB  {x['name']}" + (f"  ({x['note']})" if x["note"] else ""))
+    for x in L:
+        print(f"  {x['mb']/1024:5.1f} GB  {x['name']}" + (f"  ({x['note']})" if x["note"] else ""))
+        for n in x.get("names", ()): print(f"            - {n}" + ("  DELETED when it stops" if n in x["gone"] else ""))
     print(f"\n  {sum(x['mb'] for x in L)/1024:5.1f} GB  in all")
 
 def yes(q, word="y"):
