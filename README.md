@@ -32,6 +32,16 @@ For a quick draft in its own folder:
 make film WIDTH=640 SAMPLES=8 FPS=12
 ```
 
+A render needs a lot of memory. On a Mac, you can close other programs first:
+
+```
+make room-list  # shows what other programs are holding, and closes nothing
+make room       # shows the same list, then closes all of them or the ones you pick
+make room-back  # starts them again after the render
+```
+
+`make room` can also stop Docker when it runs in Colima. Docker deletes a container that was started with `--rm` when it stops, so the script names any such container and makes you type `delete` first.
+
 The settings for size, frame rate and quality are in `config.mk`. `make help` lists every command.
 
 ## What is where
@@ -126,7 +136,7 @@ Only the part of each frame around him is drawn again, and its edges are blended
 
 ## If something goes wrong
 
-- **Blender runs out of graphics memory.** Close other programs, or run `make film DEVICE=CPU`, which is slower.
+- **Blender runs out of graphics memory.** Run `make room` to close other programs, or run `make film DEVICE=CPU`, which is slower.
 - **macOS says Blender is damaged.** A file inside the app has changed, so its signature no longer matches. Delete the app and install it again. The scripts here never write into it.
 - **A section fails.** The reason is near the end of `build/1920w-24fps/render.log`.
 
