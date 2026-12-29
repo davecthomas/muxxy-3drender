@@ -25,6 +25,7 @@ class Act:
     def dodge(s, t): return None               # a dash off its mark: (how far, in the world; how hard it is swimming)
     def nerves(s, t): return {}
     gasp = None
+    def skin(s, t): return {}                  # for the soft guide: charge [(start, seconds, strength)], cloud, stone (how far it has spread, how far it has gone again), flash
 class Drowned(Act):
     """1. The laptop closes and its work swims off. An idea becomes code. Agents get their harness, and Muxxy takes the reins. One goal is planned, written, reviewed, fixed, merged and deployed."""
     sun = (302, 33)
@@ -50,6 +51,9 @@ class Drowned(Act):
         b = T("The large buildings"); s.lamps = [(b+.35*i, warp(p), nm) for i, (p, nm) in enumerate((((58,55,11),"TASK SERVICE"),((89,49.5,26),"SCHEDULER"),((124,46,22),"TEMPORAL"),((133,96,14),"RUN SERVICE")))]
         for g in (s.code, s.tagA): pass
     def city(s, t): return .10+.90*ramp(t, s.T("keeps going"), 1.8)
+    def skin(s, t):
+        """He waits in the color of the stone. On his name a charge runs through him and his own color comes back."""
+        a = s.T("This is Muxxy")-.05; return dict(charge=[(a, 1.7, 1.0), (s.T("at scale"), 1.9, .8), (s.T("Give Muxxy"), 1.8, .8), (s.T("merges it")-.1, 1.6, 1.0), (s.T("violet ones")+.3, 1.9, .8)], stone=(1.0, clamp((t-a)/1.75)), flash=1.5*math.exp(-((t-a-.35)/.35)**2))
     def arms(s, t):
         T = s.T; g = s.sh.body(t)[0]; q = {}; a, b = T("converting ideas"), T("A harness is"); w = ramp(t, a-.7, .7)*(1-ramp(t, b-.7, .6))
         if w > 0: q[4] = (g+Vector((-6,-2.2,-.6)), w)

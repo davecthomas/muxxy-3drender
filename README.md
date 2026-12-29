@@ -77,7 +77,7 @@ Git ignores these folders, which the commands make as they need them:
 
 | To change | Edit | Then run |
 |---|---|---|
-| What happens in a section | `muxxy_film/shots/opening.py` (section 0, on black), `acts.py` (section 1), `acts2.py` (2 to 13), `acts3.py` (14 to 19) or `acts4.py` (20) | `make still N=7 AT=12,14.5` to see single moments, then `make redo N=7` and `make film` |
+| What happens in a section | `muxxy_film/shots/opening.py` (section 0, on black), `acts.py` (section 1), `acts2.py` (2 to 13), `acts3.py` (14 to 19), `acts4.py` (20) or `acts5.py` (21, the reef) | `make still N=7 AT=12,14.5` to see single moments, then `make redo N=7` and `make film` |
 | Camera positions, lenses and the guide's place | `muxxy_film/shots/film.py` | the same |
 | Which words start which moment | `muxxy_film/shots/cues.py` | `make cues`, then the same |
 | How the guide swims | `muxxy_film/characters/octopus.py` | `make redo` for each section, then `make film` |
@@ -95,7 +95,7 @@ A section is as long as its recording. When the narration gets longer or shorter
 
 ## The soft octopus
 
-`muxxy_film/characters/soft_octopus.py` is a new model of Muxxy for later films. This film still uses the first model. The new one has eight arms of 48 joints each, moved by the current. His skin is matte and finely grained, and it changes color. The model comes in these kinds:
+`muxxy_film/characters/soft_octopus.py` is a newer model of Muxxy. The film was made with the first model, and `make film GUIDE=new` renders it with this one. `muxxy_film/characters/guide.py` fits him to the film's paths and timing. He has eight arms of 48 joints each, moved by the current. His skin is matte and finely grained, and it changes color. The model comes in these kinds:
 
 | `KIND` | How the body moves |
 |---|---|
