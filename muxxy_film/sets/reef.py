@@ -1,4 +1,5 @@
 """The coral reef outside the city, where the film opens. It is built on the sea floor when section 21 is rendered, so the city file stays as it is."""
+import math, random
 import numpy as np
 from mathutils import noise; from mathutils.bvhtree import BVHTree
 from muxxy_film.core.common import *; from muxxy_film.sets.ruin import flat_mat, sea_stone, instances
@@ -6,8 +7,48 @@ LOOKS = dict(fire=("#5e1408","#ff6a2a"), rose=("#5a0f35","#ff5f9e"), gold=("#6b3
 def skin_of(look):
     """Coral in two colors, pitted all over like the small animals that built it."""
     a, b = LOOKS[look]; m = flat_mat(f"Reef {look}", srgb(a), srgb(b), .8, 1.4, .18); nt = m.node_tree
-    if not nt.nodes.get("Pits"): n = N(nt); s = next(x for x in nt.nodes if x.type == "BSDF_PRINCIPLED"); v = n("ShaderNodeTexVoronoi", {"feature":"SMOOTH_F1"}, Vector=n("ShaderNodeTexCoord").outputs["Object"], Scale=26.0); v.name = "Pits"; nt.links.new(n("ShaderNodeBump", Height=v.outputs["Distance"], Strength=.55, Distance=.03).outputs[0], s.inputs["Normal"])
+    if not nt.nodes.get("Pits"): n = N(nt); s = next(x for x in nt.nodes if x.type == "BSDF_PRINCIPLED"); v = n("ShaderNodeTexVoronoi", {"feature":"SMOOTH_F1"}, Vector=n("ShaderNodeTexCoord").outputs["Object"], Scale=26.0); v.name = "Pits"; nt.links.new(n("ShaderNodeBump", Height=v.outputs["Distance"], Strength=.55, Distance=.03).outputs[0], s.inputs["Normal"]); base = s.inputs["Base Color"]; old = base.links[0].from_socket          # growing tips are paler than the old coral below them
+    if not nt.nodes.get("Tips"): t = n("ShaderNodeAttribute", {"attribute_name":"Tip"}); t.name = "Tips"; q = srgb(b); pale = tuple(min(1, c*1.15)+(1-min(1, c*1.15))*.20 for c in q[:3])+(1,); mx = n("ShaderNodeMix", {"data_type":"RGBA"}, Factor=n("ShaderNodeMath", {"operation":"POWER"}, i0=t.outputs["Fac"], i1=2.2).outputs[0], i6=old, i7=pale); nt.links.new(mx.outputs[2], base)
     return m
+def model(name, V, F, T, look):
+    o = mesh(name, V, F, coll("Kit"), [skin_of(look)], smooth=True); o.data.attributes.new("Tip", "FLOAT", "POINT").data.foreach_set("value", np.array(T, np.float32)); return o
+def limb(V, F, T, r, p, d, l, r0, r1, t0, t1, sides=9, bend=.22):
+    """One branch: it bends, narrows and ends in a round tip. Returns the line it follows."""
+    d = d.normalized(); a = d.cross(Vector((.3,.9,.2))).normalized(); b = d.cross(a); w = a*r.uniform(-bend, bend)+b*r.uniform(-bend, bend); line = lambda u: p+d*(l*u)+w*(l*u*u); base = len(V); rows = [(u, 0, 1.0) for u in (0,.2,.4,.6,.8,1.0)]+[(1.0, math.sin(q), math.cos(q)) for q in (.5,.95,1.3)]; o = r.uniform(0, 9)
+    for u, up, k in rows:
+        c = line(u)+d*(up*r1*1.25); rad = (r0+(r1-r0)*u)*k
+        for j in range(sides): g = j*2*math.pi/sides; z = rad*(1+.16*noise.noise(Vector((math.cos(g)*1.7+o, math.sin(g)*1.7, (u+up*.2)*l*9)))); V.append(tuple(c+(a*math.cos(g)+b*math.sin(g))*z)); T.append(t0+(t1-t0)*min(1, u+up*.2))
+    V.append(tuple(line(1)+d*(r1*1.3))); T.append(t1); m = len(rows)
+    F += [(base+i*sides+j, base+i*sides+(j+1) % sides, base+(i+1)*sides+(j+1) % sides, base+(i+1)*sides+j) for i in range(m-1) for j in range(sides)]+[(base+(m-1)*sides+j, base+(m-1)*sides+(j+1) % sides, len(V)-1) for j in range(sides)]
+    return line
+def staghorn(seed, look):
+    """Staghorn coral: thick at the foot, forking again and again into short fingers."""
+    r = random.Random(seed); V, F, T = [], [], []
+    def go(p, d, l, rad, k):
+        end = k == 0; q = limb(V, F, T, r, p, d, l, rad, rad*(.62 if end else .80), .0 if k > 1 else .15 if k == 1 else .35, .05 if k > 1 else .35 if k == 1 else 1.0)
+        if end: return
+        for i in range(3 if k < 3 else 2): u = 1.0 if i == 0 else r.uniform(.45, .95); e = Vector((d.x+r.uniform(-.85, .85), d.y+r.uniform(-.85, .85), d.z*.75+r.uniform(.10, .60))); go(q(u), e, l*r.uniform(.60, .84), rad*r.uniform(.66, .78), k-1)
+    for i in range(4): g = i*1.57+r.uniform(-.5, .5); go(Vector((.12*math.cos(g), .12*math.sin(g), -.12)), Vector((.55*math.cos(g), .55*math.sin(g), 1)), .50, .082, 3)
+    return model(f"kit reef staghorn {seed}", V, F, T, look)
+def fan(seed, look):
+    """A sea fan: thin branches, all in one plane, spread like a hand."""
+    r = random.Random(seed); V, F, T = [], [], []
+    def go(p, g, l, rad, k):
+        d = Vector((math.sin(g), r.uniform(-.10, .10), math.cos(g))); q = limb(V, F, T, r, p, d, l, rad, rad*(.55 if k == 0 else .78), 1-(k+1)/7, 1-k/7, 6, .14)
+        if k == 0: return
+        for i, h in enumerate((-.42, .40) if k > 1 else (-.35, .05, .38)): go(q(1.0 if i == 0 else r.uniform(.6, 1)), g*.96+h*r.uniform(.6, 1.25), l*r.uniform(.72, .90), rad*.76, k-1)
+    for g in (-.38, .02, .36): go(Vector((g*.12, 0, -.10)), g, .40, .046, 5)
+    return model(f"kit reef fan {seed}", V, F, T, look)
+def tubes(seed, look):
+    """Tube sponges: soft pipes of different heights with thick round rims, open at the top."""
+    r = random.Random(seed); V, F, T = [], [], []; n = 22
+    for i in range(7):
+        g = i*2.4+r.uniform(-.3, .3); k = .13*math.sqrt(i)+.02; x, y, h, w = k*math.cos(g), k*math.sin(g), r.uniform(.42, 1.12)*(1-.05*i), r.uniform(.075, .125); lx, ly = x*.75+r.uniform(-.1, .1), y*.75+r.uniform(-.1, .1); b = len(V); o = r.uniform(0, 9)
+        prof = [(w*.72, -.12, 0), (w*.86, h*.18, .05), (w*1.0, h*.42, .12), (w*.94, h*.66, .25), (w*1.04, h*.86, .45), (w*1.13, h*.96, .8), (w*1.10, h*1.0, 1), (w*.96, h*1.018, 1), (w*.80, h*.99, .7), (w*.70, h*.90, .15), (w*.62, h*.62, 0), (w*.30, h*.45, 0)]
+        for rr, z, t in prof:
+            for j in range(n): q = j*2*math.pi/n; e = rr*(1+.13*noise.noise(Vector((math.cos(q)*1.2+o, math.sin(q)*1.2, z*3.2)))+.03*math.sin(q*7+o)); V.append((x+lx*z+e*math.cos(q), y+ly*z+e*math.sin(q), z+.02*math.sin(q*2+o)*(z > h*.8))); T.append(t)
+        F += [(b+i_*n+j, b+i_*n+(j+1) % n, b+(i_+1)*n+(j+1) % n, b+(i_+1)*n+j) for i_ in range(len(prof)-1) for j in range(n)]
+    return model(f"kit reef tubes {seed}", V, F, T, look)
 def paint(o, look, c): q = obj(f"{o.name} {look}", o.data.copy(), coll("Kit")); q.data.materials.clear(); q.data.materials.append(skin_of(look)); return q
 def lump(name, r, squash, rough, seed, c, m, sub=5, fold=0.0):
     """A boulder, or with folds a brain coral."""
@@ -46,9 +87,9 @@ def build(c, at, path):
     def grow(name, models, n, box, s0, s1, seed, up=.45):
         p, m = spots(n, box, seed=seed); q = np.random.RandomState(seed+50); d = np.min(np.linalg.norm(p[:, None]-line[None], axis=2), axis=1); s = (s0+(s1-s0)*q.rand(n)**1.8)*np.clip((d-2.0)/5, .25, 1)*np.where(p[:, 1] < at[1]-6, .5, 1);          # small beside his way and close to the lens
         instances(f"Reef {name}", models, p, m, s, c, upright=up, seed=seed)
-    B, FR, ALL = (-38,52,3,30), (-38,40,-11,-4.4), (-38,52,-10,30); co = [K[f"kit coral {i}"] for i in range(4)]; sp = [K[f"kit sponge {i}"] for i in range(2)]; tf = [K[f"kit tuft {i}"] for i in range(3)]
-    grow("fans", [paint(co[0], "rose", c), paint(co[1], "rust", c), paint(co[0], "fire", c)], 150, B, 2.0, 5.5, 1, .7); grow("staghorn", [paint(co[2], "bone", c), paint(co[3], "gold", c), paint(co[2], "fire", c)], 420, B, 1.3, 3.6, 2)
-    grow("near coral", [paint(co[3], "rose", c), paint(co[2], "gold", c), paint(co[1], "fire", c)], 130, FR, .7, 1.9, 3); grow("tubes", [paint(sp[0], "gold", c), paint(sp[1], "rust", c), paint(sp[0], "teal", c)], 230, ALL, 1.4, 4.2, 4, .6)
+    B, FR, ALL = (-38,52,3,30), (-38,40,-11,-4.4), (-38,52,-10,30); tf = [K[f"kit tuft {i}"] for i in range(3)]
+    grow("fans", [fan(1, "rose"), fan(2, "rust"), fan(3, "fire")], 150, B, 2.0, 5.5, 1, .7); grow("staghorn", [staghorn(1, "bone"), staghorn(2, "gold"), staghorn(3, "fire")], 420, B, 1.3, 3.6, 2)
+    grow("near coral", [staghorn(4, "rose"), staghorn(5, "gold"), fan(4, "fire"), staghorn(6, "bone")], 130, FR, .7, 1.9, 3); grow("tubes", [tubes(1, "gold"), tubes(2, "rust"), tubes(3, "teal")], 190, B, 1.4, 4.2, 4, .6)
     grow("soft coral", [paint(tf[0], "rose", c), paint(tf[1], "teal", c), paint(tf[2], "gold", c)], 900, ALL, .8, 2.2, 5); grow("tables", [table(i, coll("Kit"), skin_of(k)) for i, k in enumerate(("teal","gold","rust"))], 46, B, 1.2, 3.4, 6, .92)
     grow("shells", [K[f"kit barnacle {i}"] for i in range(4)], 700, ALL, .10, .30, 7, 0); br = [lump(f"kit reef brain {i}", (1,1,.8), .3, .10, i+31, coll("Kit"), skin_of(k), 5, .10) for i, k in enumerate(("bone","rose","teal"))]; grow("brains", br, 60, ALL, .8, 2.3, 8, .5)
     return R
