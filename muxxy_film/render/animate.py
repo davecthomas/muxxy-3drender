@@ -220,6 +220,9 @@ def trail(s):
     near = lambda t: track[int(min(len(track)-1, max(0, round((t+3)*12))))]; return near, water.Bubbles.births(-2.5, s.end, 1.0)
 for s in SH: s.near, s.births = trail(s); s.births = [(b[0]-s.n*PH, *b[1:]) for b in water.Bubbles.births(-2.5+s.n*PH, s.end+s.n*PH, 1.0)]; s.births = sorted(s.births+(ACT[s.n].gasp() if s.n in ACT and ACT[s.n].gasp else [])); sounds(s, s.near, s.births)
 if not W: sys.exit()
+def pr_at(s, t):
+    """Where the pull request is."""
+    a, b, u = s.mix(t); fa, fb = s.F[a], s.F[b]; pa = fa.get("pr", (-31,150,6.2)); pb = fb.get("pr", pa); return warp(tuple(x+(y-x)*u for x, y in zip(pa, pb)))+Vector((0,0,.10*math.sin(t*1.1)))
 # ---------- everything that moves besides the camera, the guide and the animals ----------
 bub, snow, frond = water.Bubbles(c), water.Snow(c), life.Fronds(c)
 beam = [spot(f"Lighthouse beam {i}", warp((30,75,61.4)), (0,0,0), c, (1,.84,.55), 2600000, 7.5, .35, .5) for i in range(2)]
@@ -259,7 +262,7 @@ def world(s, t):
     for o, e in SKY.items(): o.data.energy = e*up(g("sky", 1.0))
     if SOFT: SOFT.sea = sea
     sea.rest.outputs[0].default_value = up(g("rest", 1.0)); sea.at(t*24); day = ACT[n].day(t) if n in ACT else 1.0; sea.level.outputs[0].default_value = day; sea.fill.data.energy = 24000*(.25+.75*day)
-    pa, pb = fa.get("pr", (-31,150,6.2)), fb.get("pr", fa.get("pr", (-31,150,6.2))); PR.location = warp(tuple(x+(y-x)*u for x, y in zip(pa, pb)))+Vector((0,0,.10*math.sin(t*1.1)))
+    PR.location = pr_at(s, t)
     for i, b_ in enumerate(beam): d0 = fa.get("beam", 238)+t*(16 if n == 15 else 9)+180*i-(60 if n == 15 else 0); al = math.radians(d0); d = Vector((math.sin(al), math.cos(al), math.tan(math.radians((-8 if i == 0 else 2))))); b_.location = warp((30,75,61.4))+d*2.2; b_.rotation_euler = d.to_track_quat("-Z","Y").to_euler()
     lift = ease((t-when(4, "You approve"))/1.8) if n == 4 else 0
     for o, l0 in zip(bar, bar0): o.location = l0+Vector((0,0,4.2*lift))

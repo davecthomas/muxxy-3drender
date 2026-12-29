@@ -6,7 +6,7 @@ from muxxy_film.characters.guide import SIZE; from muxxy_film.characters.soft_oc
 for sh in SH:
     act, g = ACT.get(sh.n), SOFT; t0 = time.time(); g.begin(sh, act); J, C, A, B, G, THRU, THRA, NIL = [], [], [], [], [], [], [], []; R = np.tile(radius(U_)*SIZE, (8, 1)); spent = 0.0
     for f in range(-72, int(sh.end*24)+1):
-        t1 = time.time(); g.step(f, False); spent += time.time()-t1
+        PR.location = pr_at(sh, max(0, f/24)); t1 = time.time(); g.step(f, False); spent += time.time()-t1
         if act and f >= 0: act.at(f/24, tip)
         if not np.isfinite(g.o.joints).all(): print("  not a number at", round(f/24, 2))
         NIL.append(f) if f >= 0 and (np.linalg.norm(np.diff(g.o.joints, axis=1), axis=2) < .02).any() else 0
@@ -20,7 +20,7 @@ for sh in SH:
     if os.environ.get("WHO"):
         import collections; who = collections.Counter()
         for f in range(0, int(sh.end*24)+1, 6):
-            if act: act.at(f/24, tip)
+            PR.location = pr_at(sh, f/24); act.at(f/24, tip) if act else None
             mv = [q for q in g.stone.shot if q.place() or q.on]
             for k in range(8):
                 Q = J[f+72, k]

@@ -3,7 +3,7 @@ It works on the finished pose of each step and gives nothing back to the simulat
 import bpy, numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
-SKIP = ("Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubble","Floor weed","kit ","Water ","name ","cable","port","gland","Octopus","Muxxy","Pull request","Wordmark","Lantern","Motes","School","Bubbles","Fish","Manta","Eel","Whale","Jelly","Crab","Shark","Angler","Seahorse","Reef")
+SKIP = ("Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubble","Floor weed","kit ","Water ","name ","Octopus","Muxxy","Wordmark","Motes","School","Bubbles","Fish","Manta","Eel","Whale","Jelly","Crab","Shark","Angler","Seahorse","Reef")
 FREE = 4              # the first pieces of an arm belong to the body and do not bend away
 EASE, REST = .16, 1.1 # seconds for an arm to drift back to its own pose once the stone has gone, and while it still rests on it. The second is slow, or the arm would tremble
 CLEAR = .05           # metres kept between skin and stone
@@ -51,8 +51,8 @@ class Stone:
         at = s.m @ h[0]; n = (s.n @ h[1]).normalized()*s.way; d = p-at; l = d.length; side = d.dot(n) if s.shut else 1.0; return (l, d/l) if side >= 0 and l > 1e-4 else (-l, n if l < 1e-4 else -d/l)
 class Touch:
     def __init__(s, city, shot):
-        ok = lambda o: o.type == "MESH" and not o.name.startswith(SKIP) and not o.get("mark") and len(o.data.polygons) > 3 and "letters" not in o.name and "glow" not in o.name.lower()
-        s.still = [Stone(o, False) for o in city if ok(o) and not o.hide_render]; s.still = [q for q in s.still if q.on]; s.lo, s.hi = (np.array([getattr(q, k) for q in s.still]) for k in ("lo", "hi")); s.shot = [Stone(o, True) for o in shot if ok(o) and o.parent]; s.X = s.root = None; s.hits = 0; s.through_ = {}; s.past = {}; s.met = set()
+        ok = lambda o: o.type == "MESH" and not o.name.startswith(SKIP) and not o.get("mark") and len(o.data.polygons) > 3 and "letters" not in o.name and "glow" not in o.name.lower() and not (o.name.startswith("cable") and o.name.endswith("light")); carried = lambda o: o.parent is not None and o.parent.name == "Pull request"          # the block that the film moves about
+        s.still = [Stone(o, False) for o in city if ok(o) and not o.hide_render and not carried(o)]; s.still = [q for q in s.still if q.on]; s.lo, s.hi = (np.array([getattr(q, k) for q in s.still]) for k in ("lo", "hi")); s.shot = [Stone(o, True) for o in [*shot, *(o for o in city if carried(o))] if ok(o) and o.parent]; s.X = s.root = None; s.hits = 0; s.through_ = {}; s.past = {}; s.met = set()
     def about(s, lo, hi, moving):
         L = [s.still[i] for i in np.flatnonzero(((s.lo < hi) & (s.hi > lo)).all(1))]; return L+[q for q in moving if (q.lo < hi).all() and (q.hi > lo).all()]
     def __call__(s, P, R, held, fresh, dt):
