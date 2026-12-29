@@ -41,13 +41,14 @@ for n, v in V.items():
     if "take" in e: x = take(e["take"]); talk = lambda y: np.sqrt((y[np.abs(y) > .01]**2).mean()); voice(x*(talk(V[n])/talk(x)), film_time(n, e["take_at"]))         # as loud as the rest of its section
 # ---------- the sea: two recordings, looped with long joins so no seam is heard ----------
 def loop(x, first, join=8.0):
-    j = int(join*SR); o = np.zeros((N, 2), np.float32); a = 0; x = np.concatenate([x[int(first*SR):], x[:int(first*SR)]]) if first else x; y = fade(x, join, join)
-    while a < N: e = min(len(y), N-a); o[a:a+e] += y[:e]; a += len(y)-j
+    j = int(join*SR); o = np.zeros((N, 2), np.float32); a = -j;          # it starts before the film does, so the film opens with the sea already running
+    x = np.concatenate([x[int(first*SR):], x[:int(first*SR)]]) if first else x; y = fade(x, join, join)
+    while a < N: b, e = max(0, -a), min(len(y), N-a); o[a+b:a+e] += y[b:e]; a += len(y)-j
     return o
 deep = load(261002); bed += level(loop(low(load(482167), 2400), 0), BED)+level(loop(low(deep, 260), 40), DEEP)
 swell = 1+.22*np.sin(np.arange(N)/SR*2*np.pi/13.7)+.12*np.sin(np.arange(N)/SR*2*np.pi/31.3+1); bed *= swell[:, None].astype(np.float32)
 if 0 in at0:          # on the black screen the sea is only a murmur. It sinks as the ink covers the lens, and comes up again as the city opens
-    clock = np.arange(N)/SR; up = np.clip((clock-at0[1]+1.6)/2.6, 0, 1)**1.5; before = 1.5*np.clip((at0[0]+.2-clock)/1.1, 0, 1) if at0[0] > 0 else 0*up; bed *= (.10+.90*np.maximum(up, before))[:, None].astype(np.float32)
+    clock = np.arange(N)/SR; up = np.clip((clock-at0[1]+1.6)/2.6, 0, 1)**1.5; before = 2.4*np.clip(clock/.8, 0, 1)*np.clip((at0[0]+.2-clock)/1.1, 0, 1) if at0[0] > 0 else 0*up; bed *= (.10+.90*np.maximum(up, before))[:, None].astype(np.float32)
 # ---------- clips cut from the recordings ----------
 e, k = loud(deep); m = np.median(e); on = [i for i in range(2, len(e)-60) if e[i] > 2.1*m and e[i-1] <= 2.1*m]; bursts = []
 for i in on:
