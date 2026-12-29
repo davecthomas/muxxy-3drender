@@ -244,11 +244,11 @@
  },
  "2": {
   "start": 50.24,
-  "end": 72.38,
+  "end": 77.56,
   "cues": [
    {
     "words": "An idea",
-    "at": 52.2,
+    "at": 52.22,
     "frame": 1253,
     "event": "AN IDEA lights",
     "shot": null
@@ -289,796 +289,783 @@
     "shot": "02B"
    },
    {
-    "words": "a private network",
-    "at": 71.08,
-    "frame": 1706,
-    "event": "The guide goes through the arch and over the chasm",
+    "words": "The work then",
+    "at": 71.02,
+    "frame": 1705,
+    "event": "The goal goes through the arch",
+    "shot": null
+   },
+   {
+    "words": "in task sandboxes",
+    "at": 71.98,
+    "frame": 1728,
+    "event": "TASK SANDBOXES lights, and each task goes into one of its own",
     "shot": "02C"
+   },
+   {
+    "words": "auto-scaling",
+    "at": 74.02,
+    "frame": 1777,
+    "event": "AUTO-SCALING lights, and a new row of sandboxes lights",
+    "shot": null
+   },
+   {
+    "words": "more people",
+    "at": 75.96,
+    "frame": 1823,
+    "event": "Goals come in from more people, and more rows light",
+    "shot": null
    }
   ]
  },
  "3": {
-  "start": 76.38,
-  "end": 100.43,
+  "start": 81.56,
+  "end": 105.61,
   "cues": [
    {
     "words": "a technical design",
-    "at": 77.2,
-    "frame": 1853,
+    "at": 82.38,
+    "frame": 1977,
     "event": "The left page lights",
     "shot": null
    },
    {
     "words": "wrong late",
-    "at": 86.22,
-    "frame": 2069,
+    "at": 91.4,
+    "frame": 2194,
     "event": "Three lines turn amber, one for each word",
     "shot": null
    },
    {
     "words": "it fixes",
-    "at": 89.46,
-    "frame": 2147,
+    "at": 94.64,
+    "frame": 2271,
     "event": "The guide lays an arm on the right page",
     "shot": "03B"
    },
    {
     "words": "in a pull",
-    "at": 90.66,
-    "frame": 2176,
+    "at": 95.84,
+    "frame": 2300,
     "event": "The same lines turn cyan",
     "shot": null
    },
    {
     "words": "Or keep going",
-    "at": 97.3,
-    "frame": 2335,
+    "at": 102.48,
+    "frame": 2460,
     "event": "The lit lines lift off the page and drift to the Planner",
     "shot": null
    }
   ]
  },
  "4": {
-  "start": 104.43,
-  "end": 125.82,
+  "start": 109.61,
+  "end": 131.0,
   "cues": [
    {
     "words": "a planning agent",
-    "at": 106.25,
-    "frame": 2550,
+    "at": 111.43,
+    "frame": 2674,
     "event": "PLANNER lights",
     "shot": null
    },
    {
     "words": "small tasks",
-    "at": 109.87,
-    "frame": 2637,
+    "at": 115.05,
+    "frame": 2761,
     "event": "The trunk divides, and the task stones light from the bottom up",
     "shot": null
    },
    {
     "words": "a second model",
-    "at": 116.91,
-    "frame": 2806,
+    "at": 122.09,
+    "frame": 2930,
     "event": "REVIEW lights, and one line on the PLAN stone turns red",
     "shot": "04B"
    },
    {
     "words": "before any code",
-    "at": 119.15,
-    "frame": 2859,
+    "at": 124.33,
+    "frame": 2984,
     "event": "The red line turns cyan",
     "shot": null
    },
    {
     "words": "You approve",
-    "at": 121.45,
-    "frame": 2915,
+    "at": 126.63,
+    "frame": 3039,
     "event": "The bar lifts under YOU APPROVE",
     "shot": null
    }
   ]
  },
  "20": {
-  "start": 129.82,
-  "end": 146.46,
+  "start": 135.0,
+  "end": 151.64,
   "cues": [
    {
     "words": "one task",
-    "at": 130.08,
-    "frame": 3122,
+    "at": 135.26,
+    "frame": 3246,
     "event": "One task leaves the Planner as a light, and its path stays lit behind it",
     "shot": null
    },
    {
     "words": "The Scheduler",
-    "at": 132.46,
-    "frame": 3179,
+    "at": 137.64,
+    "frame": 3303,
     "event": "SCHEDULER lights as the task arrives",
     "shot": "20B"
    },
    {
     "words": "a sandbox",
-    "at": 135.74,
-    "frame": 3258,
+    "at": 140.92,
+    "frame": 3382,
     "event": "SANDBOXES lights, and the task goes in",
     "shot": null
    },
    {
     "words": "the gateway",
-    "at": 137.94,
-    "frame": 3310,
+    "at": 143.12,
+    "frame": 3435,
     "event": "GATEWAY lights, and amber light runs to the models",
     "shot": null
    },
    {
     "words": "own tests",
-    "at": 139.7,
-    "frame": 3353,
+    "at": 144.88,
+    "frame": 3477,
     "event": "TESTS lights",
     "shot": null
    },
    {
     "words": "Another agent",
-    "at": 141.0,
-    "frame": 3384,
+    "at": 146.18,
+    "frame": 3508,
     "event": "REVIEW lights",
     "shot": null
    },
    {
     "words": "merges into main",
-    "at": 143.8,
-    "frame": 3451,
+    "at": 148.98,
+    "frame": 3575,
     "event": "MAIN lights",
     "shot": null
    },
    {
     "words": "it deploys",
-    "at": 145.44,
-    "frame": 3490,
+    "at": 150.62,
+    "frame": 3615,
     "event": "DEPLOY lights, and the whole path glows",
     "shot": null
    }
   ]
  },
  "5": {
-  "start": 129.82,
-  "end": 148.91,
+  "start": 135.0,
+  "end": 154.09,
   "cues": [
    {
     "words": "Every task",
-    "at": 129.82,
-    "frame": 3116,
+    "at": 135.0,
+    "frame": 3240,
     "event": "A task stone leaves its niche",
     "shot": null
    },
    {
     "words": "The kill switch",
-    "at": 134.4,
-    "frame": 3226,
+    "at": 139.6,
+    "frame": 3350,
     "event": "KILL SWITCH lights, then each gate on its own words",
     "shot": "05B"
    },
    {
-    "words": "a free sandbox",
-    "at": 140.38,
-    "frame": 3369,
-    "event": "The top gate opens",
+    "words": "an available task",
+    "at": 145.42,
+    "frame": 3490,
+    "event": "AVAILABLE TASK SANDBOX lights, and the top gate opens",
     "shot": null
    },
    {
     "words": "many fronts",
-    "at": 147.38,
-    "frame": 3537,
+    "at": 152.56,
+    "frame": 3661,
     "event": "A row of task stones goes through together",
     "shot": null
    }
   ]
  },
  "6": {
-  "start": 152.91,
-  "end": 167.15,
+  "start": 158.09,
+  "end": 172.33,
   "cues": [
    {
     "words": "a bad night",
-    "at": 154.25,
-    "frame": 3702,
+    "at": 159.43,
+    "frame": 3826,
     "event": "The daylight fails for a moment",
     "shot": null
    },
    {
     "words": "saves every step",
-    "at": 158.27,
-    "frame": 3798,
+    "at": 163.45,
+    "frame": 3923,
     "event": "The sealed chambers light, one after another",
     "shot": null
    },
    {
     "words": "a server restarts",
-    "at": 160.81,
-    "frame": 3859,
+    "at": 165.99,
+    "frame": 3984,
     "event": "The light goes out in the open chamber",
     "shot": "06B"
    },
    {
     "words": "the last one",
-    "at": 165.79,
-    "frame": 3979,
+    "at": 170.97,
+    "frame": 4103,
     "event": "It comes back in the same chamber",
     "shot": null
    }
   ]
  },
  "7": {
-  "start": 171.15,
-  "end": 203.34,
+  "start": 176.33,
+  "end": 208.52,
   "cues": [
    {
     "words": "Every piece",
-    "at": 171.15,
-    "frame": 4108,
+    "at": 176.33,
+    "frame": 4232,
     "event": "The gears start to turn",
     "shot": null
    },
    {
     "words": "The router",
-    "at": 173.77,
-    "frame": 4170,
+    "at": 178.95,
+    "frame": 4295,
     "event": "ROUTER lights",
     "shot": "07B"
    },
    {
     "words": "Easy work",
-    "at": 180.41,
-    "frame": 4330,
+    "at": 185.59,
+    "frame": 4454,
     "event": "EASY lights, and its wheel opens",
     "shot": null
    },
    {
     "words": "Hard work",
-    "at": 182.95,
-    "frame": 4391,
+    "at": 188.13,
+    "frame": 4515,
     "event": "COMPLEX lights",
     "shot": null
    },
    {
     "words": "the next pair",
-    "at": 188.13,
-    "frame": 4515,
+    "at": 193.31,
+    "frame": 4639,
     "event": "The light moves to STANDARD",
     "shot": null
    },
    {
     "words": "next tier",
-    "at": 191.39,
-    "frame": 4593,
+    "at": 196.57,
+    "frame": 4718,
     "event": "The light crosses to COMPLEX",
     "shot": null
    },
    {
     "words": "The judge",
-    "at": 194.37,
-    "frame": 4665,
+    "at": 199.55,
+    "frame": 4789,
     "event": "The stem of the fork goes dark, then fills from a second source",
     "shot": null
    }
   ]
  },
  "8": {
-  "start": 207.34,
-  "end": 222.58,
+  "start": 212.52,
+  "end": 227.76,
   "cues": [
    {
     "words": "in parallel",
-    "at": 212.84,
-    "frame": 5108,
+    "at": 218.02,
+    "frame": 5233,
     "event": "The bells light together",
     "shot": "08B"
    },
    {
     "words": "can add",
-    "at": 216.58,
-    "frame": 5198,
+    "at": 221.76,
+    "frame": 5322,
     "event": "The bells on the added servers light, row by row",
     "shot": "08C"
    },
    {
     "words": "No agent",
-    "at": 218.12,
-    "frame": 5235,
+    "at": 223.3,
+    "frame": 5359,
     "event": "Drop into one bell",
     "shot": "08D"
    },
    {
     "words": "push code",
-    "at": 221.5,
-    "frame": 5316,
+    "at": 226.68,
+    "frame": 5440,
     "event": "The guide's arm finds only the agent block",
     "shot": null
    }
   ]
  },
  "9": {
-  "start": 226.58,
-  "end": 248.28,
+  "start": 231.76,
+  "end": 253.46,
   "cues": [
    {
     "words": "the egress proxy",
-    "at": 230.38,
-    "frame": 5529,
+    "at": 235.56,
+    "frame": 5654,
     "event": "EGRESS PROXY lights",
     "shot": null
    },
    {
     "words": "on its list",
-    "at": 233.2,
-    "frame": 5597,
+    "at": 238.38,
+    "frame": 5721,
     "event": "The walled-up openings stay dark",
     "shot": null
    },
    {
     "words": "the HTTP Gateway",
-    "at": 236.12,
-    "frame": 5667,
+    "at": 241.3,
+    "frame": 5791,
     "event": "Through the strait to the vault",
     "shot": "09B"
    },
    {
     "words": "the keys",
-    "at": 239.18,
-    "frame": 5740,
+    "at": 244.36,
+    "frame": 5865,
     "event": "The brass key lights",
     "shot": null
    },
    {
     "words": "prices every turn",
-    "at": 242.7,
-    "frame": 5825,
+    "at": 247.88,
+    "frame": 5949,
     "event": "A mark lights on the vault door for each turn",
     "shot": null
    }
   ]
  },
  "10": {
-  "start": 252.28,
-  "end": 291.67,
+  "start": 257.46,
+  "end": 296.85,
   "cues": [
    {
     "words": "the stone under",
-    "at": 252.7,
-    "frame": 6065,
+    "at": 257.88,
+    "frame": 6189,
     "event": "The amber seam round the foundation lights",
     "shot": null
    },
    {
     "words": "AI API Unified",
-    "at": 257.38,
-    "frame": 6177,
+    "at": 262.56,
+    "frame": 6301,
     "event": "AI-API-UNIFIED lights",
     "shot": null
    },
    {
     "words": "many makers",
-    "at": 266.4,
-    "frame": 6393,
+    "at": 271.58,
+    "frame": 6518,
     "event": "Up and over the edge of the city",
     "shot": "10B"
    },
    {
     "words": "Anthropic",
-    "at": 268.26,
-    "frame": 6438,
+    "at": 273.44,
+    "frame": 6562,
     "event": "ANTHROPIC lights",
     "shot": null
    },
    {
     "words": "OpenAI",
-    "at": 269.96,
-    "frame": 6479,
+    "at": 275.14,
+    "frame": 6603,
     "event": "OPENAI lights",
     "shot": null
    },
    {
     "words": "Google",
-    "at": 271.4,
-    "frame": 6513,
+    "at": 276.58,
+    "frame": 6638,
     "event": "GOOGLE lights",
     "shot": null
    },
    {
     "words": "a better model",
-    "at": 276.54,
-    "frame": 6637,
+    "at": 281.72,
+    "frame": 6761,
     "event": "One cable dims and another fills",
     "shot": null
    },
    {
     "words": "ready for the",
-    "at": 290.24,
-    "frame": 6966,
+    "at": 295.42,
+    "frame": 7090,
     "event": "All three cables run bright",
     "shot": null
    }
   ]
  },
  "11": {
-  "start": 295.67,
-  "end": 304.66,
+  "start": 300.85,
+  "end": 309.84,
   "cues": [
    {
     "words": "the pull request",
-    "at": 296.71,
-    "frame": 7121,
+    "at": 301.89,
+    "frame": 7245,
     "event": "The block slides under CODE HOST",
     "shot": null
    },
    {
     "words": "own checks",
-    "at": 298.91,
-    "frame": 7174,
+    "at": 304.09,
+    "frame": 7298,
     "event": "CHECKS lights, then each check mark",
     "shot": "11B"
    },
    {
     "words": "a fix run",
-    "at": 301.95,
-    "frame": 7247,
+    "at": 307.13,
+    "frame": 7371,
     "event": "A red mark sends a pulse back along the aqueduct",
     "shot": null
    }
   ]
  },
  "12": {
-  "start": 308.66,
-  "end": 331.6,
+  "start": 313.84,
+  "end": 336.78,
   "cues": [
    {
     "words": "one question",
-    "at": 310.88,
-    "frame": 7461,
+    "at": 316.06,
+    "frame": 7585,
     "event": "The question on the gate lights",
     "shot": null
    },
    {
     "words": "make main worse",
-    "at": 312.4,
-    "frame": 7498,
+    "at": 317.58,
+    "frame": 7622,
     "event": "The scales tip",
     "shot": null
    },
    {
     "words": "Muxxy fixes it",
-    "at": 314.58,
-    "frame": 7550,
+    "at": 319.76,
+    "frame": 7674,
     "event": "FIX RUN lights",
     "shot": null
    },
    {
     "words": "Smaller findings",
-    "at": 317.22,
-    "frame": 7613,
+    "at": 322.4,
+    "frame": 7738,
     "event": "FOLLOW-UP lights",
     "shot": null
    },
    {
     "words": "a person wrote",
-    "at": 324.72,
-    "frame": 7793,
+    "at": 329.9,
+    "frame": 7918,
     "event": "The second block turns to face us",
     "shot": "12B"
    },
    {
     "words": "fix it",
-    "at": 328.36,
-    "frame": 7881,
+    "at": 333.54,
+    "frame": 8005,
     "event": "A cracked corner closes",
     "shot": null
    },
    {
     "words": "where it stops",
-    "at": 330.22,
-    "frame": 7925,
+    "at": 335.4,
+    "frame": 8050,
     "event": "The guide holds the block still",
     "shot": null
    }
   ]
  },
  "13": {
-  "start": 335.6,
-  "end": 348.99,
+  "start": 340.78,
+  "end": 354.17,
   "cues": [
    {
     "words": "can merge",
-    "at": 338.1,
-    "frame": 8114,
+    "at": 343.28,
+    "frame": 8239,
     "event": "MAIN lights",
     "shot": null
    },
    {
     "words": "The task is",
-    "at": 339.86,
-    "frame": 8157,
+    "at": 345.04,
+    "frame": 8281,
     "event": "The block seats in the gap",
     "shot": "13B"
    },
    {
     "words": "reports it live",
-    "at": 342.24,
-    "frame": 8214,
+    "at": 347.42,
+    "frame": 8338,
     "event": "The deploy lantern flares",
     "shot": null
    },
    {
     "words": "day and night",
-    "at": 347.62,
-    "frame": 8343,
+    "at": 352.8,
+    "frame": 8467,
     "event": "Light and dark pass over the wall as more blocks arrive",
     "shot": null
    }
   ]
  },
- "14": {
-  "start": 352.99,
-  "end": 372.18,
-  "cues": [
-   {
-    "words": "Agent Chat",
-    "at": 354.23,
-    "frame": 8502,
-    "event": "The table lights",
-    "shot": null
-   },
-   {
-    "words": "A skeptic",
-    "at": 358.11,
-    "frame": 8595,
-    "event": "The light finds the SKEPTIC, then each figure on its own word",
-    "shot": null
-   },
-   {
-    "words": "You decide",
-    "at": 363.43,
-    "frame": 8722,
-    "event": "DECISION lights",
-    "shot": "14B"
-   },
-   {
-    "words": "rules file",
-    "at": 368.51,
-    "frame": 8844,
-    "event": "REPO RULES lights, and a pulse leaves for the code host",
-    "shot": null
-   }
-  ]
- },
  "15": {
-  "start": 376.18,
-  "end": 394.13,
+  "start": 358.17,
+  "end": 376.11,
   "cues": [
    {
     "words": "Some tasks stop",
-    "at": 376.18,
-    "frame": 9028,
+    "at": 358.17,
+    "frame": 8596,
     "event": "One channel to the Scheduler turns red",
     "shot": null
    },
    {
     "words": "the Task Manager",
-    "at": 379.44,
-    "frame": 9107,
+    "at": 361.43,
+    "frame": 8674,
     "event": "TASK MANAGER lights, and the beam comes round",
     "shot": null
    },
    {
     "words": "the next step",
-    "at": 382.12,
-    "frame": 9171,
+    "at": 364.11,
+    "frame": 8739,
     "event": "The guide leaves for the red channel",
     "shot": "15B"
    },
    {
     "words": "a stronger model",
-    "at": 386.58,
-    "frame": 9278,
+    "at": 368.57,
+    "frame": 8846,
     "event": "The red channel fills with cyan",
     "shot": null
    },
    {
     "words": "Talk with Muxxy",
-    "at": 391.4,
-    "frame": 9394,
+    "at": 373.39,
+    "frame": 8961,
     "event": "The lantern pulses with the sound of a voice",
     "shot": null
    }
   ]
  },
  "16": {
-  "start": 398.13,
-  "end": 417.77,
+  "start": 380.11,
+  "end": 399.76,
   "cues": [
    {
     "words": "a label to",
-    "at": 401.11,
-    "frame": 9627,
+    "at": 383.09,
+    "frame": 9194,
     "event": "The eye opens",
     "shot": null
    },
    {
     "words": "Every five minutes",
-    "at": 402.85,
-    "frame": 9668,
+    "at": 384.83,
+    "frame": 9236,
     "event": "The ticks light round the ring",
     "shot": null
    },
    {
     "words": "plans each one",
-    "at": 405.83,
-    "frame": 9740,
+    "at": 387.81,
+    "frame": 9308,
     "event": "The issue stones cross the water",
     "shot": "16B"
    },
    {
     "words": "the same review",
-    "at": 408.89,
-    "frame": 9813,
+    "at": 390.87,
+    "frame": 9381,
     "event": "They pass into the eye and out along the aqueduct",
     "shot": null
    },
    {
     "words": "Month after month",
-    "at": 413.83,
-    "frame": 9932,
+    "at": 395.81,
+    "frame": 9500,
     "event": "The daylight swings round the ring, faster and faster",
     "shot": null
    }
   ]
  },
  "17": {
-  "start": 421.77,
-  "end": 435.41,
+  "start": 403.76,
+  "end": 417.4,
   "cues": [
    {
     "words": "Postgres",
-    "at": 423.95,
-    "frame": 10175,
+    "at": 405.94,
+    "frame": 9742,
     "event": "Through the opening and down to the pool",
     "shot": "17B"
    },
    {
     "words": "goal plan",
-    "at": 425.77,
-    "frame": 10218,
+    "at": 407.76,
+    "frame": 9786,
     "event": "The pillars light, one word at a time",
     "shot": null
    },
    {
     "words": "The Event service",
-    "at": 428.05,
-    "frame": 10273,
+    "at": 410.04,
+    "frame": 9841,
     "event": "The violet thread lights",
     "shot": "17C"
    },
    {
     "words": "in order",
-    "at": 430.05,
-    "frame": 10321,
+    "at": 412.04,
+    "frame": 9889,
     "event": "The letters light one after another up the column",
     "shot": null
    }
   ]
  },
  "18": {
-  "start": 439.41,
-  "end": 467.5,
+  "start": 421.4,
+  "end": 449.49,
   "cues": [
    {
     "words": "the problems",
-    "at": 443.33,
-    "frame": 10640,
+    "at": 425.32,
+    "frame": 10208,
     "event": "The low cracks in the statue burn red",
     "shot": null
    },
    {
     "words": "file each one",
-    "at": 449.05,
-    "frame": 10777,
+    "at": 431.04,
+    "frame": 10345,
     "event": "A stone leaves the base for the watching eye",
     "shot": null
    },
    {
     "words": "plans the fix",
-    "at": 452.17,
-    "frame": 10852,
+    "at": 434.16,
+    "frame": 10420,
     "event": "The lowest crack turns from red to amber",
     "shot": null
    },
    {
     "words": "ships it",
-    "at": 454.51,
-    "frame": 10908,
+    "at": 436.5,
+    "frame": 10476,
     "event": "Gold and light run up the seams",
     "shot": "18B"
    },
    {
     "words": "it worked",
-    "at": 458.65,
-    "frame": 11008,
+    "at": 440.64,
+    "frame": 10575,
     "event": "The guide lays an arm on the last crack",
     "shot": null
    },
    {
     "words": "the issue opens",
-    "at": 461.81,
-    "frame": 11083,
+    "at": 443.8,
+    "frame": 10651,
     "event": "One crack glows red again, then closes",
     "shot": null
    },
    {
     "words": "finds its own",
-    "at": 464.55,
-    "frame": 11149,
+    "at": 446.54,
+    "frame": 10717,
     "event": "Every seam is closed, and the statue's eyes light",
     "shot": null
    }
   ]
  },
  "19": {
-  "start": 471.5,
-  "end": 490.08,
+  "start": 453.49,
+  "end": 472.07,
   "cues": [
    {
     "words": "built with Muxxy",
-    "at": 472.24,
-    "frame": 11334,
+    "at": 454.23,
+    "frame": 10902,
     "event": "The whole city is in frame, with every channel and cable lit",
     "shot": null
    },
    {
     "words": "five hundred",
-    "at": 475.86,
-    "frame": 11421,
+    "at": 457.85,
+    "frame": 10988,
     "event": "Lights race along the wall of merged blocks",
     "shot": null
    },
    {
     "words": "a goal tonight",
-    "at": 479.98,
-    "frame": 11520,
+    "at": 461.97,
+    "frame": 11087,
     "event": "The guide settles into the pose from the logo, and the name lights",
     "shot": "19B"
    },
    {
     "words": "what is waiting",
-    "at": 481.32,
-    "frame": 11552,
+    "at": 463.31,
+    "frame": 11119,
     "event": "The tagline stone rises, and both lines light: THE OPEN META-HARNESS FOR CONVERTING IDEAS TO DEPLOYED CODE, AT SCALE",
     "shot": null
    },
    {
     "words": "in the morning",
-    "at": 481.92,
-    "frame": 11566,
+    "at": 463.91,
+    "frame": 11134,
     "event": "The first light of day comes down through the water",
     "shot": null
    },
    {
     "words": "Ask for an",
-    "at": 483.86,
-    "frame": 11613,
+    "at": 465.85,
+    "frame": 11180,
     "event": "The closing stone rises: ASK FOR AN ACCOUNT TODAY, and MUXXY.WEB.APP",
     "shot": null
    },
    {
     "words": "your ideas to",
-    "at": 486.94,
-    "frame": 11687,
+    "at": 468.93,
+    "frame": 11254,
     "event": "Ideas swim in to one arm and leave the other as deployed code",
     "shot": null
    },
    {
     "words": "faster with",
-    "at": 488.06,
-    "frame": 11713,
+    "at": 470.05,
+    "frame": 11281,
     "event": "They come faster, and the finished stones stack up",
     "shot": null
    }

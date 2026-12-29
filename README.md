@@ -77,7 +77,7 @@ Git ignores these folders, which the commands make as they need them:
 
 | To change | Edit | Then run |
 |---|---|---|
-| What happens in a section | `muxxy_film/shots/opening.py` (section 0, on black), `acts.py` (section 1), `acts2.py` (2 to 13), `acts3.py` (14 to 19) or `acts4.py` (20) | `make still N=7 AT=12,14.5` to see single moments, then `make redo N=7` and `make film` |
+| What happens in a section | `muxxy_film/shots/opening.py` (section 0, on black), `acts.py` (section 1), `acts2.py` (2 to 13), `acts3.py` (15 to 19) or `acts4.py` (20) | `make still N=7 AT=12,14.5` to see single moments, then `make redo N=7` and `make film` |
 | Camera positions, lenses and the guide's place | `muxxy_film/shots/film.py` | the same |
 | Which words start which moment | `muxxy_film/shots/cues.py` | `make cues`, then the same |
 | How the guide swims | `muxxy_film/characters/octopus.py` | `make redo` for each section, then `make film` |
