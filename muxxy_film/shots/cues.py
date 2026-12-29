@@ -9,6 +9,7 @@ CUES = {
  2: [("An idea","AN IDEA lights"),("A design document","A DOCUMENT lights"),("Issues from","ISSUES lights"),("A pull request","A PULL REQUEST lights"),("Or a label","A LABEL lights, and stays lit"),("The Edge","EDGE lights","02B"),("a private network","The guide goes through the arch and over the chasm","02C")],
  3: [("a technical design","The left page lights"),("wrong late","Three lines turn amber, one for each word"),("it fixes","The guide lays an arm on the right page","03B"),("in a pull","The same lines turn cyan"),("Or keep going","The lit lines lift off the page and drift to the Planner")],
  4: [("a planning agent","PLANNER lights"),("small tasks","The trunk divides, and the task stones light from the bottom up"),("a second model","REVIEW lights, and one line on the PLAN stone turns red","04B"),("before any code","The red line turns cyan"),("You approve","The bar lifts under YOU APPROVE")],
+ 20: [("one task","One task leaves the Planner as a light, and its path stays lit behind it"),("The Scheduler","SCHEDULER lights as the task arrives","20B"),("a sandbox","SANDBOXES lights, and the task goes in"),("the gateway","GATEWAY lights, and amber light runs to the models"),("own tests","TESTS lights"),("Another agent","REVIEW lights"),("merges into main","MAIN lights"),("it deploys","DEPLOY lights, and the whole path glows")],
  5: [("Every task","A task stone leaves its niche"),("The kill switch","KILL SWITCH lights, then each gate on its own words","05B"),("a free sandbox","The top gate opens"),("many fronts","A row of task stones goes through together")],
  6: [("a bad night","The daylight fails for a moment"),("saves every step","The sealed chambers light, one after another"),("a server restarts","The light goes out in the open chamber","06B"),("the last one","It comes back in the same chamber")],
  7: [("Every piece","The gears start to turn"),("The router","ROUTER lights","07B"),("Easy work","EASY lights, and its wheel opens"),("Hard work","COMPLEX lights"),("the next pair","The light moves to STANDARD"),("next tier","The light crosses to COMPLEX"),("The judge","The stem of the fork goes dark, then fills from a second source")],
@@ -36,7 +37,7 @@ def timeline():
             i = next((i for i in range(frm, len(toks)-len(q)+1) if toks[i:i+len(q)] == q), None)
             assert i is not None, f"scene {n}: cue words not in the narration: {c[0]}"
             frm = i; rows.append(dict(words=c[0], at=round(at+ws[i][1], 2), frame=round((at+ws[i][1])*FPS), event=c[1], shot=c[2] if len(c) > 2 else None))
-        out[n] = dict(start=round(at, 2), end=round(at+L[f"{n:02d}"], 2), cues=rows); at = here if n == 0 else at+L[f"{n:02d}"]+TRAVEL          # the opening was added later, so it does not move the others
+        out[n] = dict(start=round(at, 2), end=round(at+L[f"{n:02d}"], 2), cues=rows); at = here if n in (0, 20) else at+L[f"{n:02d}"]+TRAVEL          # the opening and section 20 were added later, so they do not move the others
     return out
 if __name__ == "__main__":
     t = timeline(); json.dump(t, open(f"{ROOT}/data/timeline.json", "w"), indent=1)

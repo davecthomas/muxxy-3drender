@@ -22,6 +22,11 @@ class Sea:
         s.img = bpy.data.images.load(f"{ROOT}/assets/textures/caustics/sea_0001.png"); s.img.source = "SEQUENCE"; s.img.colorspace_settings.name = "Non-Color"
         s.mask = bpy.data.images.new("Openings", MASK, MASK, float_buffer=True); s.mask.colorspace_settings.name = "Non-Color"
         s.swap = []; s.lamp = True; s.pattern(power); s.lamp = False; s.surface(); s.fill = s.sky()
+    def clear(s, scatter=float(os.environ.get("DENS", ".0036")), absorb=float(os.environ.get("ABS", ".0085")), top=SURF):
+        """How far one can see, and how deep the water is. A shot from high up needs clearer and deeper water than one in the streets."""
+        k = (top+160)/(SURF+160); s.box.scale.z = k; s.box.location.z = 160*(k-1); s.top.location.z = top-SURF
+        for x in bpy.data.materials["Sea water"].node_tree.nodes:
+            if x.type in ("VOLUME_SCATTER","VOLUME_ABSORPTION"): x.inputs["Density"].default_value = scatter if x.type == "VOLUME_SCATTER" else absorb
     def seq(s, n, vec, off=0):
         if s.lamp:
             i = bpy.data.images.load(f"{ROOT}/assets/textures/caustics/sea_0001.png", check_existing=False); i.colorspace_settings.name = "Non-Color"; s.swap.append((i, off)); return n("ShaderNodeTexImage", {"image":i,"interpolation":"Linear","extension":"REPEAT"}, Vector=vec).outputs["Color"]

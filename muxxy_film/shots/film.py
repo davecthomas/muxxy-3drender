@@ -38,6 +38,12 @@ SCENES = [
   frames=[
    F("04A",(-8.5,40.6,2.6),(1.5,60,16),17,hover((-9.4,51.4,8.4),(0,59,14)),"Extreme low angle. PLANNER is carved at the base. Above it a trunk of light divides into branches, and each branch ends in a task stone."),
    F("04B",(8.5,50,4.6),(33,50,8.4),23,hover((29.0,50,5.0),(32.3,51,14.7)),"REVIEW and PLAN are standing stones on each side of the arch, turned to face each other. The arch reads YOU APPROVE. The guide waits under the bar, and it lifts.")]),
+ dict(n=20, title="One task, start to finish", place="High over the city", move="Start over the Planner, then rise and draw back until every building is in frame, and hold there while the task crosses the city.",
+  vo="Follow one task the whole way. The Scheduler starts it. An agent writes the code in a sandbox, and gets its model through the gateway. The repo's own tests run. Another agent reviews the change. Then it merges into main, and it deploys.",
+  light="The city is dim. The task is the brightest thing in it, and it lights each building as it arrives.",
+  frames=[
+   F("20A",(-14,4,50),(34,66,14),24,hover((-12.4,14.3,44.1),(0,59,20)),"High over the Planner court. A bead of light leaves the Planner and runs along the channel to the Task service."),
+   F("20B",(-30,-64,150),(2,108,0),21,hover((-37.0,-53.2,137.8),(95,56,40)),"The whole city from the south. The task leaves a lit line behind it, and the name of each building comes up as it arrives. Amber light runs from the sandboxes to the gateway and on to the models. Violet light runs from each building to the Event service.",go=5.0,late=2.2,rest=.30,flow=.5)]),
  dict(n=5, title="The Scheduler", place="The east street", move="Fast tracking shot along the niches, then rise and look down the whole flight of gates before diving through them.",
   vo="Every task passes the same gates, in the same order. The kill switch, outside systems, the goal, its budget, the files it will change, and a free sandbox. Tasks that touch different files run at the same time, so a big goal moves on many fronts at once.",
   light="Cyan from the filled niches on the left. One shaft falls down the flight of gates.",
@@ -150,6 +156,7 @@ POINTS = {
  2: [("An idea",(-17.5,-44.5,6),"AN IDEA"),("A design document",(-10,-40.5,6),"A DOCUMENT"),("Issues from",(8.2,-39.5,6),"ISSUES"),("A pull request",(14.8,-42,6),"A PULL REQUEST"),("Or a label",(21,-46,6),"A LABEL"),("The Edge",(0,-7,19),"EDGE"),("a private network",(0,59,14),"the private network")],
  3: [("a technical design",(-39,48,10),"REVIEW page"),("it fixes",(-34.5,53,10.5),"IMPROVE page")],
  4: [("a planning agent",(0,59,6),"PLANNER"),("small tasks",(2,59,21),"the task stones"),("a second model",(26,56,6),"REVIEW stone"),("You approve",(32.3,50,14.7),"YOU APPROVE")],
+ 20: [("one task",(0,59,20),"PLANNER"),("The Scheduler",(94,50,36),"SCHEDULER"),("a sandbox",(110,168,6),"SANDBOXES"),("the gateway",(26,176,16),"GATEWAY"),("own tests",(-41,150,18),"CHECKS"),("Another agent",(-69,150,18),"REVIEW"),("merges into main",(-119,150,12),"MAIN"),("it deploys",(-145,150,37),"DEPLOY")],
  5: [("Every task",(60,55,9),"TASK SERVICE"),("The kill switch",(62.4,49.7,9.35),"KILL SWITCH"),("outside systems",(68.4,49.7,13.55),"OUTSIDE SYSTEMS"),("the goal",(74.4,49.7,18.15),"GOAL"),("its budget",(80.4,49.7,23.15),"BUDGET"),("the files",(86.4,49.7,28.65),"FILES"),("a free sandbox",(92.4,49.7,34.55),"FREE SANDBOX")],
  6: [("Temporal saves",(121,52,18),"TEMPORAL"),("a server restarts",(126,48.5,26.5),"a chamber")],
  7: [("The router",(89.5,97,19),"ROUTER"),("Easy work",(83.4,97,7),"EASY"),("Hard work",(95.6,97,7),"COMPLEX"),("the next pair",(89.5,97,7),"STANDARD"),("The judge",(89.5,97,14),"the fork")],

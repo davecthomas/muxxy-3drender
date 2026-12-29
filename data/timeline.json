@@ -379,6 +379,68 @@
    }
   ]
  },
+ "20": {
+  "start": 129.82,
+  "end": 146.46,
+  "cues": [
+   {
+    "words": "one task",
+    "at": 130.08,
+    "frame": 3122,
+    "event": "One task leaves the Planner as a light, and its path stays lit behind it",
+    "shot": null
+   },
+   {
+    "words": "The Scheduler",
+    "at": 132.46,
+    "frame": 3179,
+    "event": "SCHEDULER lights as the task arrives",
+    "shot": "20B"
+   },
+   {
+    "words": "a sandbox",
+    "at": 135.74,
+    "frame": 3258,
+    "event": "SANDBOXES lights, and the task goes in",
+    "shot": null
+   },
+   {
+    "words": "the gateway",
+    "at": 137.94,
+    "frame": 3310,
+    "event": "GATEWAY lights, and amber light runs to the models",
+    "shot": null
+   },
+   {
+    "words": "own tests",
+    "at": 139.7,
+    "frame": 3353,
+    "event": "TESTS lights",
+    "shot": null
+   },
+   {
+    "words": "Another agent",
+    "at": 141.0,
+    "frame": 3384,
+    "event": "REVIEW lights",
+    "shot": null
+   },
+   {
+    "words": "merges into main",
+    "at": 143.8,
+    "frame": 3451,
+    "event": "MAIN lights",
+    "shot": null
+   },
+   {
+    "words": "it deploys",
+    "at": 145.44,
+    "frame": 3490,
+    "event": "DEPLOY lights, and the whole path glows",
+    "shot": null
+   }
+  ]
+ },
  "5": {
   "start": 129.82,
   "end": 148.91,

@@ -1,6 +1,6 @@
 # The Muxxy film: full script
 
-Running time 7:48. The narrator is Google's Chirp 3 HD voice Enceladus (British English), at 0.9 speed.
+Running time 8:06. The narrator is Google's Chirp 3 HD voice Enceladus (British English), at 0.9 speed.
 
 This file is written by `make script` from `muxxy_film/shots/film.py`, `muxxy_film/shots/cues.py` and the recorded narration in `assets/audio/narration/`. Change those files, then run it again. Times count from the start of the finished film.
 
@@ -149,9 +149,34 @@ To build, a planning agent reads your repositories and breaks the goal into smal
 | 2:06.4 | before any code | The red line turns cyan |
 | 2:08.7 | You approve | The bar lifts under YOU APPROVE |
 
-## 5. The Scheduler
+## 20. One task, start to finish
 
 Starts at 2:13.8
+
+**Narration**
+
+Follow one task the whole way. The Scheduler starts it. An agent writes the code in a sandbox, and gets its model through the gateway. The repo's own tests run. Another agent reviews the change. Then it merges into main, and it deploys.
+
+**On screen**
+
+20A, from 2:13.8, 24 mm lens. High over the Planner court. A bead of light leaves the Planner and runs along the channel to the Task service.
+
+20B, from 2:17.4, 21 mm lens. The whole city from the south. The task leaves a lit line behind it, and the name of each building comes up as it arrives. Amber light runs from the sandboxes to the gateway and on to the models. Violet light runs from each building to the Event service.
+
+| Time | Spoken words | What happens |
+|---|---|---|
+| 2:15.1 | one task | One task leaves the Planner as a light, and its path stays lit behind it |
+| 2:17.4 | The Scheduler | SCHEDULER lights as the task arrives |
+| 2:20.7 | a sandbox | SANDBOXES lights, and the task goes in |
+| 2:22.9 | the gateway | GATEWAY lights, and amber light runs to the models |
+| 2:24.7 | own tests | TESTS lights |
+| 2:26.0 | Another agent | REVIEW lights |
+| 2:28.8 | merges into main | MAIN lights |
+| 2:30.4 | it deploys | DEPLOY lights, and the whole path glows |
+
+## 5. The Scheduler
+
+Starts at 2:32.2
 
 **Narration**
 
@@ -159,20 +184,20 @@ Every task passes the same gates, in the same order. The kill switch, outside sy
 
 **On screen**
 
-05A, from 2:13.8, 19 mm lens. A task leaves its niche, and more line up behind it.
+05A, from 2:32.2, 19 mm lens. A task leaves its niche, and more line up behind it.
 
-05B, from 2:19.4, 19 mm lens. The task climbs six gates in order: KILL SWITCH, OUTSIDE SYSTEMS, GOAL, BUDGET, FILES, FREE SANDBOX. Each gate gets a tick. Then API, UI, DATA and DOCS set off side by side, with many more behind them.
+05B, from 2:37.7, 19 mm lens. The task climbs six gates in order: KILL SWITCH, OUTSIDE SYSTEMS, GOAL, BUDGET, FILES, FREE SANDBOX. Each gate gets a tick. Then API, UI, DATA and DOCS set off side by side, with many more behind them.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 2:14.8 | Every task | A task stone leaves its niche |
-| 2:19.4 | The kill switch | KILL SWITCH lights, then each gate on its own words |
-| 2:25.4 | a free sandbox | The top gate opens |
-| 2:32.4 | many fronts | A row of task stones goes through together |
+| 2:33.2 | Every task | A task stone leaves its niche |
+| 2:37.7 | The kill switch | KILL SWITCH lights, then each gate on its own words |
+| 2:43.7 | a free sandbox | The top gate opens |
+| 2:50.7 | many fronts | A row of task stones goes through together |
 
 ## 6. Temporal
 
-Starts at 2:34.6
+Starts at 2:53.0
 
 **Narration**
 
@@ -180,20 +205,20 @@ Long work has to survive a bad night. Temporal saves every step of every task. I
 
 **On screen**
 
-06A, from 2:34.6, 15 mm lens. A shark comes down out of the light. Muxxy startles, turns pale, throws a cloud of ink and is gone. The screen goes dark, then clears on the first saved step.
+06A, from 2:53.0, 15 mm lens. A shark comes down out of the light. Muxxy startles, turns pale, throws a cloud of ink and is gone. The screen goes dark, then clears on the first saved step.
 
-06B, from 2:43.5, 21 mm lens. The server goes dark and the task drops. The pearls stay lit. Then the light comes back, and the task goes on from the last pearl.
+06B, from 3:01.9, 21 mm lens. The server goes dark and the task drops. The pearls stay lit. Then the light comes back, and the task goes on from the last pearl.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 2:36.9 | a bad night | The daylight fails for a moment |
-| 2:40.9 | saves every step | The sealed chambers light, one after another |
-| 2:43.5 | a server restarts | The light goes out in the open chamber |
-| 2:48.5 | the last one | It comes back in the same chamber |
+| 2:55.3 | a bad night | The daylight fails for a moment |
+| 2:59.3 | saves every step | The sealed chambers light, one after another |
+| 3:01.9 | a server restarts | The light goes out in the open chamber |
+| 3:06.8 | the last one | It comes back in the same chamber |
 
 ## 7. The right model
 
-Starts at 2:50.5
+Starts at 3:08.9
 
 **Narration**
 
@@ -201,23 +226,23 @@ Every piece of work gets the right model. The router judges how hard the task is
 
 **On screen**
 
-07A, from 2:50.5, 20 mm lens. Three tasks, and a ball of light for each. Each ball is a model.
+07A, from 3:08.9, 20 mm lens. Three tasks, and a ball of light for each. Each ball is a model.
 
-07B, from 2:54.2, 20 mm lens. A needle swings over EASY, STANDARD and COMPLEX. Each has a pair: a model and an agent in harness. A task fails on the first pair and hops to the next, then up a tier, and passes. The judge goes dark, and its backup lights and goes on judging.
+07B, from 3:12.5, 20 mm lens. A needle swings over EASY, STANDARD and COMPLEX. Each has a pair: a model and an agent in harness. A task fails on the first pair and hops to the next, then up a tier, and passes. The judge goes dark, and its backup lights and goes on judging.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 2:51.5 | Every piece | The gears start to turn |
-| 2:54.2 | The router | ROUTER lights |
-| 3:00.8 | Easy work | EASY lights, and its wheel opens |
-| 3:03.3 | Hard work | COMPLEX lights |
-| 3:08.5 | the next pair | The light moves to STANDARD |
-| 3:11.8 | next tier | The light crosses to COMPLEX |
-| 3:14.8 | The judge | The stem of the fork goes dark, then fills from a second source |
+| 3:09.9 | Every piece | The gears start to turn |
+| 3:12.5 | The router | ROUTER lights |
+| 3:19.2 | Easy work | EASY lights, and its wheel opens |
+| 3:21.7 | Hard work | COMPLEX lights |
+| 3:26.9 | the next pair | The light moves to STANDARD |
+| 3:30.2 | next tier | The light crosses to COMPLEX |
+| 3:33.1 | The judge | The stem of the fork goes dark, then fills from a second source |
 
 ## 8. The sandboxes
 
-Starts at 3:24.5
+Starts at 3:42.8
 
 **Narration**
 
@@ -225,24 +250,24 @@ Here is where the code gets written. Each run has a sandbox of its own, and they
 
 **On screen**
 
-08A, from 3:24.5, 14 mm lens. Blocks of work sink into the bells, one to a bell, and an agent in each one starts writing.
+08A, from 3:42.8, 14 mm lens. Blocks of work sink into the bells, one to a bell, and an agent in each one starts writing.
 
-08B, from 3:31.0, 14 mm lens. All the agents write together. Then more blocks come down, and NO ROOM lights in red.
+08B, from 3:49.3, 14 mm lens. All the agents write together. Then more blocks come down, and NO ROOM lights in red.
 
-08C, from 3:34.7, 22 mm lens. SERVER 1 and SERVER 2 light up, and the waiting blocks sink into their bells.
+08C, from 3:53.1, 22 mm lens. SERVER 1 and SERVER 2 light up, and the waiting blocks sink into their bells.
 
-08D, from 3:36.2, 21 mm lens. Inside one bell, an agent writes code. A key comes near and is turned away. So is PUSH CODE.
+08D, from 3:54.6, 21 mm lens. Inside one bell, an agent writes code. A key comes near and is turned away. So is PUSH CODE.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 3:31.0 | in parallel | The bells light together |
-| 3:34.7 | can add | The bells on the added servers light, row by row |
-| 3:36.2 | No agent | Drop into one bell |
-| 3:39.6 | push code | The guide's arm finds only the agent block |
+| 3:49.3 | in parallel | The bells light together |
+| 3:53.1 | can add | The bells on the added servers light, row by row |
+| 3:54.6 | No agent | Drop into one bell |
+| 3:58.0 | push code | The guide's arm finds only the agent block |
 
 ## 9. Egress proxy and gateway
 
-Starts at 3:41.4
+Starts at 3:59.8
 
 **Narration**
 
@@ -250,21 +275,21 @@ Every connection in or out of a sandbox goes through the egress proxy, which all
 
 **On screen**
 
-09A, from 3:41.4, 20 mm lens. Requests leave the sandbox. GITHUB, PACKAGES and TEMPORAL are on the list and go through their openings. UNKNOWN meets a wall and sinks.
+09A, from 3:59.8, 20 mm lens. Requests leave the sandbox. GITHUB, PACKAGES and TEMPORAL are on the list and go through their openings. UNKNOWN meets a wall and sinks.
 
-09B, from 3:52.0, 19 mm lens. The keys hang in the vault, out of the agent's reach. Each turn passes and adds its price to SPENT. The next turn waits while the light checks the total.
+09B, from 4:10.3, 19 mm lens. The keys hang in the vault, out of the agent's reach. Each turn passes and adds its price to SPENT. The next turn waits while the light checks the total.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 3:46.2 | the egress proxy | EGRESS PROXY lights |
-| 3:49.0 | on its list | The walled-up openings stay dark |
-| 3:52.0 | the HTTP Gateway | Through the strait to the vault |
-| 3:55.0 | the keys | The brass key lights |
-| 3:58.5 | prices every turn | A mark lights on the vault door for each turn |
+| 4:04.6 | the egress proxy | EGRESS PROXY lights |
+| 4:07.4 | on its list | The walled-up openings stay dark |
+| 4:10.3 | the HTTP Gateway | Through the strait to the vault |
+| 4:13.4 | the keys | The brass key lights |
+| 4:16.9 | prices every turn | A mark lights on the vault door for each turn |
 
 ## 10. Any model
 
-Starts at 4:04.8
+Starts at 4:23.2
 
 **Narration**
 
@@ -272,24 +297,24 @@ Now look at the stone under the gateway. The same stone lies under the router. T
 
 **On screen**
 
-10A, from 4:04.8, 16 mm lens. GATEWAY and ROUTER come down onto one long stone, AI-API-UNIFIED. Every model call runs down through it and out.
+10A, from 4:23.2, 16 mm lens. GATEWAY and ROUTER come down onto one long stone, AI-API-UNIFIED. Every model call runs down through it and out.
 
-10B, from 4:20.0, 18 mm lens. ANTHROPIC, OPENAI, GOOGLE and more each send up a ball of light, and all of them plug in to ONE INTERFACE. A better one rises, the setting moves, and the line swings across to it. PLANS, REVIEWS and LABEL WATCH never stop. Your own key swims in.
+10B, from 4:38.3, 18 mm lens. ANTHROPIC, OPENAI, GOOGLE and more each send up a ball of light, and all of them plug in to ONE INTERFACE. A better one rises, the setting moves, and the line swings across to it. PLANS, REVIEWS and LABEL WATCH never stop. Your own key swims in.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 4:06.3 | the stone under | The amber seam round the foundation lights |
-| 4:10.9 | AI API Unified | AI-API-UNIFIED lights |
-| 4:20.0 | many makers | Up and over the edge of the city |
-| 4:21.8 | Anthropic | ANTHROPIC lights |
-| 4:23.5 | OpenAI | OPENAI lights |
-| 4:25.0 | Google | GOOGLE lights |
-| 4:30.1 | a better model | One cable dims and another fills |
-| 4:43.8 | ready for the | All three cables run bright |
+| 4:24.6 | the stone under | The amber seam round the foundation lights |
+| 4:29.3 | AI API Unified | AI-API-UNIFIED lights |
+| 4:38.3 | many makers | Up and over the edge of the city |
+| 4:40.2 | Anthropic | ANTHROPIC lights |
+| 4:41.9 | OpenAI | OPENAI lights |
+| 4:43.3 | Google | GOOGLE lights |
+| 4:48.5 | a better model | One cable dims and another fills |
+| 5:02.2 | ready for the | All three cables run bright |
 
 ## 11. The pull request
 
-Starts at 4:46.0
+Starts at 5:04.3
 
 **Narration**
 
@@ -297,19 +322,19 @@ The Run service opens the pull request, and the repository's own checks run. If 
 
 **On screen**
 
-11A, from 4:46.0, 22 mm lens. The pull request writes its own lines, then goes out to the code host.
+11A, from 5:04.3, 22 mm lens. The pull request writes its own lines, then goes out to the code host.
 
-11B, from 4:50.2, 19 mm lens. BUILD, LINT, TESTS and TYPES are checked. One fails. An agent takes the log and fixes the line, and the last check gets its tick.
+11B, from 5:08.6, 19 mm lens. BUILD, LINT, TESTS and TYPES are checked. One fails. An agent takes the log and fixes the line, and the last check gets its tick.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 4:48.0 | the pull request | The block slides under CODE HOST |
-| 4:50.2 | own checks | CHECKS lights, then each check mark |
-| 4:53.2 | a fix run | A red mark sends a pulse back along the aqueduct |
+| 5:06.4 | the pull request | The block slides under CODE HOST |
+| 5:08.6 | own checks | CHECKS lights, then each check mark |
+| 5:11.6 | a fix run | A red mark sends a pulse back along the aqueduct |
 
 ## 12. Review and fix
 
-Starts at 4:56.7
+Starts at 5:15.0
 
 **Narration**
 
@@ -317,23 +342,23 @@ Then a different model reviews the change, with one question. Would it make main
 
 **On screen**
 
-12A, from 4:56.7, 19 mm lens. A different agent reads the change. The question lights: DOES IT MAKE MAIN WORSE? One line is red. Muxxy fixes it, and it is read again. The small findings drop off as issues for a later goal, and the change goes on through the gate.
+12A, from 5:15.0, 19 mm lens. A different agent reads the change. The question lights: DOES IT MAKE MAIN WORSE? One line is red. Muxxy fixes it, and it is read again. The small findings drop off as issues for a later goal, and the change goes on through the gate.
 
-12B, from 5:13.7, 23 mm lens. A person's pull request. REVIEW, COMMENT, FIX and MERGE light in turn. A ring slides along them and stops where you choose.
+12B, from 5:32.1, 23 mm lens. A person's pull request. REVIEW, COMMENT, FIX and MERGE light in turn. A ring slides along them and stops where you choose.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 4:59.9 | one question | The question on the gate lights |
-| 5:01.4 | make main worse | The scales tip |
-| 5:03.6 | Muxxy fixes it | FIX RUN lights |
-| 5:06.2 | Smaller findings | FOLLOW-UP lights |
-| 5:13.7 | a person wrote | The second block turns to face us |
-| 5:17.4 | fix it | A cracked corner closes |
-| 5:19.2 | where it stops | The guide holds the block still |
+| 5:18.3 | one question | The question on the gate lights |
+| 5:19.8 | make main worse | The scales tip |
+| 5:22.0 | Muxxy fixes it | FIX RUN lights |
+| 5:24.6 | Smaller findings | FOLLOW-UP lights |
+| 5:32.1 | a person wrote | The second block turns to face us |
+| 5:35.7 | fix it | A cracked corner closes |
+| 5:37.6 | where it stops | The guide holds the block still |
 
 ## 13. Main
 
-Starts at 5:21.3
+Starts at 5:39.7
 
 **Narration**
 
@@ -341,20 +366,20 @@ After a clean review, the change can merge. The task is done when the repository
 
 **On screen**
 
-13A, from 5:21.3, 21 mm lens. The change gets its tick, and moves to the gap in the wall.
+13A, from 5:39.7, 21 mm lens. The change gets its tick, and moves to the gap in the wall.
 
-13B, from 5:26.6, 19 mm lens. The deploy lantern flares and sends its light to the task. The task gets its tick. Then more blocks land on the wall, one after another, while day turns to night and back.
+13B, from 5:45.0, 19 mm lens. The deploy lantern flares and sends its light to the task. The task gets its tick. Then more blocks land on the wall, one after another, while day turns to night and back.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 5:24.8 | can merge | MAIN lights |
-| 5:26.6 | The task is | The block seats in the gap |
-| 5:29.0 | reports it live | The deploy lantern flares |
-| 5:34.4 | day and night | Light and dark pass over the wall as more blocks arrive |
+| 5:43.2 | can merge | MAIN lights |
+| 5:45.0 | The task is | The block seats in the gap |
+| 5:47.3 | reports it live | The deploy lantern flares |
+| 5:52.7 | day and night | Light and dark pass over the wall as more blocks arrive |
 
 ## 14. Agent Chat
 
-Starts at 5:36.5
+Starts at 5:54.8
 
 **Narration**
 
@@ -362,20 +387,20 @@ Bring a hard decision to Agent Chat, and four architects argue it out. A skeptic
 
 **On screen**
 
-14A, from 5:36.5, 15 mm lens. DECISION hangs over the sunken theatre. Each figure pulls at it with a line of light. The SKEPTIC says RISKS, and the ENTHUSIAST says UPSIDE. The HISTORIAN says PRECEDENT, and the MINIMALIST says LESS.
+14A, from 5:54.8, 15 mm lens. DECISION hangs over the sunken theatre. Each figure pulls at it with a line of light. The SKEPTIC says RISKS, and the ENTHUSIAST says UPSIDE. The HISTORIAN says PRECEDENT, and the MINIMALIST says LESS.
 
-14B, from 5:47.9, 22 mm lens. You decide, and it turns green. An agent writes it up. One gold line leaves the page and joins REPO RULES. Then other agents swim by, and the rule reaches each of them.
+14B, from 6:06.3, 22 mm lens. You decide, and it turns green. An agent writes it up. One gold line leaves the page and joins REPO RULES. Then other agents swim by, and the rule reaches each of them.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 5:38.7 | Agent Chat | The table lights |
-| 5:42.6 | A skeptic | The light finds the SKEPTIC, then each figure on its own word |
-| 5:47.9 | You decide | DECISION lights |
-| 5:53.0 | rules file | REPO RULES lights, and a pulse leaves for the code host |
+| 5:57.1 | Agent Chat | The table lights |
+| 6:01.0 | A skeptic | The light finds the SKEPTIC, then each figure on its own word |
+| 6:06.3 | You decide | DECISION lights |
+| 6:11.4 | rules file | REPO RULES lights, and a pulse leaves for the code host |
 
 ## 15. The Task Manager
 
-Starts at 5:57.4
+Starts at 6:15.8
 
 **Narration**
 
@@ -383,21 +408,21 @@ Some tasks stop. About once a minute, the Task Manager checks every open task an
 
 **On screen**
 
-15A, from 5:57.4, 23 mm lens. Tasks move along, and one stops and turns red. The light passes over every task. The others get a tick.
+15A, from 6:15.8, 23 mm lens. Tasks move along, and one stops and turns red. The light passes over every task. The others get a tick.
 
-15B, from 6:04.3, 24 mm lens. YOUR CHANGE and THEIR CHANGE come untangled. CHECK turns over and passes. A stronger agent takes over from a weaker one. The guide presses YOU DECIDE. Then a voice moves as a wave of light, first Muxxy's and then yours.
+15B, from 6:22.7, 24 mm lens. YOUR CHANGE and THEIR CHANGE come untangled. CHECK turns over and passes. A stronger agent takes over from a weaker one. The guide presses YOU DECIDE. Then a voice moves as a wave of light, first Muxxy's and then yours.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 5:58.4 | Some tasks stop | One channel to the Scheduler turns red |
-| 6:01.6 | the Task Manager | TASK MANAGER lights, and the beam comes round |
-| 6:04.3 | the next step | The guide leaves for the red channel |
-| 6:08.8 | a stronger model | The red channel fills with cyan |
-| 6:13.6 | Talk with Muxxy | The lantern pulses with the sound of a voice |
+| 6:16.8 | Some tasks stop | One channel to the Scheduler turns red |
+| 6:20.0 | the Task Manager | TASK MANAGER lights, and the beam comes round |
+| 6:22.7 | the next step | The guide leaves for the red channel |
+| 6:27.2 | a stronger model | The red channel fills with cyan |
+| 6:32.0 | Talk with Muxxy | The lantern pulses with the sound of a voice |
 
 ## 16. The label watch
 
-Starts at 6:17.0
+Starts at 6:35.4
 
 **Narration**
 
@@ -405,21 +430,21 @@ Some goals never have to end. Give Muxxy a label to watch. Every five minutes it
 
 **On screen**
 
-16A, from 6:17.0, 18 mm lens. A light runs round GOAL without end. The guide sends LABEL up to the great eye, and the eye opens. Issues swim past. The ones with the label turn violet and go in.
+16A, from 6:35.4, 18 mm lens. A light runs round GOAL without end. The guide sends LABEL up to the great eye, and the eye opens. Issues swim past. The ones with the label turn violet and go in.
 
-16B, from 6:25.7, 16 mm lens. Each issue is planned, built and reviewed. The month's budget fills. Then day and night pass, faster and faster, and the merged blocks stack up.
+16B, from 6:44.1, 16 mm lens. Each issue is planned, built and reviewed. The month's budget fills. Then day and night pass, faster and faster, and the merged blocks stack up.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 6:21.0 | a label to | The eye opens |
-| 6:22.8 | Every five minutes | The ticks light round the ring |
-| 6:25.7 | plans each one | The issue stones cross the water |
-| 6:28.8 | the same review | They pass into the eye and out along the aqueduct |
-| 6:33.7 | Month after month | The daylight swings round the ring, faster and faster |
+| 6:39.4 | a label to | The eye opens |
+| 6:41.1 | Every five minutes | The ticks light round the ring |
+| 6:44.1 | plans each one | The issue stones cross the water |
+| 6:47.2 | the same review | They pass into the eye and out along the aqueduct |
+| 6:52.1 | Month after month | The daylight swings round the ring, faster and faster |
 
 ## 17. The record
 
-Starts at 6:38.4
+Starts at 6:56.8
 
 **Narration**
 
@@ -427,22 +452,22 @@ Nothing is lost down here. Postgres holds the state of every goal, plan and task
 
 **On screen**
 
-17A, from 6:38.4, 20 mm lens. GOAL, PLAN and TASK sink through the round opening with the guide.
+17A, from 6:56.8, 20 mm lens. GOAL, PLAN and TASK sink through the round opening with the guide.
 
-17B, from 6:41.6, 21 mm lens. Each one settles on the pool and lights.
+17B, from 6:60.0, 21 mm lens. Each one settles on the pool and lights.
 
-17C, from 6:45.7, 20 mm lens. PLANNED, APPROVED, BUILT and MERGED hang on one violet thread, in order. Under each is who made it. Then WHAT and WHY open above them.
+17C, from 7:04.1, 20 mm lens. PLANNED, APPROVED, BUILT and MERGED hang on one violet thread, in order. Under each is who made it. Then WHAT and WHY open above them.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 6:41.6 | Postgres | Through the opening and down to the pool |
-| 6:43.4 | goal plan | The pillars light, one word at a time |
-| 6:45.7 | The Event service | The violet thread lights |
-| 6:47.7 | in order | The letters light one after another up the column |
+| 6:60.0 | Postgres | Through the opening and down to the pool |
+| 7:01.8 | goal plan | The pillars light, one word at a time |
+| 7:04.1 | The Event service | The violet thread lights |
+| 7:06.1 | in order | The letters light one after another up the column |
 
 ## 18. It heals itself
 
-Starts at 6:53.8
+Starts at 7:12.2
 
 **Narration**
 
@@ -450,23 +475,23 @@ Muxxy looks after itself the same way. Muxxy Health reads the problems its own s
 
 **On screen**
 
-18A, from 6:53.8, 16 mm lens. Three logs come in. The light reads them, and one line stays red: DEFECT. It leaves the log and becomes an issue. PLAN, BUILD and SHIP follow.
+18A, from 7:12.2, 16 mm lens. Three logs come in. The light reads them, and one line stays red: DEFECT. It leaves the log and becomes an issue. PLAN, BUILD and SHIP follow.
 
-18B, from 7:09.9, 24 mm lens. The statue's cracks close from the top down. A day goes round, and the fix is checked. The problem comes back, the issue opens again, and the crack closes for good.
+18B, from 7:28.3, 24 mm lens. The statue's cracks close from the top down. A day goes round, and the fix is checked. The problem comes back, the issue opens again, and the crack closes for good.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 6:58.7 | the problems | The low cracks in the statue burn red |
-| 7:04.4 | file each one | A stone leaves the base for the watching eye |
-| 7:07.6 | plans the fix | The lowest crack turns from red to amber |
-| 7:09.9 | ships it | Gold and light run up the seams |
-| 7:14.0 | it worked | The guide lays an arm on the last crack |
-| 7:17.2 | the issue opens | One crack glows red again, then closes |
-| 7:19.9 | finds its own | Every seam is closed, and the statue's eyes light |
+| 7:17.1 | the problems | The low cracks in the statue burn red |
+| 7:22.8 | file each one | A stone leaves the base for the watching eye |
+| 7:25.9 | plans the fix | The lowest crack turns from red to amber |
+| 7:28.3 | ships it | Gold and light run up the seams |
+| 7:32.4 | it worked | The guide lays an arm on the last crack |
+| 7:35.6 | the issue opens | One crack glows red again, then closes |
+| 7:38.3 | finds its own | Every seam is closed, and the statue's eyes light |
 
 ## 19. Built with itself
 
-Starts at 7:23.6
+Starts at 7:42.0
 
 **Narration**
 
@@ -474,20 +499,20 @@ Muxxy is built with Muxxy. In seven weeks, it wrote more than five hundred of th
 
 **On screen**
 
-19A, from 7:23.6, 22 mm lens. Blocks marked MUXXY stack themselves into a wall. Then more than five hundred blocks rise out of the city and wind into a tower of light while SEVEN WEEKS fills up.
+19A, from 7:42.0, 22 mm lens. Blocks marked MUXXY stack themselves into a wall. Then more than five hundred blocks rise out of the city and wind into a tower of light while SEVEN WEEKS fills up.
 
-19B, from 7:33.1, 30 mm lens. Night. The guide sends one goal out into the dark. Then morning comes, with the name, and under it the line that says what Muxxy is.
+19B, from 7:51.4, 30 mm lens. Night. The guide sends one goal out into the dark. Then morning comes, with the name, and under it the line that says what Muxxy is.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 7:25.3 | built with Muxxy | The whole city is in frame, with every channel and cable lit |
-| 7:28.9 | five hundred | Lights race along the wall of merged blocks |
-| 7:33.1 | a goal tonight | The guide settles into the pose from the logo, and the name lights |
-| 7:34.4 | what is waiting | The tagline stone rises, and both lines light: THE OPEN META-HARNESS FOR CONVERTING IDEAS TO DEPLOYED CODE, AT SCALE |
-| 7:35.0 | in the morning | The first light of day comes down through the water |
-| 7:36.9 | Ask for an | The closing stone rises: ASK FOR AN ACCOUNT TODAY, and MUXXY.WEB.APP |
-| 7:40.0 | your ideas to | Ideas swim in to one arm and leave the other as deployed code |
-| 7:41.1 | faster with | They come faster, and the finished stones stack up |
+| 7:43.7 | built with Muxxy | The whole city is in frame, with every channel and cable lit |
+| 7:47.3 | five hundred | Lights race along the wall of merged blocks |
+| 7:51.4 | a goal tonight | The guide settles into the pose from the logo, and the name lights |
+| 7:52.8 | what is waiting | The tagline stone rises, and both lines light: THE OPEN META-HARNESS FOR CONVERTING IDEAS TO DEPLOYED CODE, AT SCALE |
+| 7:53.4 | in the morning | The first light of day comes down through the water |
+| 7:55.3 | Ask for an | The closing stone rises: ASK FOR AN ACCOUNT TODAY, and MUXXY.WEB.APP |
+| 7:58.4 | your ideas to | Ideas swim in to one arm and leave the other as deployed code |
+| 7:59.5 | faster with | They come faster, and the finished stones stack up |
 
 ## Sound
 
