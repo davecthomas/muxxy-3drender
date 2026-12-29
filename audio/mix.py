@@ -3,7 +3,7 @@ OUT_DIR/frames/NN.json, written while a section renders, says when bubbles leave
 Every choice of clip comes from a fixed seed, so the same film always gets the same sound."""
 import functools, json, os, re, subprocess, sys, wave, numpy as np
 print = functools.partial(print, flush=True)
-sys.path.insert(0, "tools"); from plan import starts, film_time, EDITS, LEAD
+sys.path.insert(0, "tools"); from plan import starts, film_time, EDITS, LEAD, frames
 SR = 48000; OUT = sys.argv[1]; rng = np.random.default_rng(2612); norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower()); W = json.load(open("data/words.json"))
 # levels: how loud each kind of sound is, against a narration of 0.13
 VOICE, BED, DEEP, BUBBLES, SWIM, STONE, SHARK, WHALE = .130, .0125, .0075, .042, .022, .046, .080, .024
@@ -30,7 +30,7 @@ def put(track, x, t):
 # ---------- the narration ----------
 V = {}
 def take(k): w = wave.open(f"assets/audio/narration/{k}.wav"); assert w.getframerate() == SR; return np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels()).mean(1).astype(np.float32)/32768
-for n in range(1, 20): V[n] = take(f"{n:02d}")
+for n in sorted(frames()): V[n] = take(f"{n:02d}")
 s = np.concatenate(list(V.values())); g = VOICE/np.sqrt((s[np.abs(s) > .01]**2).mean())
 def voice(v, t): put(mix, np.repeat((v*g)[:, None], 2, 1), t)
 for n, v in V.items():
@@ -45,6 +45,7 @@ def loop(x, first, join=8.0):
     return o
 deep = load(261002); bed += level(loop(low(load(482167), 2400), 0), BED)+level(loop(low(deep, 260), 40), DEEP)
 swell = 1+.22*np.sin(np.arange(N)/SR*2*np.pi/13.7)+.12*np.sin(np.arange(N)/SR*2*np.pi/31.3+1); bed *= swell[:, None].astype(np.float32)
+if 0 in at0: dry = np.arange(N)/SR-at0[1]; bed *= (.10+.90*np.clip((dry+1.6)/2.6, 0, 1)**1.5)[:, None].astype(np.float32)          # on the black screen the sea is only a murmur, and it comes up as the first shot opens
 # ---------- clips cut from the recordings ----------
 e, k = loud(deep); m = np.median(e); on = [i for i in range(2, len(e)-60) if e[i] > 2.1*m and e[i-1] <= 2.1*m]; bursts = []
 for i in on:
@@ -67,7 +68,8 @@ def bubble(big=1.0, p=0.0):
 def stroke(big=1.0, p=0.0, k=None): a, b = pick("strokes", strokes); return pan(level(fade(low(pitch(move[a:b], k or rng.uniform(.62, .95)), 1100), .06, .35), 1.0)*big, p)
 # ---------- each section ----------
 count = dict(bubbles=0, strokes=0, placed=0, whales=0)
-for n in range(1, 20):
+for n in sorted(frames()):
+    if n == 0: continue          # the opening is not under water
     if not os.path.exists(f"{OUT}/frames/{n:02d}.json"): print(f"section {n} has not started rendering, so it has no bubbles yet"); continue
     J = json.load(open(f"{OUT}/frames/{n:02d}.json")); jets = {}
     for b in J["bubbles"]: jets.setdefault(int((b[0]+.4)*.62), []).append(b)

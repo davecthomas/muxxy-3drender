@@ -2,7 +2,7 @@
 
 A 3D film, made in Blender, that shows how [Muxxy](https://muxxy.web.app) works. Muxxy turns ideas into deployed code, and it is [open source](https://github.com/davecthomas/meta-harness). In the film, its architecture is a drowned city and its octopus is the guide.
 
-The film runs 7 minutes 31 seconds, at 1920 x 1080 and 24 frames a second. The narration, with times and what happens on screen, is in [docs/SCRIPT.md](docs/SCRIPT.md).
+The film runs 7 minutes 48 seconds, at 1920 x 1080 and 24 frames a second. The narration, with times and what happens on screen, is in [docs/SCRIPT.md](docs/SCRIPT.md).
 
 This repo holds the code, the assets and the inputs. It leaves out the rendered frames, the soundtrack and the finished film, which the commands below make.
 
@@ -67,9 +67,9 @@ Git ignores these folders, which the commands make as they need them:
 
 ## How it works
 
-1. `assets/audio/narration` holds the narration, one file a section, and `01b.wav`, a line added in the edit. `data/words.json` says when each word is spoken.
+1. `assets/audio/narration` holds the narration, one file a section (`00.wav` is the opening), and `01b.wav`, a line added in the edit. `data/words.json` says when each word is spoken.
 2. `make city` builds the city and saves `scenes/muxxy-city.blend`. The buildings come out the same each time. The weed, barnacles and rubble land in slightly different places.
-3. `muxxy_film/render/animate.py` opens the city and renders one section. The spoken words set the time of every move that the guide, the camera and the stones make.
+3. `muxxy_film/render/animate.py` opens the city and renders one section. The spoken words set the time of every move that the guide, the camera and the stones make. Section 0 is on black and has its own script, `muxxy_film/shots/opening.py`.
 4. `audio/mix.py` mixes the narration, the sea, the bubbles, the stone and the whales. Each bubble sound plays as the bubbles leave the guide on screen.
 5. `tools/film.py` joins the sections with short dissolves, adds the sound and checks the frame count. It leaves out the frames listed in `data/edits.json`.
 
@@ -77,7 +77,7 @@ Git ignores these folders, which the commands make as they need them:
 
 | To change | Edit | Then run |
 |---|---|---|
-| What happens in a section | `muxxy_film/shots/acts.py` (section 1), `acts2.py` (2 to 13) or `acts3.py` (14 to 19) | `make still N=7 AT=12,14.5` to see single moments, then `make redo N=7` and `make film` |
+| What happens in a section | `muxxy_film/shots/opening.py` (section 0, on black), `acts.py` (section 1), `acts2.py` (2 to 13) or `acts3.py` (14 to 19) | `make still N=7 AT=12,14.5` to see single moments, then `make redo N=7` and `make film` |
 | Camera positions, lenses and the guide's place | `muxxy_film/shots/film.py` | the same |
 | Which words start which moment | `muxxy_film/shots/cues.py` | `make cues`, then the same |
 | How the guide swims | `muxxy_film/characters/octopus.py` | `make redo` for each section, then `make film` |

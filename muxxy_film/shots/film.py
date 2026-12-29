@@ -180,5 +180,6 @@ SHAFTS = [
  ("West quarter",(-48,62,6),200,22,15,.6),("Roofs",(58,64,29),200,24,10,.5),("South roofs",(58,34,8),190,20,14,.45),
 ]
 CLEAR = [((1.4,-70,7.4),(x,y,z)) for x,y in ((-17.5,-44.5),(-10,-40.5),(8.2,-39.5),(14.8,-42),(21,-46)) for z in (3,7)]+[((-86,146,6.5),(-120,y,z)) for y in (142,150,158) for z in (4,14)]+[((55.4,171.0,3.6),(38.9,y,z)) for y in range(163,190,3) for z in (.8,3)]+[((95.5,75,5.6),(x,95.2,1.7)) for x in range(80,100,4)]      # what else a camera needs to see
+OPENING = dict(n=0, title="Too much to track", frames=[dict(id="00A", lens=35, note="A black screen. Panels of agent work light around the words as they are spoken, then the camera draws back until all of it is inside one laptop screen, in the same place as the laptop in the first shot under water.")])          # section 0 has its own small scene: muxxy_film/shots/opening.py
 if __name__ == "__main__":
     import json, sys; json.dump(SCENES, sys.stdout)
