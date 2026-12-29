@@ -95,15 +95,16 @@ A section is as long as its recording. When the narration gets longer or shorter
 
 ## The soft octopus
 
-`muxxy_film/characters/soft_octopus.py` is a new model of Muxxy for later films. This film still uses the first model. The new one has eight arms of 48 joints each, moved by the current, under a thin skin. It comes in three kinds:
+`muxxy_film/characters/soft_octopus.py` is a new model of Muxxy for later films. This film still uses the first model. The new one has eight arms of 48 joints each, moved by the current. His skin is matte and finely grained, and it changes color. The model comes in these kinds:
 
 | `KIND` | How the body moves |
 |---|---|
 | `muscle` | the muscles set every bend, and the skin follows exactly |
+| `flesh` | the default, halfway between muscle and rubber: the arms trail in the water and still hold their line |
 | `rubber` | the arms hang in moving water, and a thin skin lags behind them and ripples |
 | `goo` | the rubber body, with the skin melted together again in every frame. It looks much the same from a distance and takes more than three times as long to render |
 
-`make octopus KIND=rubber` renders a 12-second swimming test. `make octopus KIND=rubber TEST=skin` renders a 14-second camouflage test from `living_skin.py`. The clips go to `build/octopus`.
+`make octopus` renders a 12-second swimming test. `make octopus TEST=skin` renders a 14-second camouflage test. A charge runs through him, then he takes on the colors of a stone wall. His skin comes up in grains like coarse sand. The skin is in `living_skin.py`. To try a firmness in between, set `FIRM` from 0 (rubber) to 1 (muscle). The clips go to `build/octopus`.
 
 ## If something goes wrong
 

@@ -1,8 +1,8 @@
 #!/bin/bash
 # octopus_test.sh KIND TEST   renders one test clip of the soft octopus to build/octopus. TEST is move (12 seconds) or skin (14 seconds)
 # Finished frames are kept, so it picks up where it stopped. It starts again by itself if the graphics memory runs out.
-cd "$(dirname "$0")/.." || exit 1; k=${1:-rubber}; t=${2:-move}
-case $k in muscle|rubber|goo|old) ;; *) echo "KIND is muscle, rubber, goo or old"; exit 1;; esac
+cd "$(dirname "$0")/.." || exit 1; k=${1:-flesh}; t=${2:-move}
+case $k in muscle|flesh|rubber|goo|old) ;; *) echo "KIND is muscle, flesh, rubber, goo or old"; exit 1;; esac
 case $t in move) n=288; o=build/octopus/$k; x=;; skin) n=336; o=build/octopus/$k-skin; x=skin;; *) echo "TEST is move or skin"; exit 1;; esac
 [ "$k$t" = oldskin ] && { echo "The old octopus has no changing skin"; exit 1; }
 mkdir -p "$o"; count() { find "$o" -name '*.jpg' | wc -l | tr -d ' '; }

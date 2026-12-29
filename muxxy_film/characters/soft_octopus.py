@@ -1,13 +1,14 @@
 """A softer Muxxy, for films after the first one. There are no bones. Eight arms of 48 joints and a head of 12 are worked out for every frame, and the skin is stretched over them.
 Three ways to move the same body, so they can be compared:
   muscle   every bend is worked out from the muscles. The skin follows exactly.
+  flesh    halfway between muscle and rubber: the arms still trail in the water, but they hold their line, and the skin hardly wobbles.
   rubber   the same muscles pull on arms that hang in real water, so they trail, whip and settle. The skin is a thin film that lags behind and ripples.
   goo      the rubber body, with its skin melted together again in every frame, so parts that touch flow into each other.
-Use: o = Soft("Muxxy", kind="rubber"); then o.step(t, dt, M, act) once a frame, in order. M places the head. The face looks down local -Y and the head points up local +Z."""
+Use: o = Soft("Muxxy", kind="flesh"); then o.step(t, dt, M, act) once a frame, in order. M places the head. The face looks down local -Y and the head points up local +Z."""
 import bpy, bmesh, math, numpy as np
 from mathutils import Vector, Matrix
 from muxxy_film.core import common; from muxxy_film.core.common import *
-from muxxy_film.characters.octopus import tube
+from muxxy_film.characters.octopus import tube; from muxxy_film.characters.living_skin import Living
 
 ARMS, N, LEN, M_, ROOT_R, ROOT_Z, PITCH, WEB = 8, 48, 8.4, 12, .36, -.38, math.radians(-35), 3.3
 U_ = np.linspace(0, 1, N); DS = LEN/(N-1); AZ = np.radians(22.5+45*np.arange(ARMS)); HEAD0, HEAD1 = -.6, 2.55; TOP_Z, TOP_H = 1.46, 1.08          # from TOP_Z up the head is half of a true ball
@@ -92,12 +93,13 @@ class Bind:
         C, HX, HY, wx, wy = H; f = s.hf[:, None]; L = lambda Q: Q[s.hi]*(1-f)+Q[s.hi+1]*f; l = lambda q: q[s.hi]*(1-s.hf)+q[s.hi+1]*s.hf
         rip = .035*smooth((s.zed-.9)/.8)*np.sin(s.zed*2.3-t*1.7+s.X[:, 0]*1.4); Y = L(C)+L(HX)*(s.X[:, 0]*l(wx))[:, None]+L(HY)*(s.X[:, 1]*l(wy)+rip)[:, None]; a = s.arm[:, None]; return X*a+Y*(1-a)
 
+FIRM = dict(muscle=1.0, flesh=.5, rubber=0.0, goo=0.0)          # how closely the body holds the pose its muscles ask for
 class Soft:
-    def __init__(s, name="Muxxy", c=None, kind="rubber", skin=None, seed=0, living=None):
-        s.kind, s.name, s.seed = kind, name, seed; c = s.c = c or coll(name); o = s.body = rest_mesh(name, c); s.suck, own = suckers(name, c); me = o.data; n = len(me.vertices); X = np.empty(n*3); me.vertices.foreach_get("co", X); s.rest = X.reshape(-1, 3)
+    def __init__(s, name="Muxxy", c=None, kind="flesh", skin=None, seed=0, living=None, firm=None):
+        s.kind, s.name, s.seed = kind, name, seed; s.firm = FIRM[kind] if firm is None else firm; c = s.c = c or coll(name); o = s.body = rest_mesh(name, c); s.suck, own = suckers(name, c); me = o.data; n = len(me.vertices); X = np.empty(n*3); me.vertices.foreach_get("co", X); s.rest = X.reshape(-1, 3)
         s.bind = Bind(s.rest); q = np.empty(len(s.suck.data.vertices)*3); s.suck.data.vertices.foreach_get("co", q); s.sbind = Bind(q.reshape(-1, 3), own)
         for m in (me, s.suck.data): a = m.attributes.new("rest", "FLOAT_VECTOR", "POINT"); v = np.empty(len(m.vertices)*3); m.vertices.foreach_get("co", v); a.data.foreach_set("vector", v)
-        s.living = living; s.mats = skin or (living.mats if living else (wet_skin(), sucker_skin())); me.materials.clear(); me.materials.append(s.mats[0]); s.suck.data.materials.append(s.mats[1]); s.eyes = eyes(name, c, .03 if kind == "goo" else 0); s.arms = None; s.time = None
+        s.living = None if skin else living or Living(); s.mats = skin or s.living.mats; me.materials.clear(); me.materials.append(s.mats[0]); s.suck.data.materials.append(s.mats[1]); s.eyes = eyes(name, c, .03 if kind == "goo" else 0); s.arms = None; s.time = None
         e = np.empty(len(me.edges)*2, np.int32); me.edges.foreach_get("vertices", e); s.e = e.reshape(-1, 2); s.deg = np.bincount(s.e.ravel(), minlength=n).astype(float); s.D = np.zeros((n, 3)); s.DV = np.zeros((n, 3)); s.Y1 = s.YV = None
         if kind == "goo": s.film = melt(name, c, o, s.mats[0])
     # ---- what the muscles want: how far each joint bends up and to the side, how long each piece is, and how the arm leaves the body
@@ -114,7 +116,7 @@ class Soft:
         for arm, to, amt in act.get("reach", ()):
             if amt <= 0: continue
             d = unit(np.asarray(to)-ORG[arm]); T1 = unit(T[arm]*(1-min(1, amt*2.2))+d*min(1, amt*2.2)); S1 = unit(np.cross(T1, U[arm])); T[arm], U[arm], S[arm] = T1, np.cross(S1, T1), S1
-            front = -.12+1.22*amt; past = smooth((U_-front)/.16); bump = np.exp(-((U_-front)/.075)**2); bump /= max(bump.sum(), 1.0); up[arm] = up[arm]*past+np.radians(165)*bump*(1-smooth((amt-.72)/.28))+np.radians(1.1)*wave[arm]*(1-past)*(.3+U_); side[arm] = side[arm]*past+np.radians(1.3)*wavs[arm]*(1-past)*(.3+U_); long[arm] = long[arm]*(1+.20*amt*(1-past))
+            front = -.12+1.22*amt; past = smooth((U_-front)/.16); bump = np.exp(-((U_-front)/.075)**2); bump /= max(bump.sum(), 1.0); up[arm] = up[arm]*past+np.radians(165)*bump*smooth(amt*1.9)*(1-smooth((amt-.72)/.28))+np.radians(1.1)*wave[arm]*(1-past)*(.3+U_); side[arm] = side[arm]*past+np.radians(1.3)*wavs[arm]*(1-past)*(.3+U_); long[arm] = long[arm]*(1+.20*amt*(1-past))
         thick = (1+.085*np.sin(2*np.pi*(2.6*u)-t*1.9+a*2.0)*(1-u)**.5)/np.sqrt(long); return up, side, long, thick, (T, U, S)
     def follow(s, root, F0, up, side, long):
         P = np.zeros((ARMS, N, 3)); T_, U__, S_ = (np.zeros((ARMS, N, 3)) for _ in range(3)); P[:, 0] = root; T, U, S = F0
@@ -129,19 +131,19 @@ class Soft:
         C = C@R.T+o; T = T@R.T
         if s.kind != "muscle":         # the soft top of the head swings behind the rest of it
             if s.hP is None: s.hP, s.hV = C.copy(), np.zeros_like(C)
-            for _ in range(4): h = dt/4; k = (150-128*f)[:, None]; s.hV += (k*(C-s.hP)-(2*.42*np.sqrt(k))*s.hV)*h; s.hP += s.hV*h; s.hP[f <= 0] = C[f <= 0]
-            g = s.hP-C; g = g-T*np.einsum('ij,ij->i', g, T)[:, None]; C = C+g*np.minimum(1, .24/np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6)); T = unit(np.gradient(C, axis=0))          # it swings sideways only. Along its own length it would stretch to a point
+            for _ in range(4): h = dt/4; k = (150-128*f)[:, None]*(1+2.4*s.firm); s.hV += (k*(C-s.hP)-(2*(.42+.35*s.firm)*np.sqrt(k))*s.hV)*h; s.hP += s.hV*h; s.hP[f <= 0] = C[f <= 0]
+            g = s.hP-C; g = g-T*np.einsum('ij,ij->i', g, T)[:, None]; C = C+g*np.minimum(1, .24*(1-.5*s.firm)/np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6)); T = unit(np.gradient(C, axis=0))          # it swings sideways only. Along its own length it would stretch to a point
         X = unit(R[:, 0]-T*(T@R[:, 0])[:, None]); Y = np.cross(T, X); br = .055*np.sin(t*1.5+s.seed)+.02*np.sin(t*2.6); w = 1+f*(br+.13*fill-.09*jet)+.05*f*np.sin(z*3.2-t*2.2); return C, X, Y, w, w*(1+.05*f*np.sin(t*1.1+1))
     def step(s, t, dt, M, act=None, flow=None):
         """Move to time t. M is the 4 x 4 place of the head. act may hold wide, shut, jet, fill (0 to 1) and reach [(arm, point in the head's own axes, 0 to 1)]. flow(P, t) is the water."""
         act = act or {}; M = np.array(M); R = M[:3, :3]; up, side, long, thick, (T0, U0, S0) = s.muscles(t, act); flow = flow or (lambda P, t: 0*P); Rp = R.T
-        if s.arms is None: s.hP = None
+        if s.arms is None: s.hP = s.hold = None
         root = ORG@Rp+M[:3, 3]; F0 = (T0@Rp, U0@Rp, S0@Rp)
         if s.kind == "muscle" or s.arms is None: A = s.follow(root, F0, up, side, long); s.arms = A[0].copy(); s.V = np.zeros_like(s.arms); s.last = (M, F0, up, side, long, A[1])
         if s.kind != "muscle" and s.time is not None:
-            M0, G0, u0, s0, l0, D0 = s.last; D1 = s.follow(root, F0, up, side, long)[1]; own = .75-.35*U_; SUB = 8; h = dt/SUB; thk = 34*(1-U_)**1.2+11; work = np.ones((ARMS, 1))*(1+7*act.get("shut", 0)+2.5*act.get("wide", 0))
+            M0, G0, u0, s0, l0, D0 = s.last; D1 = s.follow(root, F0, up, side, long)[1]; own = .75-.35*U_*(1-s.firm); SUB = 8; h = dt/SUB; thk = 34*(1-U_)**1.2+11; work = np.ones((ARMS, 1))*(1+7*act.get("shut", 0)+2.5*act.get("wide", 0))
             for arm, _, amt in act.get("reach", ()): work[arm] += 7*min(1, amt*3)
-            stiff = np.minimum(.5, (34*(1-U_)**1.3+7)*thk*h*h*work);          # how fast each joint answers its muscle, against water thick enough that nothing springs back
+            stiff = np.minimum(.5, (34*(1-U_)**1.3+7)*(1+.6*s.firm)*thk*h*h*work);          # how fast each joint answers its muscle, against water thick enough that nothing springs back
             r0 = ORG@M0[:3, :3].T+M0[:3, 3]
             for q in range(1, SUB+1):
                 w = q/SUB; rt = r0*(1-w)+root*w; F = [unit(a*(1-w)+b*w) for a, b in zip(G0, F0)]; aim = unit(D0*(1-w)+D1*w); uu, ss, ll = u0*(1-w)+up*w, s0*(1-w)+side*w, l0*(1-w)+long*w; P0 = s.arms; P = P0; Tn = unit(np.gradient(P, axis=1)); v = s.V-flow(P, t); along = np.einsum("aij,aij->ai", v, Tn)[..., None]*Tn
@@ -153,13 +155,22 @@ class Soft:
                 e = np.diff(P, axis=1); e = unit(e); bend = np.degrees(np.arccos(np.clip(np.einsum("aij,aij->ai", e[:, 1:], e[:, :-1]), -1, 1))); w_ = .34*np.clip((bend-np.degrees(np.hypot(uu, ss))[:, 1:N-1]-10)/22, 0, 1); w_ = np.maximum(w_, np.pad((w_[:, :-2]+w_[:, 2:])/2, ((0, 0), (1, 1))))[..., None]; w_[:, 0] = 0
                 P[:, 1:-1] += w_*((P[:, :-2]+P[:, 2:])/2-P[:, 1:-1])          # flesh spreads a bend sharper than the muscles ask for out along the arm. It cannot fold
                 s.V = np.clip((P-P0)/h, -26, 26); s.arms = P
-            P = s.arms; k = np.array([.2, .6, .2]); P = P.copy(); P[:, 1:-1] = P[:, :-2]*k[0]+P[:, 1:-1]*k[1]+P[:, 2:]*k[2]; T_ = unit(np.gradient(P, axis=1)); U__ = np.zeros_like(P); U = F0[1]
+            P = s.arms.copy()
+            if s.firm > 0:          # a firm body holds its line: each piece of the arm leans from where the water left it towards where the muscles want it, a moment late, so nothing snaps
+                if s.hold is None: s.hold, s.hv = D1.copy(), np.zeros_like(D1)
+                for _ in range(4): s.hv += ((D1-s.hold)/.16**2-2*s.hv/.16)*dt/4; s.hold = s.hold+s.hv*dt/4
+                e = np.diff(P, axis=1); n = np.linalg.norm(e, axis=2, keepdims=True); m = min(1, 1.2*s.firm); e = unit(e/n*(1-m)+unit(s.hold[:, :-1])*m)
+                for _ in range(10):          # where the two disagree the arm would crumple at one joint, so the bend is spread along it
+                    b = np.degrees(np.arccos(np.clip(np.einsum("aij,aij->ai", e[:, 1:], e[:, :-1]), -1, 1))); w = np.zeros(e.shape[:2]); w[:, 1:] = b; w[:, :-1] = np.maximum(w[:, :-1], b); w = .5*np.clip((w-9)/14, 0, 1)[..., None]; w[:, :2] = 0; w[:, -1] = 0
+                    e[:, 1:-1] = unit(e[:, 1:-1]+w[:, 1:-1]*((e[:, :-2]+e[:, 2:])/2-e[:, 1:-1]))
+                e = e*n; P[:, 1:] = P[:, :1]+np.cumsum(e, axis=1)
+            k = np.array([.2, .6, .2]); P = P.copy(); P[:, 1:-1] = P[:, :-2]*k[0]+P[:, 1:-1]*k[1]+P[:, 2:]*k[2]; T_ = unit(np.gradient(P, axis=1)); U__ = np.zeros_like(P); U = F0[1]
             for i in range(N): U = unit(U-T_[:, i]*np.einsum("ij,ij->i", U, T_[:, i])[:, None]); U__[:, i] = U
             A = (P, T_, U__, np.cross(T_, U__)); s.last = (M, F0, up, side, long, D1)
         s.time = t; H = s.head(t, M, act, dt); bil = .20+.10*np.sin(t*.8+np.arange(ARMS)*2.2)+.55*act.get("shut", 0)*(1-act.get("glide", 0))-.25*act.get("wide", 0); Q = (*A, thick); Y = s.bind(Q, H, bil, t)
         if s.kind != "muscle": Y = s.ripple(Y, dt)
-        if s.living:          # the bumps that stand up in the skin when he matches rough stone
-            up = s.living.bumps(s.rest)
+        if s.living:          # the grains that stand up in the skin when he changes
+            up = s.living.bumps(s.rest, s.e)
             if up.max() > 1e-4: me = s.body.data; me.vertices.foreach_set("co", Y.astype(np.float32).ravel()); me.update(); q = np.empty(len(Y)*3, np.float32); me.vertex_normals.foreach_get("vector", q); Y = Y+q.reshape(-1, 3)*up[:, None]
         for o, co in ((s.body, Y), (s.suck, s.sbind(Q, H, bil, t))): o.data.vertices.foreach_set("co", co.astype(np.float32).ravel()); o.data.update()
         B = Matrix([[*R[i], M[i, 3]] for i in range(3)]+[[0, 0, 0, 1]]); [setattr(e, "matrix_world", B) for e in s.eyes]
@@ -169,11 +180,11 @@ class Soft:
     def ripple(s, Y, dt):
         """The skin as a thin film: each point is held to the body by a spring, and pulled along by the skin next to it."""
         if s.Y1 is None: s.Y1, s.YV = Y.copy(), np.zeros_like(Y); return Y
-        v = (Y-s.Y1)/dt; acc = np.clip((v-s.YV)/dt, -160, 160); s.Y1, s.YV = Y.copy(), v; b = s.bind.loose[:, None]*(1-.72*smooth((s.rest[:, 2:]-.35)/.5)*(np.hypot(s.rest[:, :1], s.rest[:, 1:2]) < 2.2)); k = 620*(1-b)**2+34;          # tight over the head, so the dome shivers and stays round
-        c = 2*.17*np.sqrt(k); SUB = 6; h = dt/SUB; i, j = s.e[:, 0], s.e[:, 1]; n = len(Y)
+        v = (Y-s.Y1)/dt; acc = np.clip((v-s.YV)/dt, -160, 160); s.Y1, s.YV = Y.copy(), v; b = s.bind.loose[:, None]*(1-.72*smooth((s.rest[:, 2:]-.35)/.5)*(np.hypot(s.rest[:, :1], s.rest[:, 1:2]) < 2.2)); k = (620*(1-b)**2+34)*(1+3*s.firm);          # tight over the head, so the dome shivers and stays round
+        c = 2*(.17+.30*s.firm)*np.sqrt(k); SUB = 6; h = dt/SUB; i, j = s.e[:, 0], s.e[:, 1]; n = len(Y)
         for _ in range(SUB):
             d = s.D[j]-s.D[i]; L = np.stack([np.bincount(i, d[:, q], n)-np.bincount(j, d[:, q], n) for q in range(3)], 1)/s.deg[:, None]; s.DV += (-k*s.D-c*s.DV+900*L-acc*b)*h; s.DV *= 1-.25*h; s.D += s.DV*h
-        m = np.linalg.norm(s.D, axis=1, keepdims=True); s.D *= np.minimum(1, .42*b/np.maximum(m, 1e-9)+0*m); return Y+s.D
+        m = np.linalg.norm(s.D, axis=1, keepdims=True); s.D *= np.minimum(1, .42*(1-.6*s.firm)*b/np.maximum(m, 1e-9)+0*m); return Y+s.D
 
 class Swimmer:
     """The animal as a body in moving water. The surge pushes him off his place, he leans and trails, and only when he has drifted too far does he draw his arms in and ease back.
@@ -192,37 +203,26 @@ class Swimmer:
         return M, dict(wide=float(wide), shut=float(shut), jet=float(jet), fill=float(wide), glide=float(smooth((k-1.9)/1.0)))
 
 # ---------- looks ----------
-def wet_skin(name="Wet skin"):
-    """Deep violet film, wet on the outside and lit from inside where it is thin. Its color cells open and close in slow waves, as an octopus's do."""
-    m, n = material(name)
-    if not n: return m
-    co = n("ShaderNodeAttribute", {"attribute_name":"rest"}).outputs["Vector"]; clock = n("ShaderNodeValue"); clock.name = "Clock"; t = clock.outputs[0]; mul = lambda a, b: n("ShaderNodeMath", {"operation":"MULTIPLY"}, i0=a, i1=b).outputs[0]
-    big = n("ShaderNodeTexNoise", {"noise_dimensions":"4D"}, Vector=co, W=mul(t, .16), Scale=.85, Detail=3.0, Roughness=.55).outputs[0]; cells = n("ShaderNodeTexVoronoi", {"feature":"SMOOTH_F1"}, Vector=co, Scale=15.0, Smoothness=.35).outputs[0]
-    size = n("ShaderNodeMapRange", Value=big, From_Min=.32, From_Max=.68, To_Min=.18, To_Max=.62).outputs[0]; dot = n("ShaderNodeMapRange", {"interpolation_type":"SMOOTHSTEP"}, Value=n("ShaderNodeMath", {"operation":"SUBTRACT"}, i0=cells, i1=size).outputs[0], From_Min=-.16, From_Max=.10, To_Min=1.0, To_Max=0.0).outputs[0]
-    ramp = n("ShaderNodeValToRGB", Fac=big); r = ramp.color_ramp; r.elements[0].position = .34; r.elements[0].color = srgb("#4a1a9c"); r.elements[1].position = .68; r.elements[1].color = srgb("#b07bf0"); e = r.elements.new(.52); e.color = srgb("#7434cf")
-    col = n("ShaderNodeMix", {"data_type":"RGBA"}, Factor=mul(dot, .72), i6=ramp.outputs[0], i7=srgb("#25084f")).outputs[2]; h = n("ShaderNodeMath", {"operation":"MULTIPLY_ADD"}, i0=n("ShaderNodeTexNoise", Vector=co, Scale=5.0, Detail=4.0, Roughness=.6).outputs[0], i1=.8, i2=mul(dot, .22)).outputs[0]
-    b = n("ShaderNodeBsdfPrincipled", Base_Color=col, Roughness=.36, IOR=1.33, Normal=n("ShaderNodeBump", Strength=.20, Distance=.05, Height=h).outputs[0]); b.inputs["Subsurface Weight"].default_value = .55; b.inputs["Subsurface Radius"].default_value = (.55,.16,.70); b.inputs["Subsurface Scale"].default_value = .30; b.inputs["Coat Weight"].default_value = .85; b.inputs["Coat Roughness"].default_value = .10; b.inputs["Coat IOR"].default_value = 1.42
-    n("ShaderNodeOutputMaterial", Surface=b.outputs[0]); return m
-def sucker_skin(name="Wet suckers"):
-    m, n = material(name)
-    if n: b = n("ShaderNodeBsdfPrincipled", Base_Color=srgb("#d9b8e8"), Roughness=.32, IOR=1.33); b.inputs["Subsurface Weight"].default_value = .5; b.inputs["Subsurface Radius"].default_value = (.4,.2,.4); b.inputs["Subsurface Scale"].default_value = .12; b.inputs["Coat Weight"].default_value = .6; b.inputs["Coat Roughness"].default_value = .12; n("ShaderNodeOutputMaterial", Surface=b.outputs[0])
-    return m
 def eye_look(name="Soft octopus eye"):
-    """A pale ring of cyan with fine spokes, a dark level bar for a pupil, and a wet clear front. Laid out on the ball itself, looking down local -Y."""
+    """The eye of a live octopus: a wide black bar whose top edge dips and whose inner corner hangs lower, pale blue light along the top of it and at its lower corners, and an iris the color of the skin.
+    It is laid out on the ball itself, looking down local -Y, with +X towards the outside of the head. Glow is how bright the blue is. Hide turns the iris the color of stone."""
     m, n = material(name)
     if not n: return m
-    M = lambda op, a, b=0.0, c=None: n("ShaderNodeMath", {"operation":op}, **({"i0":a, "i1":b} | ({"i2":c} if c is not None else {}))).outputs[0]; R = lambda v, a, b, c=0.0, d=1.0: n("ShaderNodeMapRange", {"interpolation_type":"SMOOTHSTEP"}, Value=v, From_Min=a, From_Max=b, To_Min=c, To_Max=d).outputs[0]
-    q = n("ShaderNodeAttribute", {"attribute_name":"ball"}).outputs["Vector"]; x = n("ShaderNodeSeparateXYZ", Vector=q).outputs; r = M("SQRT", M("MULTIPLY_ADD", x[0], x[0], M("MULTIPLY", x[2], x[2]))); ang = M("ARCTAN2", x[2], x[0])
-    dx = M("MAXIMUM", M("SUBTRACT", M("ABSOLUTE", x[0]), .34), 0.0); bar = M("SQRT", M("MULTIPLY_ADD", dx, dx, M("MULTIPLY", x[2], x[2]))); pupil = R(bar, .16, .20, 1.0, 0.0); ring = R(r, .80, .93, 1.0, 0.0)
-    spoke = n("ShaderNodeTexNoise", Vector=n("ShaderNodeCombineXYZ", X=M("MULTIPLY", ang, 9.0), Y=M("MULTIPLY", r, 1.3)).outputs[0], Scale=1.0, Detail=3.0).outputs[0]; lum = M("MULTIPLY", M("MULTIPLY_ADD", R(spoke, .3, .7), .55, .55), M("MULTIPLY", ring, M("SUBTRACT", 1.0, pupil))); lum = M("MULTIPLY", lum, R(bar, .15, .55, 1.5, .75))
-    s = n("ShaderNodeBsdfPrincipled", Base_Color=(.004, .006, .010, 1), Roughness=.25, Coat_Weight=1.0, Coat_Roughness=.03, Coat_IOR=1.45, Emission_Color=(0, .64, .80, 1)); k = n("ShaderNodeValue"); k.name = "Glow"; k.outputs[0].default_value = 1.0; n.l.new(M("MULTIPLY", lum, k.outputs[0]), s.inputs["Emission Strength"]); n("ShaderNodeOutputMaterial", Surface=s.outputs[0]); return m
+    M = lambda op, a, b=0.0, c=None: n("ShaderNodeMath", {"operation":op}, **({"i0":a, "i1":b} | ({"i2":c} if c is not None else {}))).outputs[0]; R = lambda v, a, b, c=0.0, d=1.0: n("ShaderNodeMapRange", {"interpolation_type":"SMOOTHSTEP"}, Value=v, From_Min=a, From_Max=b, To_Min=c, To_Max=d).outputs[0]; V = lambda k, v: (lambda q: (setattr(q, "name", k), setattr(q.outputs[0], "default_value", v), q.outputs[0])[2])(n("ShaderNodeValue"))
+    q = n("ShaderNodeAttribute", {"attribute_name":"ball"}).outputs["Vector"]; x = n("ShaderNodeSeparateXYZ", Vector=q).outputs; X, Z = x[0], x[2]; r = M("SQRT", M("MULTIPLY_ADD", X, X, M("MULTIPLY", Z, Z))); ang = M("ARCTAN2", Z, X); glow, hide = V("Glow", 1.0), V("Hide", 0.0)
+    u = M("DIVIDE", X, .56); u2 = M("MULTIPLY", u, u); top = M("MULTIPLY_ADD", u2, .15, .13); low = M("ADD", M("MULTIPLY_ADD", u2, .07, -.33), M("MULTIPLY", u, .11)); far = M("SUBTRACT", M("ABSOLUTE", X), .60)
+    d = M("SMOOTH_MAX", M("SMOOTH_MAX", M("SUBTRACT", Z, top), M("SUBTRACT", low, Z), .16), far, .34); pupil = R(d, -.02, .05, 1.0, 0.0)
+    near = M("POWER", R(d, .02, .36, 1.0, 0.0), 1.7); over = M("MULTIPLY", R(Z, .02, .22), M("MULTIPLY_ADD", u2, -.62, 1.0)); corner = M("MULTIPLY", R(M("ABSOLUTE", u), .5, 1.05), M("MULTIPLY", R(Z, -.12, .06, 1.0, .25), .62)); light = M("MULTIPLY", M("MULTIPLY", near, M("MAXIMUM", M("MAXIMUM", over, corner), .04)), M("SUBTRACT", 1.0, pupil))
+    fine = n("ShaderNodeTexNoise", Vector=n("ShaderNodeCombineXYZ", X=M("MULTIPLY", ang, 1.1), Y=M("MULTIPLY", r, 13.0)).outputs[0], Scale=1.0, Detail=4.0, Roughness=.6).outputs[0]; band = M("MULTIPLY", R(M("ABSOLUTE", M("ADD", Z, .02)), .05, .34, .30, 1.0), R(r, .72, 1.0, 1.0, .35)); mix = lambda f, a, b, how="MIX": n("ShaderNodeMix", {"data_type":"RGBA", "blend_type":how}, Factor=f, i6=a, i7=b).outputs[2]
+    iris = mix(R(fine, .32, .68), mix(hide, srgb("#35187a"), srgb("#3b4434")), mix(hide, srgb("#9a72e6"), srgb("#6f735c"))); iris = mix(1.0, iris, n("ShaderNodeCombineColor", Red=band, Green=band, Blue=band).outputs[0], "MULTIPLY"); iris = mix(M("MULTIPLY", light, .8), iris, srgb("#4a7be0")); iris = mix(pupil, iris, (.001, .001, .002, 1))
+    s = n("ShaderNodeBsdfPrincipled", Base_Color=iris, Roughness=.35, Coat_Weight=.35, Coat_Roughness=.12, Coat_IOR=1.40, Emission_Color=srgb("#3d7dff")); n.l.new(M("MULTIPLY", M("MULTIPLY", light, glow), 1.3), s.inputs["Emission Strength"]); n("ShaderNodeOutputMaterial", Surface=s.outputs[0]); return m
 def eyes(name, c, out=0.0):
-    """Round eyes set deep under the brow, which hides the top of them as an octopus's heavy lid does. A dark rim runs round each."""
+    """Round eyes set deep under the brow, which hides the top of them as an octopus's heavy lid does. Skin of a darker violet runs round each."""
     look = eye_look(); dark, n = material("Soft octopus socket"); o = []
-    if n: n("ShaderNodeOutputMaterial", Surface=n("ShaderNodeBsdfPrincipled", Base_Color=INK, Roughness=.12, Coat_Weight=1.0).outputs[0])
+    if n: n("ShaderNodeOutputMaterial", Surface=n("ShaderNodeBsdfPrincipled", Base_Color=srgb("#160733"), Roughness=.30, Coat_Weight=.8).outputs[0])
     for s in (-1, 1):
-        for kind, mat, sc, off in (("socket", dark, (.262,.11,.205), 0), ("eye", look, (.225,.12,.170), -.035)):
-            bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=24, radius=1); me = bpy.data.meshes.new(kind); bm.to_mesh(me); bm.free(); me.shade_smooth(); q = np.empty(len(me.vertices)*3, np.float32); me.vertices.foreach_get("co", q); me.attributes.new("ball", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", q)
+        for kind, mat, sc, off in (("socket", dark, (.300,.115,.235), 0), ("eye", look, (.270,.125,.210), -.035)):
+            bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=24, radius=1); me = bpy.data.meshes.new(kind); bm.to_mesh(me); bm.free(); me.shade_smooth(); q = np.empty(len(me.vertices)*3, np.float32); me.vertices.foreach_get("co", q); q[::3] *= s; me.attributes.new("ball", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", q)
             me.transform(Matrix.Translation((s*.40,-.665+off-out,.205)) @ Matrix.Rotation(s*math.radians(24), 4, "Z") @ Matrix.Rotation(-s*math.radians(13), 4, "Y") @ Matrix.Diagonal((*sc, 1))); o.append(obj(f"{name} {kind}{s}", me, c, [mat]))
     return o
 def melt(name, c, body, mat, voxel=.036, swell=.11, passes=7):
