@@ -282,6 +282,8 @@ def cull(s):
             for t in np.arange(0, 5.3, .5):
                 c = np.array(s.camera(t)[0]); u = (c[0]+118.9)/np.maximum(c[0]-P[:,0], .1); y, z = c[1]+(P[:,1]-c[1])*u, c[2]+(P[:,2]+.4-c[2])*u
                 ok &= ~((P[:,0] > -121) & (P[:,0] < c[0]) & (np.abs(y-150) < 6.2) & (z > .3) & (z < 4.5))
+        if s.n == 18 and "Wall coral" in o.name:          # one branch crossed the guide's face, and two stood in front of the sign
+            for q, r in (((-5.7,114.7,6.9), 1.2), ((-3.2,121.1,1.7), 1.3)): ok &= np.linalg.norm(P-np.array(q), axis=1) > r
         me = o.data; me.clear_geometry(); m = int(ok.sum()); kept += m; me.vertices.add(m); me.vertices.foreach_set("co", P[ok].ravel())
         for nm, ty, v in (("rot", "FLOAT_VECTOR", R_[ok]), ("scl", "FLOAT", Z[ok])): a = me.attributes.get(nm) or me.attributes.new(nm, ty, "POINT"); a.data.foreach_set("vector" if ty == "FLOAT_VECTOR" else "value", v.ravel())
         me.update(); g = next((g for k, g in (("Kelp", .16), ("Floor weed", .18), ("Algae", -.12)) if o.name.startswith(k)), None)
