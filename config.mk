@@ -22,4 +22,4 @@ CRF ?= 16
 DISSOLVE ?= 0.5
 
 # The order the sections render in. The film plays them in the order of data/timeline.json: 0 to 4, then 20, then 5 to 19.
-ORDER ?= 0 2 1 3 4 20 6 7 9 10 11 12 5 8 13 14 15 16 17 18 19
+ORDER ?= 0 2 1 3 4 20 6 7 9 10 11 12 5 8 13 15 16 17 18 19

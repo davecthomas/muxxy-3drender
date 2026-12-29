@@ -17,6 +17,9 @@ if os.environ.get("CLIP_CPU"): S.cycles.device = "CPU"
 cam = camera("Film camera", (0,0,0), (0,1,0), 24, c); S.camera = cam; cam.rotation_mode = "QUATERNION"
 _o = bpy.data.objects["Octopus"]; _c = _o.users_collection[0]; [bpy.data.objects.remove(o, do_unlink=True) for o in (*_o.children_recursive, _o)]          # the guide is made fresh from octopus.py, so it can change without a new city
 [bpy.data.materials.remove(m) for m in [bpy.data.materials.get("Octopus skin")] if m]; rig = octopus.make("Octopus", _c); PALE = bpy.data.materials["Octopus skin"].node_tree.nodes["Blanch"]; rig.name = "Octopus"; rig.rotation_mode = "QUATERNION"; bones = list(rig.pose.bones); PR, WMK = bpy.data.objects["Pull request"], bpy.data.objects["Wordmark"]; guide_all = [rig, *rig.children_recursive]
+GONE = ("PRIVATE","AGENT CHAT","DECISION","SHAFT AGENT CHAT","GATE FREE SANDBOX","aq edge-chat","cable chat-","cable worker-chat","name chatroom.","name run_service.chatroom")          # signs and pipes of what Muxxy no longer has, or that are named better now
+for o in S.objects:
+    if o.name.startswith(GONE): o.hide_render = True
 GROW = ("Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubble","Floor weed","kit "); hidden = [o for o in S.objects if o.hide_render or o.name.startswith(("Sandbox lid",))]
 def solid():
     """Hide what light and swimmers pass through, so rays only meet stone."""

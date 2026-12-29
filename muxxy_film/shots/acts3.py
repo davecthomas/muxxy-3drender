@@ -1,19 +1,6 @@
 """What physically happens in sections 14 to 19, phrase by phrase."""
 from muxxy_film.shots import acts; from muxxy_film.shots.acts2 import *; from muxxy_film.shots.acts2 import Sc
 LOOK = (("#6b3f16","#e3b566"),("#2a6a70","#a5e8e0"),("#5a1f2e","#e08a7a"),("#3c3f16","#c9c66a"))
-class Council(Sc):
-    """14. Four voices pull on one decision. You settle it, an agent writes it up, and its rule passes to every agent that comes by."""
-    FIG = (("A skeptic","SKEPTIC",-.29,"red"),("an enthusiast","ENTHUSIAST",.70,"amber"),("a historian","HISTORIAN",.21,"violet"),("a minimalist","MINIMALIST",-.76,"cyan"))
-    def build(s):
-        s.d = s.slab("DECISION", 5.6, 1.7, 0, 1, size=.95, thick=.6); s.v = [s.slab(q, 5.6, 1.55, 0, 5+i, size=.86) for i, (_, q, _, _) in enumerate(s.FIG)]; s.R = [Rein(f"Voice {i}", s.c, .09) for i in range(4)]; s.b = s.slab("DECISION", 4.4, 3.7, 6, 201, size=.80); s.ok = Mark("You decide", "tick", s.c, .26); s.rule = s.slab("REPO RULES", 4.1, 3.5, 6, 202, size=.62); s.ag = Seahorse("Agent that writes it up", s.c, LOOK[1], 2); s.fly = boxes("The rule", [(-1.3,1.3,-.05,.05,-.11,.11)], s.c, [glow_mat()]); s.n4 = [Seahorse(f"Next agent {i}", s.c, LOOK[i], 3*i+1) for i in range(4)]; s.L = [Rein(f"Rule reaches agent {i}", s.c, .04) for i in range(4)]
-    def at(s, t, tip):
-        T, P = s.T, s.P; rz, rx = s.turn(t); h = T("a hard decision"); ar = T("argue it"); y = T("You decide"); w = T("writes up"); r = T("its rule"); f = T("rules file"); ev = T("every agent that"); C = P(0,-.06,-.14,14); out = 1-ramp(t, y-1.4, .6); pull = Vector((0,0,0)); base = [T("four architects")+.25*i for i in range(4)]
-        for i, (q, _, p, col) in enumerate(s.FIG):
-            p = P(0,p,.40,13.2); a = T(q); on = ramp(t, a-.15, .3); amp = (.35+.65*abs(math.sin(t*5+i*1.7)))*ramp(t, base[i], .3); act = amp if t < T("A skeptic")-.2 else on*(1-.55*ramp(t, a+1.2, .5)); pull += (p-C).normalized()*act*1.1; s.v[i].put(p, rz, pop(t, base[i]-.2, .45)*out*(1+.22*on*(1-ramp(t, a+1.4, .5))), rx=rx); s.v[i].title(.35+1.0*on, col); s.R[i].draw(p+Vector((0,-.5,-.9)), C+Vector((0,0,1.0)), t, col, act*out, -.8, 1.0)
-        k = s.go(s.d, t, (h-.4, P(0,0,1.2,14), 0), (h+.4, C, 1.25), (y-1.5, C, 1.25), (y-.9, C, 0), sd=1); s.d.root.location += pull*.55*math.sin(t*3.1) if t > base[0] else Vector((0,0,0)); s.d.title(1.2, "amber")
-        B, U = P(1,.05,.10,8.5), P(1,-.60,.10,8.0); fin = 1-ramp(t, 99, 1); s.b.put(B, rz, pop(t, y-1.0, .5), rx=rx); s.b.title(1.1, "amber" if t < y+.2 else "green"); s.b.write(clamp((t-w)/1.6), "cyan", .9, {4: ("gold", 1.0 if t < r+.1 else .0, ramp(t, w+1.0, .3))}); s.ok.set(P(1,.05,.76,7.8), .95*pop(t, y+.1, .4), "green", 1.0, rz, rx); s.ag.pose(P(1,.37,-.66,7.6), t, 1.45*pop(t, w-.6, .5)*(1-ramp(t, ev-.5, .5)), 1.4, 1.0 if w < t < r else 0, 1, 1)
-        s.rule.put(U, rz, pop(t, r-.5, .5), rx=rx); s.rule.title(1.1, "gold" if t > f else "gold"); s.rule.write(1, "cyan", .45, {5: ("gold", 1.1, ramp(t, f-.1, .2))}); a, b = s.b.out(Vector((0,-.2,-.6))), s.rule.out(Vector((0,-.2,-1.5))); u = clamp((t-r-.1)/(f-r-.2)); s.fly.location = arc(a, b, ease(u), .8); s.fly.rotation_euler = (0,.5*math.sin(u*6),rz); lit(s.fly, "gold", 1.1 if 0 < u < 1 else 0)
-        for i, (o, l) in enumerate(zip(s.n4, s.L)): t0 = ev-.5+i*.38; X = P(1,-.62+.38*i,-.80,7.6); p = P(1,1.4,-.70,8).lerp(X, ramp(t, t0, 1.0)); o.pose(p, t, 1.35*ramp(t, t0, .2), 1.3, 0, 1, ramp(t, t0+1.0, .3), "gold" if t > t0+1.0 else "cyan"); s.tie(l, b, p+Vector((0,-.1,.9)), t, t0+.9, "gold", .8, .1, 1e9, .3)
 class Remedy(Sc):
     """15. A task stops and turns red. The beam finds it. Then each remedy happens: the conflict comes apart, the check runs again, a stronger model takes over, and the last call is a button for you."""
     def build(s):
@@ -103,4 +90,4 @@ class Morning(Sc):
         if w > .01: q[7] = (s.P(1,.20,-.62,13.2), w)
         if v > .01: q[4] = (g+Vector((-6,-1.6,-.4)), v); q[7] = (g+Vector((6,-1.6,-.4)), max(v, w)) if v > w else q.get(7)
         return q
-acts.ACTS.update({14: Council, 15: Remedy, 16: Watch, 17: Record, 18: Heal, 19: Morning})
+acts.ACTS.update({15: Remedy, 16: Watch, 17: Record, 18: Heal, 19: Morning})
