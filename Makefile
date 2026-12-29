@@ -25,7 +25,7 @@ still: $(CITY)   ## test pictures from one section:  make still N=7 AT=12,14.5
 	@tools/still.sh $(N) $(AT)
 octopus:         ## test clip of the new soft octopus:  make octopus KIND=flesh  or  make octopus KIND=flesh TEST=skin
 	@tools/octopus_test.sh $(or $(KIND),flesh) $(or $(TEST),move)
-room:            ## close other programs before a render, to free memory. Asks about each one
+room:            ## list other programs that hold memory, then close all or some of them before a render
 	@python3 tools/free_memory.py ask
 room-list:       ## show what other programs are holding, and close nothing
 	@python3 tools/free_memory.py list

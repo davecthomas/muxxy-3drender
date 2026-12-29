@@ -1,10 +1,10 @@
-"""Give a render more memory by closing other programs, one yes or no at a time.
+"""Give a render more memory by closing other programs.
 
-  make room        show what is using memory, and ask before closing each one
+  make room        list what is using memory, then close all of it or the ones you pick
   make room-list   only show it
   make room-back   start again whatever `make room` closed
 
-Nothing closes without a yes. Apps are asked to quit the way Command-Q asks, so unsaved work
+Nothing closes until you choose. Apps are asked to quit the way Command-Q asks, so unsaved work
 still gets its "Save?" window. Security and device management tools are never offered."""
 import collections, glob, json, os, re, signal, subprocess, sys, time
 
@@ -49,18 +49,38 @@ def survey():
     for (path, name), ids in A.items():
         mb = sum(P[p][0] for p in ids); top = [p for p in ids if P[p][1] not in ids]
         if mb >= SMALL and not KEEP.search(name) and not mine & set(ids): L.append(dict(kind="app", name=name, mb=mb, path=path, pids=top, note=NOTE.get(name, "")))
-    return sorted(L, key=lambda x: -x["mb"])
+    ours = {p for x in L for p in x.get("pids", ())}; rest = collections.Counter()
+    for p, v in P.items():
+        if any(p in A[k] for k in A if k[1] in {x["name"] for x in L}) or p in ours or "Virtualization.VirtualMachine" in v[2]: continue
+        m = re.search(r"/([^/]+)\.app/", v[2]); rest[m[1] if m else os.path.basename(v[2].split(" -")[0])] += v[0]
+    return sorted(L, key=lambda x: -x["mb"]), [(n, mb) for n, mb in rest.most_common(5) if mb > 300]
 
-def show(L):
-    print("Memory other programs are holding:\n")
-    for x in L:
-        print(f"  {x['mb']/1024:5.1f} GB  {x['name']}" + (f"  ({x['note']})" if x["note"] else ""))
-        for n in x.get("names", ()): print(f"            - {n}" + ("  DELETED when it stops" if n in x["gone"] else ""))
-    print(f"\n  {sum(x['mb'] for x in L)/1024:5.1f} GB  in all")
+def show(L, rest=()):
+    print("Programs you can close:\n")
+    for i, x in enumerate(L, 1):
+        print(f"  {i:2d}  {x['mb']/1024:5.1f} GB  {x['name']}" + (f"  ({x['note']})" if x["note"] else ""))
+        for n in x.get("names", ()): print(f"                - {n}" + ("  DELETED when it stops" if n in x["gone"] else ""))
+    print(f"\n      {sum(x['mb'] for x in L)/1024:5.1f} GB  in all")
+    if rest: print("\nLeft alone: " + ", ".join(f"{n} {mb/1024:.1f} GB" for n, mb in rest))
 
-def yes(q, word="y"):
-    try: return input(q).strip().lower() in ({"y", "yes"} if word == "y" else {word})
-    except EOFError: return False
+def answer(q):
+    try: return input(q).strip().lower()
+    except EOFError: return ""
+
+def pick(L):
+    """The ones to close: all of them, some by number, or none."""
+    while True:
+        a = answer("\nClose which? Type all, or numbers such as 1 3, or press Return for none: ")
+        if not a or a in ("none", "n", "no"): return []
+        if a in ("all", "a"): return L[:]
+        n = re.split(r"[\s,]+", a)
+        if all(x.isdigit() and 1 <= int(x) <= len(L) for x in n): return [L[i-1] for i in sorted({int(x) for x in n})]
+        print(f"  Not understood: {a}")
+
+def allowed(x):
+    """Docker deletes some containers when they stop, and that cannot be undone, so it needs its own yes."""
+    if not x.get("gone"): return True
+    print(f"\nStopping Docker DELETES {', '.join(x['gone'])} and any data kept only there."); return answer("Type delete to go on, or press Return to leave Docker running: ") == "delete"
 
 def gone(ids, secs):
     end = time.time()+secs
@@ -74,9 +94,6 @@ def quit_app(x):
     return gone(x["pids"], 12)
 
 def stop_docker(x):
-    if x["gone"]:
-        print(f"    This DELETES {', '.join(x['gone'])} and any data kept only there. It was started to be removed when it stops.")
-        if not yes("    Type delete to go on, or press Return to leave Docker running: ", "delete"): return None
     if x["names"] and run("docker", "stop", "-t", "30", *x["names"], wait=300)[0]: print("    A container did not stop, so Docker was left running."); return False
     x["brew"] = run("launchctl", "print", JOB)[0] == 0                       # Homebrew would start it again at once
     if x["brew"]: run("launchctl", "bootout", JOB, wait=90)
@@ -106,21 +123,24 @@ def back():
         print(f"{x['name']}: {'started' if ok else 'DID NOT START'}"); left += [] if ok else [x]
     json.dump(left, open(SAVED, "w"))
 
+def ask(L):
+    todo = [x for x in pick(L) if allowed(x)]; shut = json.load(open(SAVED)) if os.path.exists(SAVED) else []; got = 0
+    if todo: print()
+    for x in todo:
+        print(f"  {x['name']} ... ", end="", flush=True)
+        if close(x): got += x["mb"]; shut = [y for y in shut if y["name"] != x["name"]]+[x]; os.makedirs(os.path.dirname(SAVED), exist_ok=True); json.dump(shut, open(SAVED, "w")); print("closed")
+        else: print("still running. It may be waiting for you to save something.")
+    print(f"\nFreed about {got/1024:.1f} GB. To start those again after the render: make room-back" if got else "\nNothing was closed.")
+
 if __name__ == "__main__":
     how = sys.argv[1] if len(sys.argv) > 1 else "ask"
     if sys.platform != "darwin": print("" if how == "note" else "This works on a Mac only.", end=""); sys.exit()
     if how == "back": back(); sys.exit()
-    L = survey(); total = sum(x["mb"] for x in L)/1024
+    L, rest = survey(); total = sum(x["mb"] for x in L)/1024
     if how == "note":
         if total > 4: print(f"NOTE: other programs are holding {total:.0f} GB of memory. To close some first, run: make room")
         sys.exit()
-    show(L)
+    show(L, rest)
     if how == "list" or not L: sys.exit()
     if not sys.stdin.isatty(): print("\nTo choose what to close, run this in a Terminal window: make room"); sys.exit()
-    print("\nAnswer y to close one, or press Return to keep it.\n"); shut = json.load(open(SAVED)) if os.path.exists(SAVED) else []; got = 0
-    for x in L:
-        if not yes(f"  Close {x['name']}, {x['mb']/1024:.1f} GB? [y/N] "): continue
-        ok = close(x)
-        if ok: got += x["mb"]; shut.append(x); os.makedirs("build", exist_ok=True); json.dump(shut, open(SAVED, "w")); print("    closed")
-        elif ok is False: print("    still running. It may be waiting for you to save something.")
-    print(f"\nFreed about {got/1024:.1f} GB." + (" To start those again after the render: make room-back" if got else ""))
+    ask(L)
