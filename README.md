@@ -104,6 +104,24 @@ A section is as long as its recording. When the narration gets longer or shorter
 | `rubber` | the arms hang in moving water, and a thin skin lags behind them and ripples |
 | `goo` | the rubber body, with the skin melted together again in every frame. It looks much the same from a distance and takes more than three times as long to render |
 
+His own color is purple. `muxxy_film/shots/moods.py` lists when he changes color and when a pulse of light runs through his skin, each on the words of the narration. For camouflage, his skin takes on the material behind him: stone, sand or weed. Those materials are in `muxxy_film/characters/living_skin.py`, built the same way as the ones in the city. Rippling sunlight falls on him alone while he hides, so he always shows by light and shadow.
+
+Blender's own collisions do not act on his arms, because his model moves them. `muxxy_film/characters/touch.py` makes the city solid for them. To check a section without drawing it:
+
+```
+GUIDE=new CLIP_CPU=1 blender -b scenes/muxxy-city.blend -P tools/touch_check.py -- build/check 64 1 24 999 12
+```
+
+It prints how often an arm is in stone, before and after contact, and how much the contact jolts him.
+
+The new Muxxy can also go into frames that are already finished, which takes about half the time:
+
+```
+make section N=12 GUIDE=new PATCH=build/1920w-24fps/frames OUT=build/new-muxxy
+```
+
+Only the part of each frame around him is drawn again, and its edges are blended into the finished frame. The log gives a `SEAM` value for every frame: how much the two pictures differ along that edge, from 0 to 255. Render whole frames where the narration or the scenery has changed, and list them in `WHOLE` in `muxxy_film/render/patch.py`.
+
 `make octopus` renders a 12-second swimming test. `make octopus TEST=skin` renders a 14-second camouflage test. A charge runs through him, then he takes on the colors of a stone wall. His skin comes up in grains like coarse sand. The skin is in `living_skin.py`. To try a firmness in between, set `FIRM` from 0 (rubber) to 1 (muscle). The clips go to `build/octopus`.
 
 ## If something goes wrong

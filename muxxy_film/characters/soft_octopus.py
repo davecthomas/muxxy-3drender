@@ -99,7 +99,7 @@ LEAD = .5                           # metres a step. When he is carried faster t
 FIRM = dict(muscle=1.0, flesh=.5, rubber=0.0, goo=0.0)          # how closely the body holds the pose its muscles ask for
 def turned(was, now, most):
     """Directions that follow others, but turn no further than this in one step."""
-    a = np.arccos(np.clip(np.einsum("aij,aij->ai", was, now), -1, 1))[..., None]; w = np.minimum(1, most/np.maximum(a, 1e-4)); return unit((np.sin((1-w)*a)*was+np.sin(w*a)*now)/np.maximum(np.sin(a), 1e-3))
+    a = np.arccos(np.clip(np.einsum("aij,aij->ai", was, now), -1, 1))[..., None]; w = np.minimum(1, most/np.maximum(a, 1e-4)); return np.where(a < 1e-3, now, unit((np.sin((1-w)*a)*was+np.sin(w*a)*now)/np.maximum(np.sin(a), 1e-3)))          # two directions that are the same have no angle to divide by
 class Soft:
     def __init__(s, name="Muxxy", c=None, kind="flesh", skin=None, seed=0, living=None, firm=None):
         s.kind, s.name, s.seed = kind, name, seed; s.firm = FIRM[kind] if firm is None else firm; c = s.c = c or coll(name); o = s.body = rest_mesh(name, c); s.suck, own = suckers(name, c); me = o.data; n = len(me.vertices); X = np.empty(n*3); me.vertices.foreach_get("co", X); s.rest = X.reshape(-1, 3)
@@ -109,6 +109,7 @@ class Soft:
         e = np.empty(len(me.edges)*2, np.int32); me.edges.foreach_get("vertices", e); s.e = e.reshape(-1, 2); s.deg = np.bincount(s.e.ravel(), minlength=n).astype(float); s.D = np.zeros((n, 3)); s.DV = np.zeros((n, 3)); s.Y1 = s.YV = None
         if kind == "goo": s.film = melt(name, c, o, s.mats[0])
     # ---- what the muscles want: how far each joint bends up and to the side, how long each piece is, and how the arm leaves the body
+    touch, newly = None, True          # touch(joints, backs, thickness, fresh) gives the joints back with the arms kept out of solid things
     def muscles(s, t, act):
         u = U_[None, :]; k = np.arange(ARMS)[:, None]; a = k+1+s.seed*3.7; own = 1+.22*np.sin(k*2.4+s.seed); shut = act.get("shut", 0.0); wide = act.get("wide", 0.0)
         lift = np.radians(-22+15*wander(t*.33*own[:, 0], a[:, 0])+12*np.sin(k[:, 0]*2.4+.6)); hang = np.radians(48+16*wander(t*.29*own, a+11)); coil = np.radians(205+115*wander(t*.26*own, a+23)+60*np.sin(k*1.9))
@@ -144,7 +145,7 @@ class Soft:
     def step(s, t, dt, M, act=None, flow=None, skin=True):
         """Move to time t. M is the 4 x 4 place of the head. act may hold wide, shut, jet, fill (0 to 1) and reach [(arm, point in the head's own axes, 0 to 1)]. flow(P, t) is the water. Without skin only the arms and the head move on, which is quicker, for frames nobody will see."""
         act = act or {}; M = np.array(M); R = M[:3, :3]; up, side, long, thick, (T0, U0, S0) = s.muscles(t, act); flow = flow or (lambda P, t: 0*P); Rp = R.T
-        if s.arms is None: s.hP = s.hold = s.out = None
+        if s.arms is None: s.hP = s.hold = s.out = None; s.newly = True
         root = ORG@Rp+M[:3, 3]; F0 = (T0@Rp, U0@Rp, S0@Rp)
         if s.kind == "muscle" or s.arms is None: A = s.follow(root, F0, up, side, long); s.arms = A[0].copy(); s.V = np.zeros_like(s.arms); s.easy = A[1]@R; s.last = (M, F0, up, side, long, A[1])
         if s.kind != "muscle" and s.time is not None:
@@ -175,7 +176,10 @@ class Soft:
                 s.out = e@R if s.out is None else turned(s.out, e@R, 1.2*TURN*dt); e = (s.out@Rp)*n; P[:, 1:] = P[:, :1]+np.cumsum(e, axis=1)
             k = np.array([.2, .6, .2]); P = P.copy(); P[:, 1:-1] = P[:, :-2]*k[0]+P[:, 1:-1]*k[1]+P[:, 2:]*k[2]; T_ = unit(np.gradient(P, axis=1)); U__ = np.zeros_like(P); U = F0[1]
             for i in range(N): U = unit(U-T_[:, i]*np.einsum("ij,ij->i", U, T_[:, i])[:, None]); U__[:, i] = U
-            A = (P, T_, U__, np.cross(T_, U__)); s.last = (M, F0, up, side, long, D1)
+            if s.touch:          # the film's stone. The arms bend along it
+                P = s.touch(P, U__, radius(U_)[None]*thick*1.08+.03, s.time is None or s.newly); T_ = unit(np.gradient(P, axis=1)); U = F0[1]
+                for i in range(N): U = unit(U-T_[:, i]*np.einsum("ij,ij->i", U, T_[:, i])[:, None]); U__[:, i] = U
+            s.newly = False; A = (P, T_, U__, np.cross(T_, U__)); s.last = (M, F0, up, side, long, D1)
         s.time = t; s.joints = A[0]; H = s.head(t, M, act, dt)
         if not skin: s.Y1 = None; s.D[:] = 0; s.DV[:] = 0; return
         bil = .20+.10*np.sin(t*.8+np.arange(ARMS)*2.2)+.55*act.get("shut", 0)*(1-act.get("glide", 0))-.25*act.get("wide", 0); Q = (*A, thick); Y = s.bind(Q, H, bil, t)

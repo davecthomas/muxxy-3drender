@@ -257,6 +257,7 @@ def world(s, t):
     for k, base in (("stopped", CYAN), ("stopped water", (.10,.62,.70,1))): emis(FLOW[k]).inputs[0].default_value = tuple(x*(1-red)+y*red for x, y in zip(base, (1,.06,.01,1)))
     dw = ACT[n].dawn(t) if n in ACT else 0.0; up = lambda v: v+(1-v)*dw
     for o, e in SKY.items(): o.data.energy = e*up(g("sky", 1.0))
+    if SOFT: SOFT.sea = sea
     sea.rest.outputs[0].default_value = up(g("rest", 1.0)); sea.at(t*24); day = ACT[n].day(t) if n in ACT else 1.0; sea.level.outputs[0].default_value = day; sea.fill.data.energy = 24000*(.25+.75*day)
     pa, pb = fa.get("pr", (-31,150,6.2)), fb.get("pr", fa.get("pr", (-31,150,6.2))); PR.location = warp(tuple(x+(y-x)*u for x, y in zip(pa, pb)))+Vector((0,0,.10*math.sin(t*1.1)))
     for i, b_ in enumerate(beam): d0 = fa.get("beam", 238)+t*(16 if n == 15 else 9)+180*i-(60 if n == 15 else 0); al = math.radians(d0); d = Vector((math.sin(al), math.cos(al), math.tan(math.radians((-8 if i == 0 else 2))))); b_.location = warp((30,75,61.4))+d*2.2; b_.rotation_euler = d.to_track_quat("-Z","Y").to_euler()
