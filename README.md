@@ -36,7 +36,7 @@ A render needs a lot of memory. On a Mac, you can close other programs first:
 
 ```
 make room-list  # shows what other programs are holding, and closes nothing
-make room       # asks about each one, and closes it if you answer y
+make room       # shows the same list, then closes all of them or the ones you pick
 make room-back  # starts them again after the render
 ```
 
