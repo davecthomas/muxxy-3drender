@@ -5,7 +5,7 @@
   make room-back   start again whatever `make room` closed
 
 Nothing closes until you choose. Apps are asked to quit the way Command-Q asks, so unsaved work
-still gets its "Save?" window. Security and device management tools are never offered."""
+still gets its "Save?" window. An app that ignores that can be forced to quit, if you say so. Security and device management tools are never offered."""
 import collections, glob, json, os, re, signal, subprocess, sys, time
 
 SAVED = "build/room.json"; SMALL = 60                       # MB: apps under this are not worth closing
@@ -48,7 +48,7 @@ def survey():
         if m: A[m[1], m[2]].append(p)
     for (path, name), ids in A.items():
         mb = sum(P[p][0] for p in ids); top = [p for p in ids if P[p][1] not in ids]
-        if mb >= SMALL and not KEEP.search(name) and not mine & set(ids): L.append(dict(kind="app", name=name, mb=mb, path=path, pids=top, note=NOTE.get(name, "")))
+        if mb >= SMALL and not KEEP.search(name) and not mine & set(ids): L.append(dict(kind="app", name=name, mb=mb, path=path, pids=top, every=ids, note=NOTE.get(name, "")))
     ours = {p for x in L for p in x.get("pids", ())}; rest = collections.Counter()
     for p, v in P.items():
         if any(p in A[k] for k in A if k[1] in {x["name"] for x in L}) or p in ours or "Virtualization.VirtualMachine" in v[2]: continue
@@ -91,7 +91,15 @@ def gone(ids, secs):
 
 def quit_app(x):
     for p in x["pids"]: run("osascript", "-l", "JavaScript", "-e", f'ObjC.import("AppKit"); var a = $.NSRunningApplication.runningApplicationWithProcessIdentifier({p}); if (!a.isNil()) a.terminate')
-    return gone(x["pids"], 12)
+    return gone(x["pids"], 20)
+
+def force(x):
+    """For an app that did not quit when asked. The helpers go with it."""
+    for p in x["pids"]+[q for q in x["every"] if q not in x["pids"]]:
+        try: os.kill(p, signal.SIGKILL)
+        except ProcessLookupError: pass
+    if not gone(x["every"], 5): return False
+    time.sleep(2); return not any(v[2].startswith(x["path"]+"/") for v in programs().values())
 
 def stop_docker(x):
     if x["names"] and run("docker", "stop", "-t", "30", *x["names"], wait=300)[0]: print("    A container did not stop, so Docker was left running."); return False
@@ -124,12 +132,22 @@ def back():
     json.dump(left, open(SAVED, "w"))
 
 def ask(L):
-    todo = [x for x in pick(L) if allowed(x)]; shut = json.load(open(SAVED)) if os.path.exists(SAVED) else []; got = 0
+    todo = [x for x in pick(L) if allowed(x)]; shut = json.load(open(SAVED)) if os.path.exists(SAVED) else []; got = 0; left = []
+    def closed(x):
+        nonlocal got, shut
+        got += x["mb"]; shut = [y for y in shut if y["name"] != x["name"]]+[x]; os.makedirs(os.path.dirname(SAVED), exist_ok=True); json.dump(shut, open(SAVED, "w")); print("closed")
     if todo: print()
     for x in todo:
         print(f"  {x['name']} ... ", end="", flush=True)
-        if close(x): got += x["mb"]; shut = [y for y in shut if y["name"] != x["name"]]+[x]; os.makedirs(os.path.dirname(SAVED), exist_ok=True); json.dump(shut, open(SAVED, "w")); print("closed")
-        else: print("still running. It may be waiting for you to save something.")
+        if close(x): closed(x)
+        else: print("still running"); left += [x] if x["kind"] == "app" else []
+    if left:
+        print(f"\nDid not quit when asked: {', '.join(x['name'] for x in left)}. One of them may be waiting for you to save something.")
+        if answer("Type force to make them quit and lose anything unsaved, or press Return to leave them: ") == "force":
+            for x in left:
+                print(f"  {x['name']} ... ", end="", flush=True)
+                if force(x): closed(x)
+                else: print("still running. Something on this Mac starts it again.")
     print(f"\nFreed about {got/1024:.1f} GB. To start those again after the render: make room-back" if got else "\nNothing was closed.")
 
 if __name__ == "__main__":
