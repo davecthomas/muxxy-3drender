@@ -51,7 +51,7 @@ Inside `muxxy_film/`:
 |---|---|
 | `core/` | materials, meshes and lights that everything else uses |
 | `sets/` | the city: its buildings, stones, aqueducts and cables |
-| `characters/` | the octopus and the other sea life |
+| `characters/` | the octopus, a softer octopus for later films, and the other sea life |
 | `props/` | the carved stones that move, and the names that light up |
 | `fx/` | water, sunlight, the current, bubbles and ink |
 | `shots/` | the cameras, the cues and what happens in each section |
@@ -92,6 +92,18 @@ Git ignores these folders, which the commands make as they need them:
 `make voice` uses Google's Text-to-Speech, so it needs the `gcloud` command, a signed-in account and a project with that API turned on. The recordings in this repo are the ones in the film, so you only need it for new words.
 
 A section is as long as its recording. When the narration gets longer or shorter, everything after it moves too.
+
+## The soft octopus
+
+`muxxy_film/characters/soft_octopus.py` is a new model of Muxxy for later films. This film still uses the first model. The new one has eight arms of 48 joints each, moved by the current, under a thin skin. It comes in three kinds:
+
+| `KIND` | How the body moves |
+|---|---|
+| `muscle` | the muscles set every bend, and the skin follows exactly |
+| `rubber` | the arms hang in moving water, and a thin skin lags behind them and ripples |
+| `goo` | the rubber body, with the skin melted together again in every frame. It looks much the same from a distance and takes more than three times as long to render |
+
+`make octopus KIND=rubber` renders a 12-second swimming test. `make octopus KIND=rubber TEST=skin` renders a 14-second camouflage test from `living_skin.py`. The clips go to `build/octopus`.
 
 ## If something goes wrong
 

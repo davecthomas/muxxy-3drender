@@ -10,7 +10,7 @@ SPEECH ?= $(firstword $(wildcard vendor/speech-tools/bin/python) python3)
 # The installed ffmpeg is used when there is one. If not, the copy in vendor/ is.
 export PATH := $(PATH):$(CURDIR)/vendor/ffmpeg/bin
 export BPY BLENDER WIDTH FPS SAMPLES QUALITY DEVICE CRF DISSOLVE OUT CITY
-.PHONY: help check film frames section still redo status soundtrack video sofar script timing cues voice city sea
+.PHONY: help check film frames section still redo status soundtrack video sofar script timing cues voice city sea octopus
 
 help:            ## show these commands
 	@grep -hE '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 14
@@ -23,6 +23,8 @@ section: $(CITY) ## render one section:  make section N=7
 	@tools/render_section.sh $(N)
 still: $(CITY)   ## test pictures from one section:  make still N=7 AT=12,14.5
 	@tools/still.sh $(N) $(AT)
+octopus:         ## test clip of the new soft octopus:  make octopus KIND=rubber  or  make octopus KIND=rubber TEST=skin
+	@tools/octopus_test.sh $(or $(KIND),rubber) $(or $(TEST),move)
 redo:            ## set one section's frames aside so it renders again:  make redo N=7
 	@tools/redo.sh $(N)
 status:          ## how much is rendered and how long is left
