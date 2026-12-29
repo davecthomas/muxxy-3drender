@@ -18,6 +18,8 @@ DEVICE ?= GPU
 
 # Which Muxxy swims through the film: first is the one the film was made with, new is the soft one with matte skin (muxxy_film/characters/guide.py).
 GUIDE ?= first
+# A folder of finished frames to put the new Muxxy into. Only the part of each frame around him is drawn again, which takes half the time. Empty draws whole frames.
+PATCH ?=
 
 # Quality of the finished video. Lower is better and larger. 16 is close to the frames themselves.
 CRF ?= 16

@@ -4,6 +4,7 @@ import math, os, numpy as np
 from mathutils import Matrix, Vector
 from muxxy_film.characters.soft_octopus import Soft, ARMS, AZ, DS, N, ORG, smooth
 from muxxy_film.characters.living_skin import Living
+from muxxy_film.shots import moods
 LOOK = .50                          # seconds. He starts to reach this long before he must be there
 GLOW = float(os.environ.get("GLOW", 2.6))          # how bright his eyes are. The city is lighter than the tank he was made in
 REACH = .9                          # seconds to unroll an arm all the way
@@ -66,7 +67,8 @@ class Guide:
     def paint(s, t):
         """What his skin shows. An act can ask for charges of light, for pale clouds and for the color of stone."""
         k = s.act.skin(t) if s.act and hasattr(s.act, "skin") else {}; arcs = [x for x in k.get("charge", ()) if 0 <= t-x[0] <= x[1]][:2]; A = [((t-a)/d, p) for a, d, p in arcs]+[(None, 0)]*2; on, off = k.get("stone", (0.0, 0.0)); drift = .22*max(0, math.sin(t*.37+s.n))
-        s.live.set(A[0], A[1], max(k.get("cloud", 0.0), drift), (on if off < 1 else 0, off if off < 1 else 0)); hid = on*(1-off); s.hide.default_value = float(smooth(hid*1.6)); s.glow.default_value = GLOW*float(1-.72*smooth(hid*1.6)+k.get("flash", 0.0))
+        s.live.set(A[0], A[1], max(k.get("cloud", 0.0), drift), (on if off < 1 else 0, off if off < 1 else 0), moods.COLORS[k.get("mood", "moss")]); hid = on*(1-off)*(k.get("mood", "moss") == "moss");          # his eyes only go dark when he hides
+        s.hide.default_value = float(smooth(hid*1.6)); far = (Vector(s.sh.camera(max(0.0, t))[0])-s.pose(max(0, s.f or 0))[0]).length; s.glow.default_value = GLOW*(1+1.1*min(1, max(0, (far-15)/22)))*float(1-.72*smooth(hid*1.6)+k.get("flash", 0.0))
     def to(s, sh, act, t, tip):
         """Bring him to time t of a section. Frames that are not wanted still have to be lived through, but only the last two seconds of them need their skin."""
         if s.n != sh.n: s.begin(sh, act)

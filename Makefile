@@ -9,7 +9,7 @@ BPY := $(firstword $(wildcard $(dir $(BLENDER))../Resources/*/python/bin/python3
 SPEECH ?= $(firstword $(wildcard vendor/speech-tools/bin/python) python3)
 # The installed ffmpeg is used when there is one. If not, the copy in vendor/ is.
 export PATH := $(PATH):$(CURDIR)/vendor/ffmpeg/bin
-export BPY BLENDER WIDTH FPS SAMPLES QUALITY DEVICE GUIDE CRF DISSOLVE OUT CITY
+export BPY BLENDER WIDTH FPS SAMPLES QUALITY DEVICE GUIDE PATCH CRF DISSOLVE OUT CITY
 .PHONY: help check film frames section still redo status soundtrack video sofar script timing cues voice city sea octopus
 
 help:            ## show these commands

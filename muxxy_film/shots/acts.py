@@ -1,5 +1,6 @@
 """What physically happens in each scene, timed from the spoken words. An act owns its props, says where the guide's arms go, and can dim or light the city."""
 import numpy as np
+from muxxy_film.shots import moods
 from muxxy_film.core.common import *; from muxxy_film.props import props; from muxxy_film.sets import city; from muxxy_film.props.props import *; from muxxy_film.sets.ruin import warp
 STAGE = (-2,-60,12); S_ = bpy.context.scene
 def shift(): return warp(STAGE)-Vector(STAGE)
@@ -25,7 +26,10 @@ class Act:
     def dodge(s, t): return None               # a dash off its mark: (how far, in the world; how hard it is swimming)
     def nerves(s, t): return {}
     gasp = None
-    def skin(s, t): return {}                  # for the soft guide: charge [(start, seconds, strength)], cloud, stone (how far it has spread, how far it has gone again), flash
+    def skin(s, t):
+        """The color changes and pulses of moods.py."""
+        if not hasattr(s, "mood"): s.mood = moods.plan(s.sh.n, s.w)
+        return moods.at(s.mood, t)                  # charge [(start, seconds, strength)], cloud, stone (how far it has spread, how far it has gone again), flash
 class Drowned(Act):
     """1. The laptop closes and its work swims off. An idea becomes code. Agents get their harness, and Muxxy takes the reins. One goal is planned, written, reviewed, fixed, merged and deployed."""
     sun = (302, 33)

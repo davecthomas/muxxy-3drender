@@ -1,7 +1,7 @@
 """Animate a scene from its recorded narration.
 blender -b FILE.blend -P muxxy_film/render/animate.py -- OUT WIDTH SAMPLES FPS LIMIT scene [scene ...]      WIDTH 0 only checks the paths and writes the sound cues.
 The camera reaches each storyboard frame on its cue word. The guide swims with it, and points one arm at each thing as the narration names it."""
-import sys, os, time, json; sys.dont_write_bytecode = True; sys.path.insert(0, os.path.abspath(f"{__file__}/../../.."))
+import sys, os, time, json, shutil; sys.dont_write_bytecode = True; sys.path.insert(0, os.path.abspath(f"{__file__}/../../.."))
 from muxxy_film.core.common import *; from muxxy_film.sets.ruin import warp; from muxxy_film.characters import octopus; from muxxy_film.shots import film; from muxxy_film.fx import water; from muxxy_film.characters import life; from muxxy_film.fx import tide; from muxxy_film.shots import cues, acts; from muxxy_film.props import names; import numpy as np
 from muxxy_film.shots import acts2, acts3, acts4, acts5
 A = sys.argv[sys.argv.index("--")+1:]; OUT, W, SMP, FPS, LIMIT = A[0], int(A[1]), int(A[2]), int(A[3]), float(A[4]); NS = [int(x) for x in A[5:]]; LEAD, TAIL = 1.0, 1.2
@@ -17,12 +17,16 @@ if os.environ.get("CLIP_CPU"): S.cycles.device = "CPU"
 cam = camera("Film camera", (0,0,0), (0,1,0), 24, c); S.camera = cam; cam.rotation_mode = "QUATERNION"
 _o = bpy.data.objects["Octopus"]; _c = _o.users_collection[0]; [bpy.data.objects.remove(o, do_unlink=True) for o in (*_o.children_recursive, _o)]          # the guide is made fresh from octopus.py, so it can change without a new city
 [bpy.data.materials.remove(m) for m in [bpy.data.materials.get("Octopus skin")] if m]; rig = octopus.make("Octopus", _c); PALE = bpy.data.materials["Octopus skin"].node_tree.nodes["Blanch"]; rig.name = "Octopus"; rig.rotation_mode = "QUATERNION"; bones = list(rig.pose.bones); PR, WMK = bpy.data.objects["Pull request"], bpy.data.objects["Wordmark"]; guide_all = [rig, *rig.children_recursive]
-SOFT = None
+from muxxy_film.render import patch
+SOFT, OLD_ONE = None, [o for o in guide_all if o is not rig]
 if os.environ.get("GUIDE", "first") == "new":          # the soft Muxxy takes over. The first one stays in the scene, unseen
     from muxxy_film.characters.guide import Guide; SOFT = Guide(_c); [setattr(o, "hide_render", True) for o in guide_all]; guide_all += SOFT.parts
 GONE = ("PRIVATE","AGENT CHAT","DECISION","SHAFT AGENT CHAT","GATE FREE SANDBOX","aq edge-chat","cable chat-","cable worker-chat","name chatroom.","name run_service.chatroom")          # signs and pipes of what Muxxy no longer has, or that are named better now
-for o in S.objects:
-    if o.name.startswith(GONE): o.hide_render = True
+GONE = [o for o in S.objects if o.name.startswith(GONE)]
+def clear(on):
+    """Hide them. A patched frame keeps them, because the old frame round the patch has them too."""
+    for o in GONE: o.hide_render = on
+clear(True)
 GROW = ("Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubble","Floor weed","kit "); hidden = [o for o in S.objects if o.hide_render or o.name.startswith(("Sandbox lid",))]
 def solid():
     """Hide what light and swimmers pass through, so rays only meet stone."""
@@ -131,7 +135,11 @@ def wash(sh):
     """How the guide has been moving, twelve times a second, so that its arms can trail behind it."""
     sh.TT = np.arange(-1.5, sh.end+1, 1/12); P = np.array([tuple(sh.body(t)[0]) for t in sh.TT]); V = np.gradient(P, 1/12, axis=0); w = np.hanning(9)[1:-1]; w /= w.sum(); sh.V = np.stack([np.convolve(np.pad(V[:,i], 3, mode="edge"), w, "valid") for i in range(3)], 1)
 def place(sh, t):
-    if SOFT: SOFT.to(sh, ACT.get(sh.n), t, tip); rig.location = SOFT.at; return
+    if not SOFT: return place_first(sh, t)
+    if patch.FROM: place_first(sh, t); sh.was = bpy.context.view_layer.update() or True
+    SOFT.to(sh, ACT.get(sh.n), t, tip)
+    if not patch.FROM: rig.location = SOFT.at
+def place_first(sh, t):
     if not hasattr(sh, "V"): wash(sh)
     g, q, k = sh.body(t); qi = q.inverted()
     n_ = octopus.BONES; b = t-.10-1.0*np.arange(n_)/(n_-1); f = sh.tide.speed(np.tile(np.array(g), (n_, 1)), b)*1.45-np.stack([np.interp(b, sh.TT, sh.V[:,i]) for i in range(3)], 1)*.30; l = np.linalg.norm(f, axis=1); f *= (1.6*np.tanh(l/1.6)/np.maximum(l, 1e-6))[:, None]; W_ = [qi @ Vector(x) for x in f]
@@ -363,7 +371,15 @@ for s in SH:
             if f_.get("wipe") and 0 < u < 1:
                 r_ = np.random.RandomState(int(kc*10)); m_ = int(420*math.sin(math.pi*u)**.7)
                 for a_, b_, d_, e_ in r_.rand(m_, 4): d_ = .7+2.6*d_; P.append(p+q @ Vector(((a_-.5)*1.7*d_, ((b_-.5)*1.1+(u-.5)*(1.1+e_))*d_, -d_))); Z.append((.05+.19*e_**2)*d_*.75)
-        lk = p+q @ Vector((0,0,-10)); water.fill(bub.o, P, Z, True); snow.around(p, lk, t*24, tide=s.tide); frond.around(p, lk, t, tide=s.tide); S.frame_set(round(t*24)); S.render.filepath = fp; PT.append(time.time()); bpy.ops.render.render(write_still=True); PT.append(time.time())
+        lk = p+q @ Vector((0,0,-10)); water.fill(bub.o, P, Z, True); snow.around(p, lk, t*24, tide=s.tide); frond.around(p, lk, t, tide=s.tide); S.frame_set(round(t*24)); S.render.filepath = fp; PT.append(time.time()); box = None
+        if patch.FROM: clear(patch.whole(s.n, fr)); S.render.use_border = False
+        if patch.FROM and not patch.whole(s.n, fr):
+            bpy.context.view_layer.update(); was = f"{patch.FROM}/{s.n:02d}_{fr:04d}.jpg"; box = patch.area(S, patch.spread(OLD_ONE, cam, S), patch.spread(SOFT.parts, cam, S))
+            if box is None: shutil.copy(was, fp); print("PATCH", s.n, fr, "he is out of view", flush=True); continue
+            S.render.use_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = box; S.render.filepath = f"{OUT}/part_{s.n:02d}.jpg"
+        bpy.ops.render.render(write_still=True)
+        if box: seam = patch.blend(S.render.filepath, was, box, fp, S.render.image_settings.quality); print("PATCH", s.n, fr, f"area {100*(box[1]-box[0])*(box[3]-box[2]):.0f}%  SEAM {seam[0]:.1f} {seam[1]:.0f}  {time.time()-PT[0]:.1f} s", flush=True)
+        PT.append(time.time())
         if os.environ.get("PROF"): print("PROF", fr, [round(b-a, 2) for a, b in zip(PT, PT[1:])], flush=True)
         if fr % 20 == 0: print("ANIM", s.n, fr, "of", N_, round((time.time()-T0)/(fr+1), 2), "s a frame", flush=True)
     R.drop(); print("SCENE", s.n, "done", round(time.time()-T0), "s", flush=True)
