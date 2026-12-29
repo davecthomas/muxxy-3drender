@@ -7,16 +7,20 @@ SKIP = ("Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubbl
 FREE = 4              # the first pieces of an arm belong to the body and do not bend away
 EASE = .16            # seconds for an arm to drift back to its own pose once the stone has gone
 CLEAR = .05           # metres kept between skin and stone
+PUSH = 9.0            # metres a second. The fastest that stone can move an arm
+MOST = 2.0            # metres. If an arm would have to give way further than this, it slips past the stone
+FLIES = 11.0          # metres a second. A loose thing that flies past him faster than this does not take his arms along
 def world(o):
     """Where an object is now, without waiting for the scene to update."""
     return o.matrix_basis if o.parent is None else world(o.parent) @ o.matrix_parent_inverse @ o.matrix_basis
 class Stone:
     """One solid thing. Its surface is only read when an arm first comes near it."""
-    def __init__(s, o, moves): s.o, s.moves, s.tree = o, moves, None; s.box = np.array([tuple(v) for v in o.bound_box]); s.lo = s.hi = s.was = None; s.on = False; s.place(); s.was = None
-    def place(s):
-        """Where it is now. It keeps where it was a step ago, so that an arm it runs into is pushed and not passed through."""
+    def __init__(s, o, moves): s.o, s.moves, s.tree = o, moves, None; s.box = np.array([tuple(v) for v in o.bound_box]); s.lo = s.hi = s.was = s.mid = None; s.on = False; s.place(); s.was = None
+    def place(s, him=None, dt=1):
+        """Where it is now. him: how far he moved in this step. It keeps where it was a step ago, so that an arm it runs into is pushed and not passed through."""
         o = s.o; s.was = s.local if s.on else None; s.on = not o.hide_render and (not s.moves or (o.parent or o).scale.x > .03)
-        if s.on: s.m = world(o); s.inv = s.m.inverted_safe(); s.local = np.array(s.inv); M = np.array(s.m); B = s.box@M[:3, :3].T+M[:3, 3]; s.lo, s.hi = B.min(0), B.max(0); s.k = s.m.median_scale; s.n = s.m.to_3x3().inverted_safe().transposed()
+        if s.on: s.m = world(o); s.inv = s.m.inverted_safe(); s.local = np.array(s.inv); c = np.array(s.m @ Vector(s.box.mean(0))); went = c-s.mid if s.mid is not None else 0*c; s.mid = c; M = np.array(s.m); B = s.box@M[:3, :3].T+M[:3, 3]; s.lo, s.hi = B.min(0), B.max(0); s.k = s.m.median_scale; s.n = s.m.to_3x3().inverted_safe().transposed(); s.on = him is None or np.linalg.norm(went-him) < FLIES*dt
+        else: s.mid = None
     def read(s):
         """An open sheet, such as a strip of light or a channel, has no inside. It is kept off from both sides."""
         me = s.o.data; n = len(me.vertices); q = np.empty(n*3, np.float32); me.vertices.foreach_get("co", q); q = q.reshape(-1, 3); s.tree = BVHTree.FromPolygons(q.tolist(), [tuple(f.vertices) for f in me.polygons])
@@ -48,12 +52,12 @@ class Stone:
 class Touch:
     def __init__(s, city, shot):
         ok = lambda o: o.type == "MESH" and not o.name.startswith(SKIP) and not o.get("mark") and len(o.data.polygons) > 3 and "letters" not in o.name and "glow" not in o.name.lower()
-        s.still = [Stone(o, False) for o in city if ok(o) and not o.hide_render]; s.still = [q for q in s.still if q.on]; s.lo, s.hi = (np.array([getattr(q, k) for q in s.still]) for k in ("lo", "hi")); s.shot = [Stone(o, True) for o in shot if ok(o) and o.parent]; s.X = None; s.hits = 0; s.through_ = {}
+        s.still = [Stone(o, False) for o in city if ok(o) and not o.hide_render]; s.still = [q for q in s.still if q.on]; s.lo, s.hi = (np.array([getattr(q, k) for q in s.still]) for k in ("lo", "hi")); s.shot = [Stone(o, True) for o in shot if ok(o) and o.parent]; s.X = s.root = None; s.hits = 0; s.through_ = {}; s.past = set()
     def about(s, lo, hi, moving):
         L = [s.still[i] for i in np.flatnonzero(((s.lo < hi) & (s.hi > lo)).all(1))]; return L+[q for q in moving if (q.lo < hi).all() and (q.hi > lo).all()]
     def __call__(s, P, R, held, fresh, dt):
         """P: the joints of the arms in the world, as he would hold them in open water. R: how thick the arm is at each. held: arms that hold something, which may touch loose things."""
-        moving = [q for q in s.shot if q.place() or q.on]; fresh = fresh or s.X is None; was = P if fresh else s.X; O = np.zeros_like(P) if fresh else s.O*np.exp(-dt/EASE); L = np.linalg.norm(np.diff(P, axis=1), axis=2, keepdims=True); own = P+O; X = own.copy(); lo, hi = np.minimum(was, X).min(1)-.5, np.maximum(was, X).max(1)+.5; near = [s.about(lo[a], hi[a], () if a in held else moving) for a in range(len(P))]; s.hits = 0
+        root = P[:, 0].mean(0); him = root-s.root if s.root is not None and not fresh else None; s.root = root; moving = [q for q in s.shot if q.place(him, dt) or q.on]; fresh = fresh or s.X is None; was = P if fresh else s.X; O = np.zeros_like(P) if fresh else s.O*np.exp(-dt/EASE); L = np.linalg.norm(np.diff(P, axis=1), axis=2, keepdims=True); own = P+O; X = own.copy(); lo, hi = np.minimum(was, X).min(1)-.5, np.maximum(was, X).max(1)+.5; near = [s.about(lo[a], hi[a], () if a in held else moving) for a in range(len(P))]; s.hits = 0; s.met = set(); s.near_ = {(a, id(o)) for a, L_ in enumerate(near) for o in L_ if (a, id(o)) in s.past and s.touches(P[a], o)}; near = [[o for o in L_ if (a, id(o)) not in s.near_] for a, L_ in enumerate(near)]
         for i in range(24 if fresh else 5):
             n = s.edges(X, R, near, fresh, i == 0)+s.push(X, None if fresh else was, R, near)
             if not n: break
@@ -62,9 +66,18 @@ class Touch:
             X = s.length(own+D, L)
         if s.hits or np.abs(O).max() > 1e-4:
             if not s.hits: X = s.length(X, L)
-            s.push(X, None if fresh else was, R, near); X = s.length(X, L); s.O = X-P; s.O[np.abs(s.O) < 1e-5] = 0
+            s.push(X, None if fresh else was, R, near); X = s.length(X, L)
+            if not fresh:
+                D = X-own; D *= np.minimum(1, PUSH*dt/np.maximum(np.linalg.norm(D, axis=2).max(1), 1e-6))[:, None, None]; X = s.length(own+D, L)
+            far = np.linalg.norm(X-P, axis=2).max(1)
+            for a in range(len(P)):          # stones that this arm slips past, until it is clear of them
+                if far[a] > MOST: s.past |= {(a, k) for b, k in s.met if b == a}
+            s.O = X-P; s.O[np.abs(s.O) < 1e-5] = 0
         else: s.O = O*0
-        s.X = X; return X
+        s.past = {k for k in s.past if k in s.met or k in s.near_}; s.X = X; return X
+    def touches(s, P, o):
+        """Whether an arm, as he would hold it, is still at this stone."""
+        Q = P[FREE:]@o.local[:3, :3].T+o.local[:3, 3]; m = .3/o.k; return ((Q > o.box.min(0)-m) & (Q < o.box.max(0)+m)).all(1).any()
     def length(s, X, L):
         """Give every piece its own length again, from the body outwards."""
         for i in range(FREE, X.shape[1]-1): g = X[:, i+1]-X[:, i]; X[:, i+1] = X[:, i]+g*(L[:, i]/np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6))
@@ -104,7 +117,7 @@ class Touch:
                 for i in np.flatnonzero(((np.minimum(A, B) <= o.box.max(0)+e) & (np.maximum(A, B) >= o.box.min(0)-e)).all(1)):
                     if i > stop: break
                     p = o.keep(None if A is B else A[i], B[i], float(r[i]), was is None)
-                    if p is not None: X[a, FREE+i] = p; n += 1
+                    if p is not None: X[a, FREE+i] = p; n += 1; s.met.add((a, id(o)))
         return n
     def inside(s, P, R, held):
         """For checks: how many joints are in stone, and the deepest."""
