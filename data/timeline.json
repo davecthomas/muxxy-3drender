@@ -253,7 +253,7 @@
   "cues": [
    {
     "words": "An idea",
-    "at": 52.22,
+    "at": 52.2,
     "frame": 1253,
     "event": "AN IDEA lights",
     "shot": null
@@ -480,7 +480,7 @@
    },
    {
     "words": "The kill switch",
-    "at": 139.6,
+    "at": 139.58,
     "frame": 3350,
     "event": "KILL SWITCH lights, then each gate on its own words",
     "shot": "05B"

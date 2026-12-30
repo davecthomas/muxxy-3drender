@@ -27,7 +27,7 @@ def clear(on):
     """Hide them. A patched frame keeps them, because the old frame round the patch has them too."""
     for o in GONE: o.hide_render = on
 clear(True)
-GROW = ("Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubble","Floor weed","kit "); hidden = [o for o in S.objects if o.hide_render or o.name.startswith(("Sandbox lid",))]
+GROW = ("Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubble","Floor weed","kit "); hidden = [o for o in S.objects if (o.hide_render and o not in guide_all) or o.name.startswith(("Sandbox lid",))]          # not the first guide: patch.py measures where he was, and Blender does not move what is hidden from the viewport
 def solid():
     """Hide what light and swimmers pass through, so rays only meet stone."""
     for o in guide_all+hidden: o.hide_viewport = True
@@ -138,7 +138,7 @@ def place(sh, t):
     if not SOFT: return place_first(sh, t)
     if patch.FROM: place_first(sh, t); sh.was = bpy.context.view_layer.update() or True
     SOFT.to(sh, ACT.get(sh.n), t, tip)
-    if not patch.FROM: rig.location = SOFT.at
+    if not patch.FROM or patch.whole(sh.n, round(t*FPS)): rig.location = SOFT.at
 def place_first(sh, t):
     if not hasattr(sh, "V"): wash(sh)
     g, q, k = sh.body(t); qi = q.inverted()
@@ -353,6 +353,7 @@ if "tree" in EXP: S.cycles.use_light_tree = False
 if "one" in EXP: S.cycles.samples = 1
 if "nodn" in EXP: S.cycles.use_denoising = False
 if "nocomp" in EXP: S.render.use_compositing = False
+MENDED = {s.n: {int(x) for x in open(f"{OUT}/mended_{s.n:02d}.txt").read().split()} if os.path.exists(f"{OUT}/mended_{s.n:02d}.txt") else set() for s in SH}          # frames already gone over
 for s in SH:
     cull(s); near_only(s); sea.clear(*(getattr(ACT.get(s.n), "water", None) or ()))
     for o in S.objects:                  # the signs on the far shore wait for their own scene
@@ -360,7 +361,8 @@ for s in SH:
     R = Rest(s); T0 = time.time(); N_ = int(round(s.end, 6)*FPS)
     for fr in (sorted({round((x+.8)*FPS) for x, _ in ACT[s.n].lit_names.L}) if os.environ.get("ONLY") == "names" else [round(float(x)*FPS) for x in os.environ["ONLY"].split(",") if float(x) <= s.end] if os.environ.get("ONLY") else range(N_+1)):
         fp = f"{OUT}/{s.n:02d}_{fr:04d}.jpg"
-        if os.path.exists(fp) and os.path.getsize(fp) > 2000: continue
+        if patch.MEND and (patch.whole(s.n, fr) or fr in MENDED[s.n]): continue
+        if not patch.MEND and os.path.exists(fp) and os.path.getsize(fp) > 2000: continue
         PT = [time.time()]; t = fr/FPS; world(s, t); PT.append(time.time()); place(s, t); PT.append(time.time()); p, q, l = s.camera(t); cam.location = p; cam.rotation_quaternion = q; cam.data.lens = l; R.light(t); [f(t) for f in R.an]; P, Z, TB = [], [], []; gp = rig.location; sea.guard(gp)
         if s.n in ACT: ACT[s.n].at(t, tip); ACT[s.n].lit_names.at(t)
         kd = (sea.dir+(p-gp).normalized()*.75).normalized(); key.location = gp+kd*11; key.rotation_euler = (-kd).to_track_quat("-Z","Y").to_euler(); key.data.energy = 105*121*float(os.environ.get("KEY", ".75"))
@@ -379,10 +381,13 @@ for s in SH:
         if patch.FROM: clear(patch.whole(s.n, fr)); S.render.use_border = False
         if patch.FROM and not patch.whole(s.n, fr):
             bpy.context.view_layer.update(); was = f"{patch.FROM}/{s.n:02d}_{fr:04d}.jpg"; box = patch.area(S, patch.spread(OLD_ONE, cam, S), patch.spread(SOFT.parts, cam, S))
+            if patch.MEND:
+                now = patch.area(S, patch.spread(SOFT.parts, cam, S)); left = patch.spread(OLD_ONE, cam, S, patch.clean(S, now) if now else (9, 9, 9, 9)); box = patch.area(S, left); was = fp; open(f"{OUT}/mended_{s.n:02d}.txt", "a").write(f"{fr}\n") if box is None else None
+                if box is None: continue
             if box is None: shutil.copy(was, fp); print("PATCH", s.n, fr, "he is out of view", flush=True); continue
             S.render.use_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = box; S.render.filepath = f"{OUT}/part_{s.n:02d}.jpg"
         bpy.ops.render.render(write_still=True)
-        if box: seam = patch.blend(S.render.filepath, was, box, fp, S.render.image_settings.quality); print("PATCH", s.n, fr, f"area {100*(box[1]-box[0])*(box[3]-box[2]):.0f}%  SEAM {seam[0]:.1f} {seam[1]:.0f}  {time.time()-PT[0]:.1f} s", flush=True)
+        if box: seam = patch.blend(S.render.filepath, was, box, fp, S.render.image_settings.quality); open(f"{OUT}/mended_{s.n:02d}.txt", "a").write(f"{fr}\n") if patch.MEND else None; print("MEND" if patch.MEND else "PATCH", s.n, fr, f"area {100*(box[1]-box[0])*(box[3]-box[2]):.0f}%  SEAM {seam[0]:.1f} {seam[1]:.0f}  {time.time()-PT[0]:.1f} s", flush=True)
         PT.append(time.time())
         if os.environ.get("PROF"): print("PROF", fr, [round(b-a, 2) for a, b in zip(PT, PT[1:])], flush=True)
         if fr % 20 == 0: print("ANIM", s.n, fr, "of", N_, round((time.time()-T0)/(fr+1), 2), "s a frame", flush=True)

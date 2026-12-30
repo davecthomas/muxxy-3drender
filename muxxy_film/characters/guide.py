@@ -47,7 +47,7 @@ class Guide:
         for c in s.cuts:
             if c-4 <= f < c: q = s.sh.body((c-5)*STEP)[1]
             if c <= f < c+4: q = s.sh.body((c+4)*STEP)[1]
-        return g, q
+        return (g+s.act.aside(f*STEP) if hasattr(s.act, "aside") else g), q
     def strokes(s, t):
         """How wide he opens, how far he has closed, and how hard he pushes. On a journey one stroke starts it and he glides. In place he makes a small one now and then to hold against the water."""
         at = lambda x: float(np.interp(t, s.T, x)); go, wide, jet = at(s.go), at(s.open), at(s.push); shut = go*.82*(1-.55*wide)
