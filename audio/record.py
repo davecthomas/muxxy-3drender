@@ -1,5 +1,5 @@
 """Record the narration again. record.py [section ...]      with no section it records all of them.
-Reads data/script.tsv, speaks it with Google's Chirp 3 HD voice, and keeps each take in assets/audio/narration/raw. Then it adds the pauses in data/pauses.tsv and saves assets/audio/narration.
+Reads data/script.tsv, speaks it with Google's Chirp 3 HD voice, and keeps each take in assets/audio/narration/raw. data/say.tsv says how to pronounce a word, in phonetic letters. Then it adds the pauses in data/pauses.tsv and saves assets/audio/narration.
 record.py --pauses [section ...] uses the takes already in assets/audio/narration/raw, and needs no Google account.
 Needs the gcloud command, signed in with "gcloud auth application-default login", and a project with the Text-to-Speech API turned on."""
 import base64, json, os, re, subprocess, sys, urllib.request, wave, numpy as np
@@ -7,9 +7,10 @@ VOICE, RATE, SR = "en-GB-Chirp3-HD-Enceladus", 0.9, 48000; A = [a for a in sys.a
 script = dict(l.rstrip("\n").split("\t", 1) for l in open("data/script.tsv") if l.strip()); want = [f"{int(a):02d}" if a.isdigit() else a for a in A] or sorted(script); pauses = {}
 for l in open("data/pauses.tsv"):
     if l.strip(): k, words, secs = l.rstrip("\n").split("\t"); pauses.setdefault(k, []).append((words, float(secs)))
+say = [l.rstrip("\n").split("\t") for l in open("data/say.tsv") if l.strip()]
 def speak(k):
     run = lambda *c: subprocess.run(c, capture_output=True, text=True, check=True).stdout.strip(); tok = run("gcloud","auth","application-default","print-access-token"); proj = run("gcloud","config","get-value","project")
-    body = {"input":{"text":script[k]}, "voice":{"languageCode":"en-GB","name":VOICE}, "audioConfig":{"audioEncoding":"LINEAR16","sampleRateHertz":SR,"speakingRate":RATE}}
+    body = {"input":{"text":script[k], "customPronunciations":{"pronunciations":[{"phrase":w, "phoneticEncoding":"PHONETIC_ENCODING_IPA", "pronunciation":q} for w, q in say]}}, "voice":{"languageCode":"en-GB","name":VOICE}, "audioConfig":{"audioEncoding":"LINEAR16","sampleRateHertz":SR,"speakingRate":RATE}}
     q = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", data=json.dumps(body).encode(), headers={"Authorization":f"Bearer {tok}","x-goog-user-project":proj,"Content-Type":"application/json"})
     x = base64.b64decode(json.load(urllib.request.urlopen(q, timeout=180))["audioContent"]); open(f"assets/audio/narration/raw/{k}.wav","wb").write(x)
 def load(p): w = wave.open(p); assert w.getframerate() == SR and w.getnchannels() == 1; return np.frombuffer(w.readframes(w.getnframes()), "<i2")
