@@ -70,8 +70,8 @@ SCENES = [
   vo="Here is where the code gets written. Each run has a sandbox of its own, and they work in parallel. When there is more work than room, Muxxy can add servers. No agent in here holds a provider key, or any way to push code.",
   light="Almost no daylight. Each working sandbox is lit from inside.",
   frames=[
-   F("08A",(114,130.5,14.4),(114.5,148,6.6),14,hover((106.6,141.2,14.1),(115,141,5)),"The sandboxes from the front: rows of stone boxes filled with sand and sealed under glass, each with SANDBOX carved on the front. They light from inside as work reaches them."),
-   F("08B",(139,130.5,14.6),(139,148,6.7),14,hover((133.0,141.0,14.0),(143,142,5)),"Further along the same row. Every sandbox in sight is lit and working."),
+   F("08A",(114,130.5,14.4),(114.5,148,7.0),14,hover((106.6,141.2,13.5),(115,141,5)),"The sandboxes from the front: rows of stone boxes filled with sand and sealed under glass, each with SANDBOX carved on the front. They light from inside as work reaches them."),
+   F("08B",(139,130.5,14.6),(139,148,7.0),14,hover((133.0,141.0,13.5),(143,142,5)),"Further along the same row. Every sandbox in sight is lit and working."),
    F("08C",(160,127,17),(190,161,6.5),22,hover((163.9,139.2,14.6),(181,149,10.5)),"Across the water, SERVER 1 and SERVER 2 are carved over their own gates, with more sandboxes behind them."),
    F("08D",(152.0,133.6,13.0),(157.6,146.6,3.0),21,hover((168.6,146.4,7.4),(158.2,146.0,3.6),2),"Down to one sandbox, close enough to see through the glass. One agent works on the sand inside, sealed off from everything else. The guide waits outside.")]),
  dict(n=9, title="Egress proxy and gateway", place="West of the sandboxes", move="Follow the aqueduct back through the strait, then the amber cables up to the vault.",
