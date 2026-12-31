@@ -1,5 +1,5 @@
 """Things that act out the narration: stone tablets that write themselves, a laptop, seahorses in harness, reins of light and loose blocks."""
-import random, numpy as np
+import os, random, re, numpy as np, xml.etree.ElementTree as ET
 from muxxy_film.core.common import *; from muxxy_film.sets import city; from muxxy_film.characters import life; from muxxy_film.sets.ruin import grower
 from muxxy_film.fx.water import dots, fill
 GLOW = dict(cyan=(.13,.72,1.0), amber=(1.0,.40,.07), red=(1.0,.05,.015), violet=(.42,.14,1.0), gold=(1.0,.66,.20), green=(.16,1.0,.45))
@@ -186,6 +186,64 @@ class Mark(Group):
     """A lit sign: tick, cross, key, ring or arrow."""
     def __init__(s, name, kind, c, w=.20): super().__init__(name, c); s.o = s.add(bars(name, SHAPE[kind], w, c, [glow_mat()])); s.o["mark"] = 1
     def set(s, p, k, col="green", g=1.0, rz=0.0, rx=0.0): s.put(p, rz, k, rx=rx); lit(s.o, col, g if k > .01 else 0)
+def svg_path(d):
+    """The points along an SVG path made of straight lines and curves, such as the ones in assets/ui."""
+    P, x, y, cx, cy = [], 0.0, 0.0, 0.0, 0.0; TAKE = dict(m=2, l=2, h=1, v=1, c=6, s=4)
+    for op, body in re.findall(r"([A-Za-z])([^A-Za-z]*)", d):
+        N_ = [float(q) for q in re.findall(r"-?(?:\d+\.\d*|\.\d+|\d+)", body)]; k = TAKE[op.lower()]; rel = op.islower()
+        for i in range(0, len(N_), k):
+            a = N_[i:i+k]; ox, oy = (x, y) if rel else (0.0, 0.0); o = op.lower()
+            if o in "ml": x, y = ox+a[0], oy+a[1]; P.append((x, y))
+            elif o == "h": x = ox+a[0]; P.append((x, y))
+            elif o == "v": y = oy+a[0]; P.append((x, y))
+            else:
+                p0 = (x, y); p1 = (ox+a[0], oy+a[1]) if o == "c" else (2*x-cx, 2*y-cy); p2, p3 = ((ox+a[k-4], oy+a[k-3]), (ox+a[k-2], oy+a[k-1])); cx, cy = p2
+                P += [tuple((1-u)**3*p0[j]+3*u*(1-u)**2*p1[j]+3*u*u*(1-u)*p2[j]+u**3*p3[j] for j in (0,1)) for u in (q/10 for q in range(1, 11))]; x, y = p3
+            if o not in "cs": cx, cy = x, y
+    return P
+def round_rect(w, h, r, n=8):
+    """The corners of a rectangle with rounded corners, around its middle."""
+    return [(sx*(w/2-r)+r*math.cos(a), sy*(h/2-r)+r*math.sin(a)) for sx, sy, q in ((1,1,0),(-1,1,1),(-1,-1,2),(1,-1,3)) for a in ((q+i/n)*math.pi/2 for i in range(n+1))]
+def stroke(name, lines, r, c, mats, flat=.35):
+    """Round-ended strokes in the picture plane, r thick each way, as an icon draws them. A line whose first and last points meet is closed."""
+    bm = bmesh.new()
+    for L in lines:
+        L = [q for i, q in enumerate(L) if i == 0 or math.dist(q, L[i-1]) > 1e-4]
+        for (x0, z0), (x1, z1) in zip(L, L[1:]):
+            d = Vector((x1-x0,0,z1-z0)); bmesh.ops.create_cone(bm, cap_ends=False, segments=12, radius1=r, radius2=r, depth=d.length, matrix=Matrix.Translation(((x0+x1)/2,0,(z0+z1)/2)) @ d.to_track_quat("Z","Y").to_matrix().to_4x4())
+        for x, z in L: bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r, matrix=Matrix.Translation((x,0,z)))
+    for v in bm.verts: v.co.y *= flat
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.shade_smooth(); return obj(name, me, c, mats)
+def plate(name, w, h, r, y0, y1, c, mats):
+    P = round_rect(w, h, r); n = len(P); return mesh(name, [(x,y0,z) for x, z in P]+[(x,y1,z) for x, z in P], [tuple(range(n)), tuple(range(2*n-1, n-1, -1))]+[(i, n+i, n+(i+1) % n, (i+1) % n) for i in range(n)], c, mats)
+def screen_mat(name, fade=False):
+    """What a screen shows: a flat color that the sea does not light. With fade, the object's strength is how solid it is."""
+    m, n = material(name)
+    if n:
+        i = n("ShaderNodeObjectInfo"); e = n("ShaderNodeEmission", Color=i.outputs["Color"], Strength=1.0 if fade else i.outputs["Alpha"]).outputs[0]
+        if fade: e = n("ShaderNodeMixShader", i0=i.outputs["Alpha"], i1=n("ShaderNodeBsdfTransparent").outputs[0], i2=e).outputs[0]
+        n("ShaderNodeOutputMaterial", Surface=e); m.cycles.emission_sampling = "NONE"
+    return m
+class TalkButton(Group):
+    """Muxxy's own Talk with Muxxy button: a person and a robot, face to face, both speaking. Its picture is assets/ui/talk-with-muxxy.svg."""
+    def __init__(s, name, w, c):
+        super().__init__(name, c); u = w/64.3; h = 34*u; s.w, s.h = w, h; r = 6*u; at = lambda x, y: ((x-29)*u*20/24, (12-y)*u*20/24); G, F_ = screen_mat("Screen light"), screen_mat("Screen glow", True); s.part = {}
+        s.wave = s.add(plate(f"{name} throb", w, h, r, .20, .22, c, [F_])); s.face = s.add(plate(f"{name} face", w, h, r, -.08, .18, c, [G])); e = round_rect(w, h, r); s.edge = s.add(stroke(f"{name} edge", [e+e[:1]], .62*u, c, [G])); s.edge.location.y = -.08
+        for g in ET.parse(os.path.join(ROOT, "assets/ui/talk-with-muxxy.svg")).getroot():
+            if not g.get("id"): continue
+            L = []
+            for q in g:
+                f = lambda k: float(q.get(k)); tag = q.tag.split("}")[-1]
+                if tag == "path": L.append([at(*p) for p in svg_path(q.get("d"))])
+                elif tag == "circle": L += [[at(f("cx")+f("r")*k*math.cos(a), f("cy")+f("r")*k*math.sin(a)) for a in (i*math.pi/6 for i in range(13))] for k in (.4, 1.0)]
+                else: e = round_rect(f("width"), f("height"), f("rx")); X, Y = f("x")+f("width")/2, f("y")+f("height")/2; L.append([at(X+x, Y+y) for x, y in e+e[:1]])
+            o = s.add(stroke(f"{name} {g.get('id')}", L, 20/24*u, c, [G])); o.location.y = -.13; s.part[g.get("id")] = o
+        for o in s.kids: o["mark"] = 1
+    def set(s, p, k, rz=0.0, rx=0.0, on=0.0, throb=1.0, shine={}):
+        """on: 0 as it rests, 1 while a conversation is on. throb: how far the ring around it has spread, 0 to 1, where it is gone. shine: how bright a part is drawn, 1 if it is not named."""
+        s.put(p, rz, k, rx=rx); v = 1.0 if k > .01 else 0.0; mix = lambda a, b: tuple(x+(y-x)*on for x, y in zip(a, b)); lit(s.face, mix((.026,.026,.027), (.028,.030,.046)), v); lit(s.edge, mix((.17,.17,.18), (.17,.21,.50)), v)
+        for q, o in s.part.items(): lit(o, (1.0,1.0,1.0), v*1.15*shine.get(q, 1.0))
+        g = 2*8/34*s.h*throb; s.wave.scale = ((s.w+g)/s.w, 1, (s.h+g)/s.h); lit(s.wave, (.10,.17,.95), v*.55*(1-throb)**1.4)
 class Orb(Group):
     """A model: a ball of light in a thin brass cage."""
     def __init__(s, name, c, r=.55):

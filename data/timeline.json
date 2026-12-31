@@ -879,7 +879,7 @@
     "words": "Talk with Muxxy",
     "at": 373.39,
     "frame": 8961,
-    "event": "The lantern pulses with the sound of a voice",
+    "event": "The Talk with Muxxy button is pressed, and a ring spreads from it while it listens",
     "shot": null
    }
   ]
