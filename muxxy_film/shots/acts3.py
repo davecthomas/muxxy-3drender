@@ -66,9 +66,12 @@ class Morning(Sc):
     N2, N3 = 6, 150
     def build(s):
         s.cta = Tagline("Call to action", ("ASK FOR AN ACCOUNT TODAY","MUXXY.WEB.APP"), s.c, w=15.0, h=2.5, layout=[(.84,.56),(1.04,-.52)]); s.ide = [s.slab("IDEA", 2.9, 1.45, 0, 300+i, size=.86) for i in range(s.N2)]; s.dep = [s.slab("DEPLOYED", 3.5, 1.45, 0, 320+i, size=.62) for i in range(s.N2)]; s.up = Swarm("Work still rising", s.c, (.55,.35,.30)); r = np.random.RandomState(19); s.uq = np.stack([r.uniform(-15,15,s.N3), r.uniform(2.5,12,s.N3), r.uniform(0,1,s.N3), r.uniform(.6,1.5,s.N3)], 1)
+        s.nl = [point(f"On the lettering {i}", (16+x,107.4,52.2), s.c, (.86,.84,1), 0, 1.2) for i, x in enumerate((-2.6,2.6))]          # soft light on the front of the name
+        for l in s.nl: l.visible_volume_scatter = False
         # an unseen sheet above the closing stone lets a quarter of the sun through, so the ripples never drown the address
         m = bpy.data.materials.new("Thin shade"); m.use_nodes = True; k = m.node_tree.nodes; k.clear(); a, b = k.new("ShaderNodeBsdfTransparent"), k.new("ShaderNodeOutputMaterial"); a.inputs["Color"].default_value = (.24,.24,.24,1); m.node_tree.links.new(a.outputs[0], b.inputs["Surface"]); s.sh_ = boxes("Shade over the address", [(-9.2,8.4,-3.0,.25,1.90,1.92)], s.c, [m]); s.sh_.visible_camera = s.sh_.visible_diffuse = s.sh_.visible_glossy = s.sh_.visible_transmission = s.sh_.visible_volume_scatter = False; s.sh2 = boxes("Shade over the weeks", [(-4.6,4.6,-3.6,.25,1.25,1.27)], s.c, [m]); s.sh2.visible_camera = s.sh2.visible_diffuse = s.sh2.visible_glossy = s.sh2.visible_transmission = s.sh2.visible_volume_scatter = False
         s.sw = Swarm("Merged by Muxxy", s.c, (3.0,1.9,1.1)); r = np.random.RandomState(9); n = s.N = 512; a = np.arange(n); s.th = a*.392; s.rad = 15+13*(a/n); s.z = 26+44*(a/n); s.t0 = r.uniform(0, 1, n); s.src = np.stack([r.uniform(-60,100,n), r.uniform(20,190,n), np.full(n, 2.0)], 1); s.goal = s.slab("GOAL", 3.4, 1.6, 0, 1, size=1.0, thick=.5); s.own = [s.slab("MUXXY", 3.3, 1.35, 0, 40+i, size=.86, thick=.9) for i in range(10)]; s.wk = Gauge("Seven weeks", "SEVEN WEEKS", 6.4, s.c); s.num = s.slab("500+ MERGED", 6.4, 1.9, 0, 60, size=1.05, thick=.6); s.tag = Tagline("Last tagline", ("THE OPEN META-HARNESS FOR CONVERTING","IDEAS TO DEPLOYED CODE, AT SCALE"), s.c, w=15.0, h=2.5, layout=[(.80,.70),(.80,-.42)])
+    def aside(s, t): return Vector((0,4.4,.9))*ramp(t, 9.4, 2.7)          # his arms are long, so he hangs behind the lettering and never in front of it
     def day(s, t): a = s.T("tonight"); m = s.T("in the morning"); return 1-.93*ramp(t, a-.7, .9)*(1-ramp(t, m-.2, 1.5))-.42*ramp(t, m+1.2, 1.6)+.48*ramp(t, s.T("faster with")+.7, 1.0)        # settles, so the tagline stays readable, and lifts on the last word
     def dawn(s, t): return ramp(t, s.T("in the morning")-.2, 1.8)
     sun = (214, 30)
@@ -84,9 +87,10 @@ class Morning(Sc):
         i0 = T("bringing your"); A, B = P(1,-.31,.36,20.5), P(1,.31,.36,20.5)
         for i in range(s.N2):
             t0 = i0-.35+(0,.75,1.35,1.80,2.15,2.45)[i]; d = (1.0,.85,.70,.58,.50,.45)[i]; hm = P(1,(.555,.825)[i % 2],(.80,.52,.24)[i//2],20.5); s.go(s.ide[i], t, (t0, P(1,-1.25,.05+.35*(i % 3),20.5), .8), (t0+d, A, 1), (t0+d+.18, A.lerp(B,.25), .25), (t0+d+.24, A.lerp(B,.3), 0), sd=i); s.ide[i].title(1.2, "amber"); s.go(s.dep[i], t, (t0+d+.2, B.lerp(A,.25), 0), (t0+d+.42, B, 1), (t0+d+.42+d, hm, .80), sd=i+3, bob=.03); s.dep[i].title(1.6, "green")
+        for l, k in zip(s.nl, (.75,1.25)): l.data.energy = 1250*k*ramp(t, T("in the morning"), 1.5)
         fw = T("faster with"); w = ramp(t, fw-.2, 1.2); z = (s.uq[:,2]+(t-fw)*.10*s.uq[:,3]) % 1; s.up.set(np.stack([16+s.uq[:,0], 116+s.uq[:,1], 44+26*z], 1), w*np.minimum(1, 6*np.minimum(z, 1-z))*s.uq[:,3] if w > .01 else np.zeros(s.N3))
     def arms(s, t):
-        a = s.T("Ask for an"); b = s.T("bringing your"); g = s.sh.body(t)[0]; w = ramp(t, a-.3, .6)*(1-ramp(t, b-.8, .5)); v = ramp(t, b-.5, .6)*(1-ramp(t, s.T("faster with")+1.9, .9)); q = {}
+        a = s.T("Ask for an"); b = s.T("bringing your"); g = s.sh.body(t)[0]+s.aside(t); w = ramp(t, a-.3, .6)*(1-ramp(t, b-.8, .5)); v = ramp(t, b-.5, .6)*(1-ramp(t, s.T("faster with")+1.9, .9)); q = {}
         if w > .01: q[7] = (s.P(1,.20,-.62,13.2), w)
         if v > .01: q[4] = (g+Vector((-6,-1.6,-.4)), v); q[7] = (g+Vector((6,-1.6,-.4)), max(v, w)) if v > w else q.get(7)
         return q

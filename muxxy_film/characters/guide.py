@@ -1,7 +1,7 @@
 """The soft Muxxy (soft_octopus.py) in the film. He takes the place of the first guide when GUIDE=new, and keeps his path, his marks and his timing.
 The film says where his head is and what he points at. The arms, the skin and the strokes come from the water and from his own muscles, so they have to be worked out in order, frame by frame."""
 import bpy, math, os, numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 from muxxy_film.characters.soft_octopus import Soft, ARMS, AZ, DS, N, ORG, smooth
 from muxxy_film.characters.living_skin import Living
 from muxxy_film.characters.touch import Touch
@@ -10,6 +10,8 @@ LOOK = .50                          # seconds. He starts to reach this long befo
 GLOW = float(os.environ.get("GLOW", 2.6))          # how bright his eyes are. The city is lighter than the tank he was made in
 REACH = .9                          # seconds to unroll an arm all the way
 SIZE = .88                          # against the size he is built at. This gives him the first guide's bulk
+HOP = 30                            # frames he takes to glide over a jump in his path
+SNAP, EASY = 15.0, 13.0                # degrees a frame: a turn this fast is a snap, and the fastest he may turn once it is eased
 STEP, GRIP = 1/24, 5.3              # seconds a step, and how far along an arm things are held, in metres
 def stroke_gap(k): r = math.sin(k*127.1+3.7)*43758.5453; return r-math.floor(r)
 class Sunbeam:
@@ -40,14 +42,33 @@ class Guide:
         def touch(P, U, R, fresh): Q = s.stone(P*SIZE, R*SIZE, s.held, fresh, STEP)/SIZE; s.free = P; return Q
         s.o.touch = touch if os.environ.get("TOUCH", "1") == "1" else None; B = [sh.body(max(0, t)) for t in T]; P = np.array([tuple(b[0]) for b in B]); s.P = P; go = np.array([1-b[2] for b in B]); w = np.hanning(9)[1:-1]; w /= w.sum(); soft = lambda x: np.convolve(np.pad(x, 3, mode="edge"), w, "valid"); s.go = soft(go)
         later = np.interp(T+.75, T, s.go); s.open = soft(np.clip(1.5*(later-s.go), 0, 1)); s.push = soft(np.clip(np.gradient(s.go, 1/12)*.9, 0, 1))
-        G = np.array([tuple(sh.body(max(0, f*STEP))[0]) for f in range(int(sh.end/STEP)+3)]); go = np.diff(G, axis=0); s.cuts = [i+2 for i in np.flatnonzero(np.linalg.norm(np.diff(go, axis=0), axis=1) > 1.6) if np.linalg.norm(go[i+1]) > 1.6]          # frames where the film jumps to another place
+        G = np.array([tuple(sh.body(max(0, f*STEP))[0]) for f in range(int(sh.end/STEP)+3)]); go = np.diff(G, axis=0); s.cuts = [i+2 for i in np.flatnonzero(np.linalg.norm(np.diff(go, axis=0), axis=1) > 1.6) if np.linalg.norm(go[i+1]) > 1.6]          # frames where his path jumps to another place
+        cam = lambda f: sh.camera(max(0.0, f*STEP))[0]; s.joins = list(s.cuts); s.hops = [(c, Vector(2*G[c-1]-G[c-2]-G[c])) for c in s.cuts if (cam(c)-cam(c-1)).length < 1]; s.cuts = [c for c in s.cuts if c not in dict(s.hops)]          # when the camera stays where it is, a jump would show, so he glides over instead
+        s.Q = {}; s.ease_turns()
+    def ease_turns(s):
+        """The path can turn him on the spot when he sets off: up to 97 degrees in one frame. Around each such snap he rolls into the turn over about half a second instead. In the reef (section 21) he whips round on purpose."""
+        n = int(s.sh.end/STEP)+3; s.Q = {}; ends = [0, *s.cuts, n]
+        if s.n == 21: return
+        for a, b in zip(ends, ends[1:]):
+            q = np.array([tuple(s.pose(f)[1]) for f in range(a, b)])
+            for i in range(1, len(q)): q[i] *= 1 if q[i] @ q[i-1] >= 0 else -1
+            turn = lambda x: 2*np.degrees(np.arccos(np.clip(np.abs((x[1:]*x[:-1]).sum(1)), 0, 1))); hit = np.flatnonzero((turn(q) > SNAP) | np.isin(np.arange(a+1, b), [c for c, _ in s.hops]))
+            if not len(hit): continue
+            i = np.arange(len(q)); k = 1-smooth((np.abs(i[:, None]-hit[None]-.5).min(1)-14)/8)          # how much of the eased turn he takes: all of it near the snap, none of it 22 frames away
+            for wide in (5, 6.5, 8, 10, 12, 15):          # frames. Wider until no frame turns him too far
+                g = np.exp(-.5*(np.arange(-3*wide, 3*wide+1)/wide)**2); g /= g.sum(); m = len(g)//2; e = np.stack([np.convolve(np.pad(q[:, c], m, mode="edge"), g, "valid")[:len(q)] for c in range(4)], 1); e /= np.maximum(np.linalg.norm(e, axis=1), 1e-6)[:, None]
+                r = np.array([tuple(Quaternion(x).slerp(Quaternion(y if x @ y >= 0 else -y), float(w))) if w < 1 else y for x, y, w in zip(q, e, k)])
+                if turn(r).max() < EASY: break
+            s.Q.update({a+int(j): Quaternion(r[j]) for j in np.flatnonzero(k > 0)})
     def pose(s, f):
         """Where his head is. The path works out his lean from its own speed, which means nothing across a cut, so there he keeps the lean from just before or just after it."""
         g, q, _ = s.sh.body(max(0.0, f*STEP))
-        for c in s.cuts:
+        for c in getattr(s, "joins", s.cuts):
             if c-4 <= f < c: q = s.sh.body((c-5)*STEP)[1]
             if c <= f < c+4: q = s.sh.body((c+4)*STEP)[1]
-        return g, q
+        q = getattr(s, "Q", {}).get(f, q)
+        for c, off in s.hops: g = g+off*(1-float(smooth((f-c+1)/HOP))) if f >= c else g
+        return (g+s.act.aside(f*STEP) if hasattr(s.act, "aside") else g), q
     def strokes(s, t):
         """How wide he opens, how far he has closed, and how hard he pushes. On a journey one stroke starts it and he glides. In place he makes a small one now and then to hold against the water."""
         at = lambda x: float(np.interp(t, s.T, x)); go, wide, jet = at(s.go), at(s.open), at(s.push); shut = go*.82*(1-.55*wide)

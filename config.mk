@@ -16,8 +16,8 @@ QUALITY ?= 98
 # GPU or CPU. CPU is slower but needs no graphics memory.
 DEVICE ?= GPU
 
-# Which Muxxy swims through the film: first is the one the film was made with, new is the soft one with matte skin (muxxy_film/characters/guide.py).
-GUIDE ?= first
+# Which Muxxy swims through the film: new is the soft one with matte skin that the film uses (muxxy_film/characters/guide.py), first is his earlier model.
+GUIDE ?= new
 # A folder of finished frames to put the new Muxxy into. Only the part of each frame around him is drawn again, which takes half the time. Empty draws whole frames.
 PATCH ?=
 
