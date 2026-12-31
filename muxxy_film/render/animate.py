@@ -312,6 +312,7 @@ def cull(s):
         me.update(); g = next((g for k, g in (("Kelp", .16), ("Floor weed", .18), ("Algae", -.12)) if o.name.startswith(k)), None)
         if g and m: FLORA.append((me, P[ok].astype(float), tide.facing(tide.mats(R_[ok]), P[ok].astype(float), s.tide.h), g))
     print("GROWTH", s.n, kept, "of", sum(len(v[2]) for v in GR.values()), flush=True)
+NEAR = {(19, 356): .6}          # in this frame a stone passes through the camera, and part of the picture loses its water. The view starts a little further out
 STILL = [(o, np.array([tuple(o.matrix_world @ Vector(v)) for v in o.bound_box])) for o in S.objects if (o.type == "MESH" and not o.hide_render and o not in GR and o not in guide_all and o not in (PR, WMK, *PR.children, *WMK.children) and not o.name.startswith(("Water ","Sea floor","Bubbles","Specks","Loose","ISSUE","Issue"))) or (o.type == "LIGHT" and o.name.startswith("Agent lamp"))]
 STILL = [(o, b.min(0), b.max(0)) for o, b in STILL]
 def near_only(s):
@@ -363,7 +364,7 @@ for s in SH:
         fp = f"{OUT}/{s.n:02d}_{fr:04d}.jpg"
         if patch.MEND and (patch.whole(s.n, fr) or fr in MENDED[s.n]): continue
         if not patch.MEND and os.path.exists(fp) and os.path.getsize(fp) > 2000: continue
-        PT = [time.time()]; t = fr/FPS; world(s, t); PT.append(time.time()); place(s, t); PT.append(time.time()); p, q, l = s.camera(t); cam.location = p; cam.rotation_quaternion = q; cam.data.lens = l; R.light(t); [f(t) for f in R.an]; P, Z, TB = [], [], []; gp = rig.location; sea.guard(gp)
+        PT = [time.time()]; t = fr/FPS; world(s, t); PT.append(time.time()); place(s, t); PT.append(time.time()); p, q, l = s.camera(t); cam.location = p; cam.rotation_quaternion = q; cam.data.lens = l; cam.data.clip_start = NEAR.get((s.n, fr), .05); R.light(t); [f(t) for f in R.an]; P, Z, TB = [], [], []; gp = rig.location; sea.guard(gp)
         if s.n in ACT: ACT[s.n].at(t, tip); ACT[s.n].lit_names.at(t)
         kd = (sea.dir+(p-gp).normalized()*.75).normalized(); key.location = gp+kd*11; key.rotation_euler = (-kd).to_track_quat("-Z","Y").to_euler(); key.data.energy = 105*121*float(os.environ.get("KEY", ".75"))
         for b in s.births:
