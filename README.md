@@ -49,7 +49,7 @@ The settings for size, frame rate and quality are in `config.mk`. `make help` li
 | Folder | What is in it |
 |---|---|
 | `docs/` | the full script |
-| `assets/` | the carving font, the Muxxy logo, the rippling light pictures, the narration and the sound recordings |
+| `assets/` | the carving font, the Muxxy logo, the Talk with Muxxy button's picture, the rippling light pictures, the narration and the sound recordings |
 | `data/` | the narration text, the time of each spoken word, the sound cues, and the Muxxy modules that became the small stones |
 | `muxxy_film/` | the Python that runs inside Blender |
 | `audio/` | the scripts that mix the sound, record the narration and time the words |

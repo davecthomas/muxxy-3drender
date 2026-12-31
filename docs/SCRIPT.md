@@ -412,7 +412,7 @@ Some tasks stop. About once a minute, the Task Manager checks every open task an
 | 6:14.8 | the Task Manager | TASK MANAGER lights, and the beam comes round |
 | 6:17.5 | the next step | The guide leaves for the red channel |
 | 6:21.9 | a stronger model | The red channel fills with cyan |
-| 6:26.8 | Talk with Muxxy | The lantern pulses with the sound of a voice |
+| 6:26.8 | Talk with Muxxy | The Talk with Muxxy button is pressed, and a ring spreads from it while it listens |
 
 ## 16. The label watch
 
