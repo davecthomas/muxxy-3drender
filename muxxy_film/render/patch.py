@@ -3,7 +3,7 @@ This works because the city, the water and the light are worked out from the fra
 import bpy, os, numpy as np
 FROM = os.environ.get("PATCH"); EDGE, ROOM, SHADE = 52, 22, 60          # in pixels of a 1920 picture: the width of the blended edge, the room between it and him, and extra room below him for his shadow
 # Frames that have to be drawn whole, because the narration, a sign or the scenery has changed since the old ones were made: section, first frame, last frame.
-WHOLE = {2:(418, 9999), 5:(230, 9999), 19:(225, 9999), 20:(0, 9999)}
+WHOLE = {2:(418, 9999), 5:(230, 9999), 19:(186, 9999), 20:(0, 9999)}
 def whole(n, frame): a, b = WHOLE.get(n, (1, 0)); return not FROM or a <= frame <= b
 MEND = bool(os.environ.get("MEND")) and bool(FROM)          # go over finished patched frames again, and draw only the places where some of the first guide is left
 def spread(objs, cam, S, but=None):

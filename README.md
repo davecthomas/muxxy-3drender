@@ -2,7 +2,7 @@
 
 A 3D film, made in Blender, that shows how [Muxxy](https://muxxy.web.app) works. Muxxy turns ideas into deployed code, and it is [open source](https://github.com/davecthomas/meta-harness). In the film, its architecture is a drowned city and its octopus is the guide.
 
-The film runs 8 minutes 6 seconds, at 1920 x 1080 and 24 frames a second. The narration, with times and what happens on screen, is in [docs/SCRIPT.md](docs/SCRIPT.md).
+The film runs 8 minutes 1 second, at 1920 x 1080 and 24 frames a second. The narration, with times and what happens on screen, is in [docs/SCRIPT.md](docs/SCRIPT.md).
 
 This repo holds the code, the assets and the inputs. It leaves out the rendered frames, the soundtrack and the finished film, which the commands below make.
 
@@ -61,7 +61,7 @@ Inside `muxxy_film/`:
 |---|---|
 | `core/` | materials, meshes and lights that everything else uses |
 | `sets/` | the city: its buildings, stones, aqueducts and cables |
-| `characters/` | the octopus, a softer octopus for later films, and the other sea life |
+| `characters/` | the octopus, his earlier model, and the other sea life |
 | `props/` | the carved stones that move, and the names that light up |
 | `fx/` | water, sunlight, the current, bubbles and ink |
 | `shots/` | the cameras, the cues and what happens in each section |
@@ -90,7 +90,8 @@ Git ignores these folders, which the commands make as they need them:
 | What happens in a section | `muxxy_film/shots/opening.py` (section 0, on black), `acts.py` (section 1), `acts2.py` (2 to 13), `acts3.py` (15 to 19), `acts4.py` (20) or `acts5.py` (21, the reef) | `make still N=7 AT=12,14.5` to see single moments, then `make redo N=7` and `make film` |
 | Camera positions, lenses and the guide's place | `muxxy_film/shots/film.py` | the same |
 | Which words start which moment | `muxxy_film/shots/cues.py` | `make cues`, then the same |
-| How the guide swims | `muxxy_film/characters/octopus.py` | `make redo` for each section, then `make film` |
+| How the guide swims | `muxxy_film/characters/soft_octopus.py` and `guide.py` | `make redo` for each section, then `make film` |
+| When the guide changes color | `muxxy_film/shots/moods.py` | `make redo N=7`, then `make film` |
 | Buildings, aqueducts and cables | the files in `muxxy_film/sets/` | `make city`, `make redo` for each section, then `make film` |
 | The narration | `data/script.tsv`, and the same words in `muxxy_film/shots/film.py` | `make voice N="7"`, `make redo N=7`, then `make film` |
 | Leave frames out, or replace the end of a section's narration, without rendering | `data/edits.json` | `make script soundtrack video` |
@@ -103,9 +104,9 @@ Git ignores these folders, which the commands make as they need them:
 
 A section is as long as its recording. When the narration gets longer or shorter, everything after it moves too.
 
-## The soft octopus
+## The octopus
 
-`muxxy_film/characters/soft_octopus.py` is a newer model of Muxxy. The film was made with the first model, and `make film GUIDE=new` renders it with this one. `muxxy_film/characters/guide.py` fits him to the film's paths and timing. He has eight arms of 48 joints each, moved by the current. His skin is matte and finely grained, and it changes color. The model comes in these kinds:
+`muxxy_film/characters/soft_octopus.py` is the model of Muxxy in the film. `muxxy_film/characters/guide.py` fits him to the film's paths and timing. `make film GUIDE=first` renders the film with his earlier model, `octopus.py`. He has eight arms of 48 joints each, moved by the current. His skin is matte and finely grained, and it changes color. The model comes in these kinds:
 
 | `KIND` | How the body moves |
 |---|---|
@@ -124,10 +125,10 @@ GUIDE=new CLIP_CPU=1 blender -b scenes/muxxy-city.blend -P tools/touch_check.py 
 
 It prints how often an arm is in stone, before and after contact, and how much the contact jolts him.
 
-The new Muxxy can also go into frames that are already finished, which takes about half the time:
+He can also go into finished frames that show his earlier model, which takes about half the time of a full render:
 
 ```
-make section N=12 GUIDE=new PATCH=build/1920w-24fps/frames OUT=build/new-muxxy
+make section N=12 PATCH=build/first-muxxy/frames
 ```
 
 Only the part of each frame around him is drawn again, and its edges are blended into the finished frame. The log gives a `SEAM` value for every frame: how much the two pictures differ along that edge, from 0 to 255. Render whole frames where the narration or the scenery has changed, and list them in `WHOLE` in `muxxy_film/render/patch.py`.
