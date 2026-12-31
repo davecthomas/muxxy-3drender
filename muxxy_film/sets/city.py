@@ -69,6 +69,21 @@ def brass():
     m, n = material("Brass fitting")
     if n: n("ShaderNodeOutputMaterial", Surface=n("ShaderNodeBsdfPrincipled", Base_Color=(.62,.36,.10,1), Metallic=1.0, Roughness=.33).outputs[0])
     return m
+def box_sand():
+    """Pale sand, golden enough to stay warm in green water."""
+    m, n = material("Sandbox sand")
+    if n:
+        p = n("ShaderNodeNewGeometry").outputs["Position"]; f = n("ShaderNodeTexNoise", Vector=p, Scale=26.0, Detail=5.0, Roughness=.7).outputs[0]; q = n("ShaderNodeTexNoise", Vector=p, Scale=.7, Detail=4.0).outputs[0]
+        c = n("ShaderNodeMix", {"data_type":"RGBA"}, Factor=q, i6=srgb("#b9822f"), i7=srgb("#f2bf62")).outputs[2]; b = n("ShaderNodeBump", Strength=.5, Distance=.05, Height=f)
+        n("ShaderNodeOutputMaterial", Surface=n("ShaderNodeBsdfPrincipled", **{"Base Color":c, "Roughness":.95, "Normal":b.outputs[0]}).outputs[0])
+    return m
+def pane():
+    """Thin glass: clear from the front, bright at a low angle. It does not bend light, so what is inside stays sharp."""
+    m, n = material("Sandbox glass")
+    if n:
+        k = n("ShaderNodeFresnel", IOR=1.32).outputs[0]; t = n("ShaderNodeBsdfTransparent", Color=(.92,.985,.97,1)); g = n("ShaderNodeBsdfGlossy", Color=(.7,1,.96,1), Roughness=.08)
+        n("ShaderNodeOutputMaterial", Surface=n("ShaderNodeMixShader", i0=k, i1=t.outputs[0], i2=g.outputs[0]).outputs[0])
+    return m
 def flow(name, color, base=.6, peak=9, speed=7.0, gap=16.0):
     """Light that runs along a pipe. 'len' is metres along the pipe, so the pulses move with the frame number."""
     m, n = material(name)

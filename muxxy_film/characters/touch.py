@@ -3,7 +3,7 @@ It works on the finished pose of each step and gives nothing back to the simulat
 import bpy, numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
-SKIP = ("Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubble","Floor weed","kit ","Water ","name ","Octopus","Muxxy","Wordmark","Motes","School","Bubbles","Fish","Manta","Eel","Whale","Jelly","Crab","Shark","Angler","Seahorse","Reef")
+SKIP = ("Agent at work","Agent in its sandbox","Barnacles","Tufts","Wall coral","Algae","Coral","Sponges","Kelp","Rubble","Floor weed","kit ","Water ","name ","Octopus","Muxxy","Wordmark","Motes","School","Bubbles","Fish","Manta","Eel","Whale","Jelly","Crab","Shark","Angler","Seahorse","Reef")
 FREE = 4              # the first pieces of an arm belong to the body and do not bend away
 EASE, REST = .16, 1.1 # seconds for an arm to drift back to its own pose once the stone has gone, and while it still rests on it. The second is slow, or the arm would tremble
 CLEAR = .05           # metres kept between skin and stone

@@ -35,7 +35,7 @@ class Hand(Sc):
     def build(s):
         s.idea = s.slab("IDEA", 3.6, 1.7, 1, 3, size=.72); s.doc = s.slab("DESIGN", 3.0, 3.7, 8, 5, size=.60); s.iss = [s.slab("ISSUE", 2.5, 1.35, 1, 11+i, size=.56) for i in range(3)]; s.pr = s.slab("PULL REQUEST", 3.9, 2.9, 5, 9, size=.58); s.lab = s.slab("LABEL", 2.6, 1.05, 0, 0, size=.62)
         s.many = [s.slab("ISSUE", 2.2, 1.35, 1, 21+i, size=.5) for i in range(7)]; s.goal = s.slab("GOAL", 4.6, 2.2, 0, 1, size=1.35, thick=.6); s.id = s.slab("WHO YOU ARE", 4.4, 1.15, 0, 2, size=.66); s.ro = s.slab("YOUR ROLE", 4.4, 1.15, 0, 3, size=.66); s.k1, s.k2 = Mark("Known", "tick", s.c), Mark("Allowed", "tick", s.c); s.scan = s.bar("Sign-in light", 6.4); s.pf = Puff("Goal made", s.c, 2, 14)
-        # the field of task sandboxes, seen from above: the main server's bells first, then three rows on the added servers
+        # the field of task sandboxes, seen from above: the main server's sandboxes first, then three rows on the added servers
         B = [tuple(o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector())/8)) for o in sorted(bpy.data.objects, key=lambda o: o.name) if o.name.startswith("Agent block") and o.name != "Agent block" and o.type == "MESH"]
         near = sorted((p for p in B if p[0] < 170), key=lambda p: (round((p[1]-143)/13), p[0])); far = sorted((p for p in B if p[0] > 170), key=lambda p: (round((p[0]-191.5)/12.5), p[1])); s.B = near+far; s.nn = len(near); s.row = [round((p[0]-191.5)/12.5) for p in far]
         s.sw = Swarm("Tasks for the field", s.c, (3.4,.8,2.5)); s.lm = [point(f"Task sandbox at work {i}", (p[0]+.6,p[1]-2.6,p[2]+3.4), s.c, (.25,.85,1) if i < s.nn else (1,.62,.25), 0, .8) for i, p in enumerate(s.B)]
@@ -159,13 +159,13 @@ class Models(Sc):
         w = T("the work keeps")
         for i, o in enumerate(s.fl): u = clamp((t-w+.3-i*.42)/2.6); o.put(P(1,-1.25+2.6*u,-.06+.10*math.sin(u*9+i),8.0), rz, 1.0 if 0 < u < 1 else 0, rx=rx); o.title(.8); o.write(1, C[i % 3], .9)
 class Sandboxes(Sc):
-    """8. Work comes down, one block to a bell, and an agent in each starts to write. When the bells are full, the added servers light and take the rest. Inside one, the keys stay out."""
+    """8. Work comes down, one block to a sandbox, and an agent in each starts to write. When the sandboxes are full, the added servers light and take the rest. Inside one, the keys stay out."""
     sun = (205, 15)
     def day(s, t): return 1.12
     def build(s):
         B = [tuple(o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector())/8)) for o in sorted(bpy.data.objects, key=lambda o: o.name) if o.name.startswith("Agent block") and o.name != "Agent block" and o.type == "MESH"]
         near = sorted((p for p in B if p[0] < 170 and p[1] < 175), key=lambda p: (round((p[1]-143)/13), p[0])); far = sorted((p for p in B if p[0] > 170), key=lambda p: (p[0]//12, abs(p[1]-160))); s.B = [np.array(near), np.array(far)]; r = np.random.RandomState(5)
-        s.off = [np.array([i*.075 for i in range(len(near))]), np.array([i*.07 for i in range(len(far))])]; s.sw = Swarm("Work for the bells", s.c, (3.4,.8,2.5)); s.lm = [[point(f"Bell at work {g} {i}", (p[0]+.6,p[1]-2.6,p[2]+3.4), s.c, (.25,.85,1) if g == 0 else (1,.62,.25), 0, .8) for i, p in enumerate(b) if i < (14 if g == 0 else 12)] for g, b in enumerate(s.B)]
+        s.off = [np.array([i*.075 for i in range(len(near))]), np.array([i*.07 for i in range(len(far))])]; s.sw = Swarm("Work for the sandboxes", s.c, (3.4,.8,2.5)); s.lm = [[point(f"Sandbox at work {g} {i}", (p[0]+.6,p[1]-2.6,p[2]+3.4), s.c, (.25,.85,1) if g == 0 else (1,.62,.25), 0, .8) for i, p in enumerate(b) if i < (14 if g == 0 else 12)] for g, b in enumerate(s.B)]
         for l in s.lm[0]+s.lm[1]: l.visible_volume_scatter = False
         F = [p for p in near if p[1] < 150]; look = (("#6b3f16","#e3b566"),("#274a52","#bfe6da"),("#6a2230","#f0a892"),("#5a5414","#e6dc6a")); s.crew = [(Vector(p), Seahorse(f"Agent at work {i}", s.c, look[i % 4], i), s.slab("", 2.7, 2.0, 5, 140+i)) for i, p in enumerate(F)]
         s.wait = s.slab("NO ROOM", 5.2, 1.5, 0, 9, size=.95, thick=.6); s.sv = [s.slab(f"SERVER {i+1}", 6.6, 1.7, 0, 30+i, size=1.15, thick=.6) for i in range(2)]

@@ -249,20 +249,27 @@ for x, t in ((83.4,"EASY"),(89.5,"STANDARD"),(95.6,"COMPLEX")): panel(f"TIER {t}
 relief("Router fork", [[(0,7.0),(0,4.4),(-6.1,4.4),(-6.1,-1.6)],[(0,4.4),(0,-1.6)],[(0,4.4),(6.1,4.4),(6.1,-1.6)]], frame((89.5,97.2,9.4),"S"), C, r=.46, glow=gW, mat=copper())
 for x in (83.4,89.5,95.6): relief("Valve", [arc(0,0,1.15,0,360,28)]+[[(0,0),(1.15*math.cos(a),1.15*math.sin(a))] for a in (0,2.1,4.2)], frame((x,96.5,9.4),"S"), C, r=.16, mat=brass())
 tick("execution quarter")
-# ---------- Sandboxes: sealed bells, one for each run, cut off from the city by water ----------
-def bell(X, Y, Z):
-    q = np.sqrt(X*X+Y*Y+(Z-4.6)**2); dome = both(q-5.0, -(q-4.35), 4.4-Z, -cyl(X, Y, 2.7), -(Y+.4)); return any_(both(cyl(X, Y, 5), -cyl(X, Y, 4.15), between(Z, -2, 5.4)), dome, both(cyl(X, Y, 5.4), between(Z, -2, .55)), both(cyl(X, Y, 5.3), -cyl(X, Y, 4.15), between(Z, 4.6, 5.5)))
-bells = [field(f"Bell {i}", bell, (-5.5,5.5,-5.5,5.5,-2,9.8), H, [mt], vox=.17, jut=.09, bite=.55, erode=.12, block=(1.9,.95), seed=i*5, crumble=.35*(i == 2), top=9.6) for i, mt in enumerate((lime(), green(), giant()))]
+# ---------- Sandboxes: stone boxes of sand under sealed glass, one for each run, cut off from the city by water ----------
+def sandbox(X, Y, Z):
+    m = np.maximum(np.abs(X), np.abs(Y)); post = np.maximum(np.abs(np.abs(X)-4.75)-.72, np.abs(np.abs(Y)-4.75)-.72)
+    return any_(both(m-5.2, -(m-4.25), between(Z, -2, 3.1)), both(m-5.55, between(Z, -2, .6)), both(post, between(Z, -2, 3.75)))
+walls = [field(f"Sandbox walls {i}", sandbox, (-5.8,5.8,-5.8,5.8,-2,4.6), H, [mt], vox=.17, jut=.05, bite=.30, erode=.08, block=(1.9,.95), seed=i*5+1, top=9.6) for i, mt in enumerate((lime(), pale(), giant()))]
+k_ = np.linspace(-4.5, 4.5, 61); X_, Y_ = np.meshgrid(k_, k_, indexing="ij"); Z_ = 1.95+.10*np.sin(X_*3.4+1.3*np.sin(Y_*.9))+.28*np.exp(-((X_-2.6)**2+(Y_-2.4)**2)/3)+.22*np.exp(-((X_+3)**2+(Y_-1)**2)/2.4)
+bed = mesh("Sandbox sand", [tuple(v) for v in np.stack([X_.ravel(), Y_.ravel(), Z_.ravel()], 1)], [(i*61+j, (i+1)*61+j, (i+1)*61+j+1, i*61+j+1) for i in range(60) for j in range(60)], C, [box_sand()], smooth=True)
+A_, R_, T_ = 4.72, .10, 8.6            # half the width of the glass, half the width of its brass edges, and its top
+glass = mesh("Sandbox glass", [(x,y,z) for z in (.5,T_) for x, y in ((-A_,-A_),(A_,-A_),(A_,A_),(-A_,A_))], [(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7),(3,2,1,0)], C, [pane()])          # closed under the sand, so the guide cannot reach in
+edges = boxes("Sandbox edges", [(p*A_-R_, p*A_+R_, q*A_-R_, q*A_+R_, 3.0, T_+R_) for p in (-1,1) for q in (-1,1)]+[(-A_, A_, q*A_-R_, q*A_+R_, T_-R_, T_+R_) for q in (-1,1)]+[(q*A_-R_, q*A_+R_, -A_, A_, T_-R_, T_+R_) for q in (-1,1)], C, [brass()])
 ag = [boxes("Agent block", [(-1.35,1.35,-.35,2.35,.5,3.1)], H, [slab_mat()], bevel=.09), carve("AGENT", [("AGENT",.72,0,0)], 2.55, 1.3, (0,1.0,3.22), "UP", C, depth=.14, thick=.2, border=False), carve("SANDBOX front", [("SANDBOX",1.15,0,0)], 6.8, 1.9, (0,-5.35,3.5), "S", C, depth=.2, thick=.6)]
-lamp = boxes("Agent light", [(-1.42,1.42,-.42,2.42,1.5,1.72)], C, [glowc]); parts = ag+[lamp]+[o for o in C.objects if o.name.startswith("SANDBOX front border")]
+lamp = boxes("Agent light", [(-1.42,1.42,-.42,2.42,1.5,1.72)], C, [glowc]); parts = ag+[lamp, bed, glass, edges]+[o for o in C.objects if o.name.startswith("SANDBOX front border")]
 SB = [(90+i*13+rnd.uniform(-.8,.8), 143.5+j*13+rnd.uniform(-.7,.7)) for j in range(5) for i in range(6)]; SV = [(191.5+i*12.5+rnd.uniform(-.8,.8), 136+j*13+rnd.uniform(-1,1)) for j in range(6) for i in range(3)]
 for i, (x, y) in enumerate(SB+SV):
     quiet = i % 5 == 3 or (i >= 30 and i % 3 == 1); M = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(rnd.uniform(-9,9)), 4, "Z") @ Matrix.Rotation(math.radians(rnd.uniform(-2,2)), 4, "X")
-    for o in [bells[rnd.randrange(3)]]+parts:
+    for o in [walls[rnd.randrange(3)]]+parts:
         if o is lamp and quiet: continue
         q = bpy.data.objects.new(f"{o.name} {i}", o.data); o.users_collection[0].objects.link(q); q.matrix_world = M @ o.matrix_world
+        if o is glass: q.visible_shadow = q.visible_diffuse = q.visible_glossy = q.visible_transmission = q.visible_volume_scatter = False          # only the camera sees the glass: light passes it freely, and the frames render much faster
     if not quiet: point(f"Agent lamp {i}", (x+1.5, y-2.2, 4.0), L, CYAN, 300 if i < 30 else 200, .25)
-bare = [o for o in bells+parts]
+bare = [o for o in walls+parts]
 for t, y in (("SERVER 1",149),("SERVER 2",188)):          # each added server brings an egress proxy of its own
     aged(f"{t} gate", [(181.4,184.2,y-5.2,y-1.9,-3,12.4),(181.4,184.2,y+1.9,y+5.2,-3,12.4),(181.2,184.4,y-5.4,y+5.4,8.4,12.6),(181.0,184.6,y-5.6,y+5.6,12.2,13.2)], H, giant(), crumble=.2, top=13); panel(t, [(t,1.45,0,.75),("EGRESS PROXY",.8,0,-.8)], 8.6, 3.2, (181.0,y,10.5), "W", depth=.24)
 # ---------- Egress proxy: the one strait between the sandboxes and everything else. Four openings are allowed ----------

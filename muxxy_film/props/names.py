@@ -36,7 +36,7 @@ def letters(text, size, w, c, face, coll_):
 class Names:
     def __init__(s, n, c, when):
         s.L = [(when(n, q), letters(t, z, w, p, f, c)) for q, t, z, w, p, f in NAMES.get(n, ()) if when(n, q) is not None]
-        if n == 8:                    # every bell in the near rows carries the same word, so all of them light in turn
+        if n == 8:                    # every sandbox in the near rows carries the same word, so all of them light in turn
             me = city.text_mesh("SANDBOX", 1.15, -.18, .03, 3); xs = [v.co.x for v in me.vertices]; k = min(1.0, 6.8*.90/(max(xs)-min(xs))); me.transform(Matrix.Diagonal((k,k,1,1))); g = glow_mat()
             for i in range(18): o = obj(f"Lit SANDBOX {i}", me if i == 0 else me.copy(), c, [g]); o.matrix_world = bpy.data.objects[f"SANDBOX front {i}"].matrix_world.copy(); s.L.append((when(8, "a sandbox of")+.13*(i % 6)+.2*(i//6), o))
     def at(s, t):
