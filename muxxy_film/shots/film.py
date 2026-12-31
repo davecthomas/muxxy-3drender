@@ -11,7 +11,7 @@ SCENES = [
   frames=[
    F("21A",(-94,-113.5,8.2),(-92,-100,9),27,hover((-92.5,-100.5,9.3),(-92,-113,9)),"Muxxy swims past coral with the camera beside him. He sees it, stops and turns, and a charge of light runs over his skin. Then he throws a cloud of ink at the lens and darts away. The ink covers everything, and the opening text comes up on that black.",stage=True)]),
  dict(n=1, title="The drowned city", place="Open water, south of the city", move="Start close on the laptop, move in on the guide, then pull back until all four agents are in frame. Chase the merged block into the city and drop to its channels and cables.",
-  vo="You close your laptop, and the work keeps going. This is Muxxy, the open meta-harness for converting ideas to deployed code, at scale. A harness is the program that runs a coding agent. A meta-harness is the layer above it. It decides what work to do, gives each piece to the right model, and sees it through. Give Muxxy a goal, and it plans the work, writes the code, reviews it, fixes it, merges it, and watches it deploy. Each small stone here is a module of its code. The large buildings are its services. Light in the stone channels is work on the move. Amber cables carry calls to the models, and violet ones carry the record.",
+  vo="You close your laptop, and the work keeps going. This is Muxxy, the open meta-harness for converting ideas to deployed code, at scale. A harness is the program that runs a coding agent. A meta-harness is the layer above it. It decides what work to do, gives each piece to the right model, and sees it through. Give Muxxy a goal, and it plans the work, writes the code, reviews it, fixes it, merges it, and watches CI finish. Each small stone here is a module of its code. The large buildings are its services. Light in the stone channels is work on the move. Amber cables carry calls to the models, and violet ones carry the record.",
   light="One sun, through one rippling surface. Its net of light moves over everything. The city is dark until the laptop closes, then its channels light.",
   frames=[
    F("01A",(-13.2,-71.4,6.0),(-8.6,-62,5.7),26,hover((-4.9,-58.6,6.6)),stage=1,flow=1,note="A laptop stands open on a plinth on the far shore, with the dark city behind it. Its light is on the guide. The lid closes, and the lines on its screen swim away and keep going."),
@@ -23,6 +23,16 @@ SCENES = [
    F("01G",(40,-12,44),(70,66,8),18,hover((37,6,38.5)),cut=1,wipe=1,late=-.6,note="A burst of bubbles, and we are over the city. The large buildings light one after another: Planner, Task service, Scheduler, Temporal and Run service."),
    F("01H",(23.8,56.4,20.4),(37.5,63.8,13.0),24,hover((36.4,72.0,14.6)),go=1.6,note="Down to an aqueduct. Blocks of work ride along it in the light."),
    F("01I",(12,88,15),(19.5,118,1),23,hover((15.5,108,12.0)),go=2.7,note="Behind the Planner. Amber beads run along the model cables, then violet beads run along the event cable.")]),
+ dict(n=22, title="Talk with Muxxy", place="Open water, south of the city", move="Hold on the guide and the button, side by side. Drift a little for each new thing you can say.",
+  vo="And you can run Muxxy by talking. Press Talk with Muxxy, on any page. This is speech to speech. You talk, and Muxxy talks back. Ask what needs you. Ask about any goal, plan or task. Say, make a new goal, and Muxxy fills in the form as you answer. Tell it to approve the plan, pause the work, or merge the change. Before a merge, it asks, and waits for a clear yes. Talk over Muxxy at any time, and it stops to listen.",
+  light="The same sun as the shot before the city, a little lower. Your voice is amber and Muxxy's is violet.",
+  frames=[
+   F("22A",(-22,-74,9.6),(-10,-58,11.2),25,hover((-18.5,-61.1,11.1)),stage=1,note="The real Talk with Muxxy button hangs beside the guide, a person and a robot face to face. It is pressed, and a ring spreads from it. Page after page lifts away behind it, and the button stays: OVERVIEW, GOALS, REPOS, HEALTH."),
+   F("22B",(-20.8,-73.2,10.0),(-10.2,-57.6,11.0),25,hover((-18.4,-60.4,11.0)),stage=1,go=1.6,note="SPEECH TO SPEECH. An amber wave runs from the button to the guide. A violet one runs back."),
+   F("22C",(-19.2,-75.0,10.4),(-9.6,-58.4,11.4),25,hover((-17.4,-61.1,11.7)),stage=1,go=1.6,note="NEEDS YOU comes up with two things under it: APPROVE A PLAN and MERGE A CHANGE. Then GOAL, PLAN and TASK each write their answer as they are named."),
+   F("22D",(-20.4,-74.2,11.0),(-9.8,-58.0,11.2),25,hover((-18.2,-61.3,11.4)),stage=1,go=1.6,note="A form titled NEW GOAL. Its lines fill in as words run up to it from the button."),
+   F("22E",(-18.8,-75.4,10.6),(-9.4,-58.6,11.4),25,hover((-17.4,-61.3,11.9)),stage=1,go=1.6,note="PLAN gets a tick. WORK stops where it is. CHANGE comes forward, MERGE IT? hangs over it, and everything waits. YES goes up from the button, and it becomes MERGED."),
+   F("22F",(-21.0,-73.4,10.0),(-10.4,-57.8,11.0),25,hover((-18.6,-60.6,11.0)),stage=1,go=1.6,note="Muxxy is talking, and the violet wave runs. An amber one cuts in. The violet bars drop, and the sign reads LISTENING.")]),
  dict(n=2, title="What you can hand it", place="The far shore, then above the task sandboxes", move="Drop to the sea floor and drift past the standing stones, then push in on the gate. Out of a burst of bubbles, look down on the task sandboxes.",
   vo="Start with whatever you have. An idea, in one sentence. A design document. Issues from your tracker. A pull request that somebody else wrote. Or a label, and Muxxy takes every issue that gets it, now and later. The Edge checks who you are and what your role allows. The work then runs in task sandboxes, and auto-scaling adds more as more people use Muxxy.",
   light="One wide shaft across the standing stones. Each glyph lights as it is named. The arch behind stays black until the guide enters it.",
@@ -43,7 +53,7 @@ SCENES = [
    F("04A",(-8.5,40.6,2.6),(1.5,60,16),17,hover((-9.4,51.4,8.4),(0,59,14)),"Extreme low angle. PLANNER is carved at the base. Above it a trunk of light divides into branches, and each branch ends in a task stone."),
    F("04B",(8.5,50,4.6),(33,50,8.4),23,hover((29.0,50,5.0),(32.3,51,14.7)),"REVIEW and PLAN are standing stones on each side of the arch, turned to face each other. The arch reads YOU APPROVE. The guide waits under the bar, and it lifts.")]),
  dict(n=20, title="One task, start to finish", place="High over the city", move="Start over the Planner, then rise and draw back until every building is in frame, and hold there while the task crosses the city.",
-  vo="Follow one task the whole way. The Scheduler starts it. An agent writes the code in a sandbox, and gets its model through the gateway. The repo's own tests run. Another agent reviews the change. Then it merges into main, and it deploys.",
+  vo="Follow one task the whole way. The Scheduler starts it. An agent writes the code in a sandbox, and gets its model through the gateway. The repo's own tests run. Another agent reviews the change. Then it merges into main, and CI passes.",
   light="The city is dim. The task is the brightest thing in it, and it lights each building as it arrives.",
   frames=[
    F("20A",(-14,4,50),(34,66,14),24,hover((-12.4,14.3,44.1),(0,59,20)),"High over the Planner court. A bead of light leaves the Planner and runs along the channel to the Task service."),
@@ -99,11 +109,11 @@ SCENES = [
    F("12A",(-47.5,152.4,5),(-70,149.8,11.4),19,hover((-59.5,155.0,7.8),(-67,151,7.5)),"The REVIEW gate asks DOES IT MAKE MAIN WORSE? Scales are in relief on the left pier, above FIX RUN. Main is visible through the gate.",pr=(-65,151.6,6.4)),
    F("12B",(-46.2,151.2,7.4),(-59.6,146.6,5.8),23,hover((-58.2,152.6,5.6),(-58,147,6),2),"A second block waits at the gate, marked PULL REQUEST, BY A PERSON. The guide turns it over, and a cracked corner closes.",pr=(-66,151.6,6.4))]),
  dict(n=13, title="Main", place="The wall at the west end", move="Slow push toward the wall, then rise with the block to the gap it fills.",
-  vo="After a clean review, the change can merge. The task is done when the repository's own deploy reports it live. Main gets better one pull request at a time, day and night.",
-  light="The widest shaft in the film. When the block seats, the deploy lantern above lights the whole wall.",
+  vo="After a clean review, the change can merge. The task is done when the repository's own CI passes on the merge. Main gets better one pull request at a time, day and night.",
+  light="The widest shaft in the film. When the block seats, the CI lantern above lights the whole wall.",
   frames=[
    F("13A",(-86,146,6.5),(-128,151,17),21,hover((-101,155.5,14.0),(-119,152,24)),"A stepped wall of blocks, carved with the names of real merged pull requests. The oldest courses are crusted with barnacles, and the newest are clean. The new block moves toward the last gap.",pr=(-112,144.6,18.5)),
-   F("13B",(-108,133,28),(-140,151,35.5),19,hover((-120.5,157.5,29),(-132,153.4,25.5),2),"Level with the gap as the block slides in. DEPLOY is carved on the tower above, with its lantern burning.",pr=(-126.5,153.2,24.7))]),
+   F("13B",(-108,133,28),(-140,151,35.5),19,hover((-120.5,157.5,29),(-132,153.4,25.5),2),"Level with the gap as the block slides in. CI is carved on the tower above, with its lantern burning.",pr=(-126.5,153.2,24.7))]),
  dict(n=15, title="The Task Manager", place="The lighthouse on the Planner", move="Fly back over the roofs as the beam comes round, then follow it down to the stopped channel.",
   vo="Some tasks stop. About once a minute, the Task Manager checks every open task and takes the next step. It resolves the conflict, reruns the check, or tries a stronger model. When the decision is yours, you get the button that makes it. Or press Talk with Muxxy, and say what you want done.",
   light="The lighthouse is the key light. Its beam crosses the roofs once a turn.",
@@ -150,11 +160,11 @@ for _s in SCENES:
     _s["light"] = story.LIGHT.get(_s["n"], _s["light"])
     for _f in _s["frames"]: _f["note"] = story.NOTE.get(_f["id"], _f["note"])
 POINTS = {
- 1: [("the layer above",(-2,-7,20),"EDGE"),("plans the work",(0,59,14),"PLANNER"),("writes the code",(110,150,8),"the sandboxes"),("reviews it",(-69,150,17),"REVIEW"),("merges it",(-120,150,10),"MAIN"),("watches it deploy",(-145,150,37),"DEPLOY"),("Each small stone",(-39,72,7),"a module stone"),("The large buildings",(0,59,12),"PLANNER"),("Light in the",(-14.5,46,14),"an aqueduct")],
+ 1: [("the layer above",(-2,-7,20),"EDGE"),("plans the work",(0,59,14),"PLANNER"),("writes the code",(110,150,8),"the sandboxes"),("reviews it",(-69,150,17),"REVIEW"),("merges it",(-120,150,10),"MAIN"),("watches CI finish",(-145,150,37),"CI"),("Each small stone",(-39,72,7),"a module stone"),("The large buildings",(0,59,12),"PLANNER"),("Light in the",(-14.5,46,14),"an aqueduct")],
  2: [("An idea",(-17.5,-44.5,6),"AN IDEA"),("A design document",(-10,-40.5,6),"A DOCUMENT"),("Issues from",(8.2,-39.5,6),"ISSUES"),("A pull request",(14.8,-42,6),"A PULL REQUEST"),("Or a label",(21,-46,6),"A LABEL"),("The Edge",(0,-7,19),"EDGE"),("in task sandboxes",(125,160,6),"the task sandboxes"),("adds more",(200,166,6),"the added servers")],
  3: [("a technical design",(-39,48,10),"REVIEW page"),("it fixes",(-34.5,53,10.5),"IMPROVE page")],
  4: [("a planning agent",(0,59,6),"PLANNER"),("small tasks",(2,59,21),"the task stones"),("a second model",(26,56,6),"REVIEW stone"),("You approve",(32.3,50,14.7),"YOU APPROVE")],
- 20: [("one task",(0,59,20),"PLANNER"),("The Scheduler",(94,50,36),"SCHEDULER"),("a sandbox",(110,168,6),"SANDBOXES"),("the gateway",(26,176,16),"GATEWAY"),("own tests",(-41,150,18),"CHECKS"),("Another agent",(-69,150,18),"REVIEW"),("merges into main",(-119,150,12),"MAIN"),("it deploys",(-145,150,37),"DEPLOY")],
+ 20: [("one task",(0,59,20),"PLANNER"),("The Scheduler",(94,50,36),"SCHEDULER"),("a sandbox",(110,168,6),"SANDBOXES"),("the gateway",(26,176,16),"GATEWAY"),("own tests",(-41,150,18),"CHECKS"),("Another agent",(-69,150,18),"REVIEW"),("merges into main",(-119,150,12),"MAIN"),("CI passes",(-145,150,37),"CI")],
  5: [("Every task",(60,55,9),"TASK SERVICE"),("The kill switch",(62.4,49.7,9.35),"KILL SWITCH"),("outside systems",(68.4,49.7,13.55),"OUTSIDE SYSTEMS"),("the goal",(74.4,49.7,18.15),"GOAL"),("its budget",(80.4,49.7,23.15),"BUDGET"),("the files",(86.4,49.7,28.65),"FILES"),("an available task",(92.4,49.7,34.55),"AVAILABLE TASK SANDBOX")],
  6: [("Temporal saves",(121,52,18),"TEMPORAL"),("a server restarts",(126,48.5,26.5),"a chamber")],
  7: [("The router",(89.5,97,19),"ROUTER"),("Easy work",(83.4,97,7),"EASY"),("Hard work",(95.6,97,7),"COMPLEX"),("the next pair",(89.5,97,7),"STANDARD"),("The judge",(89.5,97,14),"the fork")],
@@ -163,7 +173,7 @@ POINTS = {
  10: [("the stone under",(38.9,176,2.4),"AI-API-UNIFIED"),("AI API Unified",(38.9,178,2.4),"AI-API-UNIFIED"),("Anthropic",(-8,245,19.5),"ANTHROPIC"),("OpenAI",(22,245,25),"OPENAI"),("Google",(52,245,17.5),"GOOGLE")],
  11: [("the pull request",(-24,151,7),"PULL REQUEST"),("own checks",(-41,150,16),"CHECKS")],
  12: [("a different model",(-69,150,17.9),"REVIEW"),("one question",(-69,150,16.6),"the question"),("a person wrote",(-58,147,6),"PULL REQUEST, BY A PERSON")],
- 13: [("can merge",(-119,151,12),"MAIN"),("deploy reports",(-145,150,37.4),"DEPLOY")],
+ 13: [("can merge",(-119,151,12),"MAIN"),("CI passes",(-145,150,37.4),"CI")],
  15: [("the Task Manager",(28,73,56),"TASK MANAGER"),("the next step",(66,63.2,28.8),"the stopped channel")],
  16: [("a label to",(-33.5,28.4,23.6),"LABEL WATCH"),("Every five minutes",(-33,28,15),"EVERY FIVE MINUTES"),("plans each one",(-33,14,29),"an issue")],
  17: [("Postgres",(16.6,109.5,-20.6),"POSTGRES"),("The Event service",(18.2,114.2,14.4),"the record")],

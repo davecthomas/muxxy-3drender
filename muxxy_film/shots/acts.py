@@ -31,7 +31,7 @@ class Act:
         if not hasattr(s, "mood"): s.mood = moods.plan(s.sh.n, s.w)
         return moods.at(s.mood, t)                  # charge [(start, seconds, strength)], cloud, stone (how far it has spread, how far it has gone again), flash
 class Drowned(Act):
-    """1. The laptop closes and its work swims off. An idea becomes code. Agents get their harness, and Muxxy takes the reins. One goal is planned, written, reviewed, fixed, merged and deployed."""
+    """1. The laptop closes and its work swims off. An idea becomes code. Agents get their harness, and Muxxy takes the reins. One goal is planned, written, reviewed, fixed and merged, and its CI finishes."""
     sun = (302, 33)
     def build(s):
         c, w = s.c, s.w; D = shift(); G = s.G = lambda x, y, z: Vector((x, y, z))+D; T = s.T = lambda q, d=0.0: w(1, q)+d
@@ -51,7 +51,7 @@ class Drowned(Act):
                 if d < 46 and len(o.data.materials) > 1: o.data = o.data.copy(); o.data.materials[1] = glow_mat(); s.names.append((o, d))
         s.chan = line_of("aq planner-tasks light a")+np.array((0,1.6,.75)); s.amb = line_of("cable planner-gateway light 00")+np.array((0,0,.35)); s.vio = line_of("cable planner-events light 00")+np.array((0,0,.35)); s.box = Swarm("Work on the move", c, (1.7,1.0,1.1)); s.am, s.vi = Motes("model calls", c, "amber"), Motes("the record", c, "violet"); s.sweep = [point(f"Sweep {i}", (0,0,0), c, (.45,.85,1), 0, .5) for i in range(3)]; [setattr(l, "visible_volume_scatter", False) for l in s.sweep]
         s.pools = [(G(-10,-63,3), 6, 1.5), (G(-2,-60,12), 13, 1.35), (G(-2,-44,3), 13, .8), (s.land+Vector((-6,2,0)), 17, 1.6), (s.land+Vector((-15,1,8)), 9, 1.3), (warp((26,62.5,14)), 12, 1.4), (warp((40,62.5,14)), 12, 1.2), (warp((24,100,0)), 15, 1.0)]
-        s.points = [(T("A harness is",.1), G(-5.6,-62.4,12.4), "HARNESS"), (T("a coding agent"), G(-5.4,-62,9.6), "the agent"), (T("It decides what",.5), G(-9.6,-62.5,17.2), "one task"), (T("reviews it"), G(1,-61.5,12.9), "a line under review"), (T("watches it deploy"), s.land+Vector((0,0,6)), "the merged work"), (T("small stone",-.1), s.land+Vector((-5.2,5.2,2.0)), "a module stone"), (T("The large buildings"), warp((0,59,12)), "PLANNER"), (T("Light in the"), warp((32,62.4,14.8)), "an aqueduct"), (T("Amber cables"), Vector(s.amb[len(s.amb)//4]), "a model cable"), (T("violet ones"), Vector(s.vio[len(s.vio)//3]), "an event cable")]
+        s.points = [(T("A harness is",.1), G(-5.6,-62.4,12.4), "HARNESS"), (T("a coding agent"), G(-5.4,-62,9.6), "the agent"), (T("It decides what",.5), G(-9.6,-62.5,17.2), "one task"), (T("reviews it"), G(1,-61.5,12.9), "a line under review"), (T("watches CI finish"), s.land+Vector((0,0,6)), "the merged work"), (T("small stone",-.1), s.land+Vector((-5.2,5.2,2.0)), "a module stone"), (T("The large buildings"), warp((0,59,12)), "PLANNER"), (T("Light in the"), warp((32,62.4,14.8)), "an aqueduct"), (T("Amber cables"), Vector(s.amb[len(s.amb)//4]), "a model cable"), (T("violet ones"), Vector(s.vio[len(s.vio)//3]), "an event cable")]
         b = T("The large buildings"); s.lamps = [(b+.35*i, warp(p), nm) for i, (p, nm) in enumerate((((58,55,11),"TASK SERVICE"),((89,49.5,26),"SCHEDULER"),((124,46,22),"TEMPORAL"),((133,96,14),"RUN SERVICE")))]
         for g in (s.code, s.tagA): pass
     def city(s, t): return .10+.90*ramp(t, s.T("keeps going"), 1.8)
@@ -85,7 +85,7 @@ class Drowned(Act):
         m0 = T("at scale")-.2; u = (t-m0-s.off)/6.5; ok = (u > 0) & (u < 1); P = s.src[ok].copy(); v = u[ok][:, None]; h = np.minimum(1, v*2.6); P[:, 2:3] += 15*h*h*(3-2*h)+8*v; P[:, 1:2] += 62*np.maximum(0, v-.12)**1.6; P[:, 0:1] += 1.2*np.sin(v*9+s.off[ok][:, None]*5); s.many.set(P, s.siz[ok]*np.minimum(1, u[ok]*9)*np.minimum(1, (1-u[ok])*5))
         # one agent gets its harness and goes to work; then there are four, with Muxxy above them
         a, b, m, x = T("A harness is"), T("a coding agent"), T("A meta-harness"), T("Give Muxxy"); r = ramp(t, m-.6, 1.5); show = ramp(t, a-.9, .8)
-        gone = ramp(t, T("watches it deploy")-.2, 1.2)
+        gone = ramp(t, T("watches CI finish")-.2, 1.2)
         for i, h in enumerate(s.H):
             home = G(s.hx[i], -60, 10.0-1.6*ramp(t, x-.6, 1.0))
             if i == 1: p = G(6,-59,8).lerp(G(-6.4,-62.6,10.2), show).lerp(home, r); k = 2.7+(s.hs[1]-2.7)*r; gear = ramp(t, a-.1, .9); pw = ramp(t, a+.7, .4); on = show
@@ -103,7 +103,7 @@ class Drowned(Act):
             else: u = ramp(t, d1-.2, 1.2); p = orbit+Vector((0,6*u,7*u)); k *= 1-u
             st.put(p, .2*math.sin(t+i), k*fade); on = ramp(t, d0+.45+j*.12, .25) if chosen else 0; dn = ramp(t, d2+j*.13, .3); st.write(1.0, "green" if dn > .5 else "amber" if chosen else "cyan", .12+.88*on if chosen else .10)
         # one goal, start to finish
-        pl, wr, rv, fx, mg, dp = (T(q) for q in ("plans the work","writes the code","reviews it","fixes it","merges it","watches it deploy")); u = ramp(t, x-.2, .9); s.goal.put(G(-2-17*(1-u),-63,12.4+2.5*(1-u)), 0, (1 if t > x-.25 else 0)*(1-ramp(t, pl+.12, .22))); s.goal.title(1.0, "amber"); C = G(-2,-63,12.6); red = ramp(t, rv+.55, .15)*(1-ramp(t, fx+.12, .15)); mu = clamp((t-mg)/.42); mu = mu*mu
+        pl, wr, rv, fx, mg, dp = (T(q) for q in ("plans the work","writes the code","reviews it","fixes it","merges it","watches CI finish")); u = ramp(t, x-.2, .9); s.goal.put(G(-2-17*(1-u),-63,12.4+2.5*(1-u)), 0, (1 if t > x-.25 else 0)*(1-ramp(t, pl+.12, .22))); s.goal.title(1.0, "amber"); C = G(-2,-63,12.6); red = ramp(t, rv+.55, .15)*(1-ramp(t, fx+.12, .15)); mu = clamp((t-mg)/.42); mu = mu*mu
         for i, k in enumerate(s.task):
             v = pop(t, pl+.12+i*.03, .7); p = C.lerp(G(s.hx[i]*.92-.2,-62.6,15.1), min(1.06, v)).lerp(C+Vector(((i % 2-.5)*2.4, .3*i, (.5-i//2)*2)), mu); k.put(p, 0, (1 if t > pl+.12 else 0)*(1 if t < mg+.42 else 0)); sp = {2: ("red" if red > .5 else "green", 1.0, 1.0 if t < fx+.12 else ramp(t, fx+.2, .45))} if i == 2 and t > rv+.55 else None; k.write(clamp((t-wr-i*.07)/.85), "cyan", .9, sp)
         [k.title(.8) for k in s.task]; s.one.title(1.0, "green" if t < dp else "gold")

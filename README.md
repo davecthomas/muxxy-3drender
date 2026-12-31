@@ -2,7 +2,7 @@
 
 A 3D film, made in Blender, that shows how [Muxxy](https://muxxy.web.app) works. Muxxy turns ideas into deployed code, and it is [open source](https://github.com/davecthomas/meta-harness). In the film, its architecture is a drowned city and its octopus is the guide.
 
-The film runs 8 minutes 1 second, at 1920 x 1080 and 24 frames a second. The narration, with times and what happens on screen, is in [docs/SCRIPT.md](docs/SCRIPT.md).
+The film runs 8 minutes 36 seconds, at 1920 x 1080 and 24 frames a second. The narration, with times and what happens on screen, is in [docs/SCRIPT.md](docs/SCRIPT.md).
 
 This repo holds the code, the assets and the inputs. It leaves out the rendered frames, the soundtrack and the finished film, which the commands below make.
 
@@ -87,12 +87,13 @@ Git ignores these folders, which the commands make as they need them:
 
 | To change | Edit | Then run |
 |---|---|---|
-| What happens in a section | `muxxy_film/shots/opening.py` (section 0, on black), `acts.py` (section 1), `acts2.py` (2 to 13), `acts3.py` (15 to 19), `acts4.py` (20) or `acts5.py` (21, the reef) | `make still N=7 AT=12,14.5` to see single moments, then `make redo N=7` and `make film` |
+| What happens in a section | `muxxy_film/shots/opening.py` (section 0, on black), `acts.py` (section 1), `acts2.py` (2 to 13), `acts3.py` (15 to 19), `acts4.py` (20), `acts5.py` (21, the reef) or `acts6.py` (22, Talk with Muxxy) | `make still N=7 AT=12,14.5` to see single moments, then `make redo N=7` and `make film` |
 | Camera positions, lenses and the guide's place | `muxxy_film/shots/film.py` | the same |
 | Which words start which moment | `muxxy_film/shots/cues.py` | `make cues`, then the same |
 | How the guide swims | `muxxy_film/characters/soft_octopus.py` and `guide.py` | `make redo` for each section, then `make film` |
 | When the guide changes color | `muxxy_film/shots/moods.py` | `make redo N=7`, then `make film` |
 | Buildings, aqueducts and cables | the files in `muxxy_film/sets/` | `make city`, `make redo` for each section, then `make film` |
+| The words on one carved sign | its line in `muxxy_film/sets/build.py` | `blender -b scenes/muxxy-city.blend -P tools/recarve.py -- scenes/muxxy-city.blend "OLD" "NEW"`, then `make redo` for each section that shows it. A new city would move every plant |
 | The narration | `data/script.tsv`, and the same words in `muxxy_film/shots/film.py` | `make voice N="7"`, `make redo N=7`, then `make film` |
 | Leave frames out, or replace the end of a section's narration, without rendering | `data/edits.json` | `make script soundtrack video` |
 | Sound levels | the levels at the top of `audio/mix.py` | `make soundtrack video` |

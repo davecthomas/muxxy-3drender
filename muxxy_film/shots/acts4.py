@@ -29,15 +29,15 @@ class Journey(Act):
     sun = (256, 34); water = (.0012, .0038, 190); reach = 520
     # name, where its letters hang, letter size, the spoken words that bring it, seconds after them
     SIGNS = [("PLANNER",(12,62,36),6.4,"one task",-.5),("TASK SERVICE",(58,60,44),4.6,"The Scheduler",-.75),("SCHEDULER",(86,50,49),6.4,"The Scheduler",.25),("TEMPORAL",(130,66,50),4.8,"starts it",.35),("RUN SERVICE",(136,104,35),5.2,"writes the code",-.1),
-             ("SANDBOXES",(124,176,22),8.0,"a sandbox",.1),("GATEWAY",(10,182,45),8.0,"the gateway",.1),("TESTS",(-38,152,33),8.0,"own tests",.1),("REVIEW",(-74,152,37),8.0,"Another agent",.45),("MAIN",(-118,150,36),8.6,"merges into main",.55),("DEPLOY",(-141,150,57),8.6,"it deploys",.25)]
-    FOOT = {"PLANNER":(4,60,27),"GATEWAY":(20,172,22),"SANDBOXES":(118,172,8),"DEPLOY":(-145,150,40),"EVENT SERVICE":(16,111,53),"SCHEDULER":(92,50,37)}          # where the thin line under a name touches its building
+             ("SANDBOXES",(124,176,22),8.0,"a sandbox",.1),("GATEWAY",(10,182,45),8.0,"the gateway",.1),("TESTS",(-38,152,33),8.0,"own tests",.1),("REVIEW",(-74,152,37),8.0,"Another agent",.45),("MAIN",(-118,150,36),8.6,"merges into main",.55),("CI",(-141,150,57),8.6,"CI passes",.25)]
+    FOOT = {"PLANNER":(4,60,27),"GATEWAY":(20,172,22),"SANDBOXES":(118,172,8),"CI":(-145,150,40),"EVENT SERVICE":(16,111,53),"SCHEDULER":(92,50,37)}          # where the thin line under a name touches its building
     def build(s):
         c, w = s.c, s.w; T = s.T = lambda q, d=0.0: w(20, q)+d; box = np.array(warp((104,172,7.5)))
         # the route, leg by leg: each leg is a run of points and the moment the task reaches its end
         go = [("Planner", [np.array(warp((0,60,20)))[None]], T("one task",.1)), ("Task service", [channel("planner-tasks")], T("The Scheduler",-.7)), ("Scheduler", [channel("tasks-scheduler-0", lift=4.2)], T("The Scheduler",.3)), ("Temporal", [channel("scheduler-temporal")], T("starts it",.4)),
               ("Run service", [channel("temporal-worker")], T("writes the code",0)), ("Sandbox", [channel("worker-egress"), channel("egress-sandboxes"), box[None]], T("a sandbox",.2)),
               ("Code host", [channel("egress-sandboxes", True, 2.6), channel("worker-egress", True, 2.6), channel("worker-host")], T("own tests",-.35)), ("Checks", [np.array(warp((-41,157.4,3.5)))[None]], T("own tests",.15)), ("Review", [np.array(warp((-69,157.4,3.5)))[None]], T("Another agent",.5)),
-              ("Main", [np.array(warp((-117,157.4,3.5)))[None], np.array(warp((-124,152,20)))[None]], T("merges into main",.6)), ("Deploy", [np.array(warp((-145,150,39)))[None]], T("it deploys",.3))]
+              ("Main", [np.array(warp((-117,157.4,3.5)))[None], np.array(warp((-124,152,20)))[None]], T("merges into main",.6)), ("CI", [np.array(warp((-145,150,39)))[None]], T("CI passes",.3))]
         P = []; s.stop = []
         for nm, L, t in go: P += [q for l in L for q in np.atleast_2d(l)]; s.stop.append((nm, np.array(P[-1]), t))
         s.path = Trail("The task", np.array(P), c, (.42,.86,1.0), .85); q = s.path; near = 0; s.key = []
@@ -45,7 +45,7 @@ class Journey(Act):
             i = near+int(np.argmin(np.linalg.norm(q.P[near:]-p, axis=1)+.002*np.arange(len(q.P)-near))); near = i; s.key.append((t, q.L[i]))
         s.key[-1] = (s.key[-1][0], q.L[-1]); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0); me = bpy.data.meshes.new("task bead"); bm.to_mesh(me); bm.free(); s.bead = obj("Task bead", me, c, [glow_mat()]); s.lamp = point("Task light", (0,0,0), c, (.45,.85,1), 0, 1.0); s.lamp.visible_volume_scatter = False
         s.amb = [Trail("Model turns", cable("egress-gateway"), c, "amber", .8)]+[Trail(f"Model calls {i}", cable(f"gateway-providers-{i}"), c, "amber", .85) for i in range(3)]
-        s.rec = [(Trail(f"Record {i}", cable(id), c, "violet", .75), [T(q, d) for q, d in L]) for i, (id, L) in enumerate((("planner-events", [("one task",.2)]),("tasks-events", [("The Scheduler",-.6)]),("scheduler-events", [("The Scheduler",.4)]),("worker-events", [("writes the code",.1),("a sandbox",.6),("own tests",.4),("Another agent",.8),("merges into main",.9),("it deploys",.6)])))]
+        s.rec = [(Trail(f"Record {i}", cable(id), c, "violet", .75), [T(q, d) for q, d in L]) for i, (id, L) in enumerate((("planner-events", [("one task",.2)]),("tasks-events", [("The Scheduler",-.6)]),("scheduler-events", [("The Scheduler",.4)]),("worker-events", [("writes the code",.1),("a sandbox",.6),("own tests",.4),("Another agent",.8),("merges into main",.9),("CI passes",.6)])))]
         s.high = spot("High sun", (-255,5,190), (4,112,0), c, (.98,.90,.86), float(os.environ.get("HIGH", "1.5e7")), 58, .75, 6.0); s.high.visible_volume_scatter = False; s.high.hide_render = True          # one wide pool of slanting light, so that each building has a bright side and a long shadow, and the far sea floor stays dark
         s.sign = []; g = glow_mat()
         for nm, p, z, q, d in s.SIGNS+[("EVENT SERVICE",(20,110,61),5.0,"one task",1.2)]:
