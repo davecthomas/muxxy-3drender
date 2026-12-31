@@ -197,16 +197,16 @@
     "shot": null
    },
    {
-    "words": "watches it deploy",
+    "words": "watches CI finish",
     "at": 30.83,
     "frame": 740,
     "event": "The block flies to the city, and the camera chases it",
     "shot": null
    },
    {
-    "words": "deploy each",
-    "at": 31.37,
-    "frame": 753,
+    "words": "finish each",
+    "at": 31.76,
+    "frame": 762,
     "event": "The block sweeps past the lens and into the city",
     "shot": "01F"
    },
@@ -243,6 +243,152 @@
     "at": 44.13,
     "frame": 1059,
     "event": "Violet beads run along the event cable",
+    "shot": null
+   }
+  ]
+ },
+ "22": {
+  "start": 50.24,
+  "end": 82.98,
+  "cues": [
+   {
+    "words": "run Muxxy",
+    "at": 50.62,
+    "frame": 1215,
+    "event": "The sign TALK WITH MUXXY rises, and the button lands under it",
+    "shot": null
+   },
+   {
+    "words": "Press Talk",
+    "at": 52.46,
+    "frame": 1259,
+    "event": "The button is pressed, and a ring spreads from it",
+    "shot": null
+   },
+   {
+    "words": "on any",
+    "at": 53.84,
+    "frame": 1292,
+    "event": "Page after page lifts away behind the button, and the button stays",
+    "shot": null
+   },
+   {
+    "words": "This is",
+    "at": 55.68,
+    "frame": 1336,
+    "event": "The button moves over, and a row of bars waits between it and the guide",
+    "shot": "22B"
+   },
+   {
+    "words": "You talk",
+    "at": 57.78,
+    "frame": 1387,
+    "event": "Your amber wave runs to the guide",
+    "shot": null
+   },
+   {
+    "words": "Muxxy talks back",
+    "at": 58.6,
+    "frame": 1406,
+    "event": "A violet wave runs back",
+    "shot": null
+   },
+   {
+    "words": "Ask what",
+    "at": 60.42,
+    "frame": 1450,
+    "event": "The button drops to the foot of the frame",
+    "shot": "22C"
+   },
+   {
+    "words": "needs you",
+    "at": 60.84,
+    "frame": 1460,
+    "event": "NEEDS YOU, with two things under it",
+    "shot": null
+   },
+   {
+    "words": "any goal",
+    "at": 62.3,
+    "frame": 1495,
+    "event": "GOAL, PLAN and TASK light as they are named, each with an answer",
+    "shot": null
+   },
+   {
+    "words": "Say make",
+    "at": 64.94,
+    "frame": 1559,
+    "event": "The words go up from the button",
+    "shot": "22D"
+   },
+   {
+    "words": "fills in",
+    "at": 67.68,
+    "frame": 1624,
+    "event": "The form NEW GOAL fills in, line by line",
+    "shot": null
+   },
+   {
+    "words": "Tell it",
+    "at": 70.14,
+    "frame": 1683,
+    "event": "PLAN, WORK and CHANGE come up",
+    "shot": "22E"
+   },
+   {
+    "words": "approve the",
+    "at": 70.56,
+    "frame": 1693,
+    "event": "PLAN gets a tick",
+    "shot": null
+   },
+   {
+    "words": "pause the",
+    "at": 72.2,
+    "frame": 1733,
+    "event": "WORK stops",
+    "shot": null
+   },
+   {
+    "words": "merge the",
+    "at": 73.38,
+    "frame": 1761,
+    "event": "CHANGE turns violet",
+    "shot": null
+   },
+   {
+    "words": "it asks",
+    "at": 75.92,
+    "frame": 1822,
+    "event": "MERGE IT? comes up, and everything waits",
+    "shot": null
+   },
+   {
+    "words": "yes Talk",
+    "at": 78.04,
+    "frame": 1873,
+    "event": "YES goes up from the button, and CHANGE becomes MERGED",
+    "shot": null
+   },
+   {
+    "words": "Talk over",
+    "at": 78.52,
+    "frame": 1885,
+    "event": "Muxxy is talking, and the violet wave runs",
+    "shot": "22F"
+   },
+   {
+    "words": "at any time",
+    "at": 80.28,
+    "frame": 1927,
+    "event": "Your amber wave cuts in, and the violet bars drop",
+    "shot": null
+   },
+   {
+    "words": "stops to",
+    "at": 81.76,
+    "frame": 1962,
+    "event": "LISTENING",
     "shot": null
    }
   ]
@@ -459,10 +605,10 @@
     "shot": null
    },
    {
-    "words": "it deploys",
+    "words": "CI passes",
     "at": 150.62,
     "frame": 3615,
-    "event": "DEPLOY lights, and the whole path glows",
+    "event": "CI lights, and the whole path glows",
     "shot": null
    }
   ]
@@ -822,16 +968,16 @@
    },
    {
     "words": "The task is",
-    "at": 345.04,
-    "frame": 8281,
+    "at": 345.01,
+    "frame": 8280,
     "event": "The block seats in the gap",
     "shot": "13B"
    },
    {
-    "words": "reports it live",
+    "words": "passes on the",
     "at": 347.42,
     "frame": 8338,
-    "event": "The deploy lantern flares",
+    "event": "The CI lantern flares",
     "shot": null
    },
    {

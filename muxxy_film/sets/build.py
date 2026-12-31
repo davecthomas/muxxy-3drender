@@ -328,7 +328,7 @@ for r in range(rows):
 aged("Main plinth", [(-156,-120,110,190,-3,5.2),(-156,-119.2,109,191,-3,1.2)], H, giant(), vox=.42)
 aged("Main core", [(-156,-133,118,182,-3,20),(-156,-140,130,170,-3,31)], H, giant(), vox=.42, crumble=.3, top=31)
 panel("MAIN", [("MAIN",3.4,0,0)], 15, 4.4, (-119.0,150,2.9), "E", depth=.4)
-aged("Deploy tower", [(-156,-146,143,157,20,41),(-157,-145,142,158,41,42.2)], H, pale()); panel("DEPLOY", [("DEPLOY",2.4,0,0)], 12.6, 3.6, (-144.9,150,37.4), "E", depth=.34)
+aged("Deploy tower", [(-156,-146,143,157,20,41),(-157,-145,142,158,41,42.2)], H, pale()); panel("CI", [("CI",2.9,0,0)], 12.6, 3.6, (-144.9,150,37.4), "E", depth=.34)
 ball("Deploy lantern", (-151,150,45.6), 2.1, C, emission_mat("Deploy light", (1,.60,.22,1), 22))
 for a in range(3): relief("Deploy cage", [arc(0,0,3.0,0,360,40)], frame((-151,150,45.6),(Vector((math.cos(a*1.047),math.sin(a*1.047),0)),UP)), C, r=.16, mat=brass())
 pr_block(-31,150,6.2); theirs = pr_block(-58.6,146.4,5.4, sub="BY A PERSON"); theirs.name = "A person's pull request"

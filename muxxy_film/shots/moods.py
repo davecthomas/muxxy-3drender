@@ -5,10 +5,11 @@ pulse = lambda words, dt=-.15, secs=1.7, power=1.0: ("pulse", words, dt, secs, p
 turn = lambda place, words, until, dt=-.10, back=-.10: ("turn", place, words, until, dt, back)
 SPREAD, BACK = 1.15, 1.45          # seconds for a color to cross him, and for his own to follow
 MOODS = {
+ 22: [pulse("Press Talk", dt=.4, power=.8), pulse("Muxxy talks back", power=1.2), pulse("fills in"), pulse("it asks", power=1.1), pulse("it stops")],
  2: [pulse("An idea", power=.7), turn("sand","A design document","Or a label"), turn("stone","The Edge checks","The work then"), pulse("auto-scaling adds")],
  3: [pulse("reviews the document"), turn("stone","make the work","Then it fixes"), turn("stone","with a better","Or keep going", dt=-1.0), pulse("and builds it")],
  4: [pulse("breaks the goal", power=.8), turn("weed","second model hunts","before any code"), pulse("You approve one"), pulse("all the way", power=1.2)],
- 20: [pulse("one task"), turn("weed","gets its model","own tests run", dt=-.3), pulse("it deploys", power=1.2)],
+ 20: [pulse("one task"), turn("weed","gets its model","own tests run", dt=-.3), pulse("CI passes", power=1.2)],
  5: [turn("stone","The kill switch","the goal"), pulse("an available task"), pulse("many fronts")],
  6: [turn("stone","a bad night","Temporal saves", dt=1.2), pulse("the last one", power=1.1)],
  7: [pulse("The router judges"), turn("stone","Hard work gets","If a run"), pulse("next tier up"), turn("weed","goes down","the judging and", dt=-.6), pulse("work keeps moving")],
@@ -17,7 +18,7 @@ MOODS = {
  10: [pulse("AI API Unified", power=1.1), turn("weed","behind one interface","So your work"), turn("weed","When a better","Your plans your"), pulse("bring your own"), pulse("the next one", dt=-.5, power=1.2)],
  11: [turn("weed","If one fails","the failed job's", back=.3)],
  12: [pulse("a different model"), turn("weed","make main worse","reviews it again", back=-.4), turn("stone","Smaller findings never","for a later"), turn("sand","It can review","and merge it"), pulse("where it stops")],
- 13: [pulse("can merge"), turn("stone","reports it live","one pull request")],
+ 13: [pulse("can merge"), turn("stone","passes on the","one pull request")],
  15: [turn("stone","Some tasks stop","checks every open", dt=.15), pulse("a stronger model"), pulse("Talk with Muxxy", power=1.1)],
  16: [turn("weed","never have to","Give Muxxy a", dt=-.5), pulse("the same review"), pulse("keeps getting better", power=1.2)],
  17: [turn("stone","Nothing is lost","Postgres holds"), pulse("The Event service", power=1.1), pulse("You can always")],
