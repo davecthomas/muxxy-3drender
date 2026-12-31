@@ -2,7 +2,7 @@
 
 A 3D film, made in Blender, that shows how [Muxxy](https://muxxy.web.app) works. Muxxy turns ideas into deployed code, and it is [open source](https://github.com/davecthomas/meta-harness). In the film, its architecture is a drowned city and its octopus is the guide.
 
-The film runs 8 minutes 1 second, at 1920 x 1080 and 24 frames a second. The narration, with times and what happens on screen, is in [docs/SCRIPT.md](docs/SCRIPT.md).
+The film runs 8 minutes 36 seconds, at 1920 x 1080 and 24 frames a second. The narration, with times and what happens on screen, is in [docs/SCRIPT.md](docs/SCRIPT.md).
 
 This repo holds the code, the assets and the inputs. It leaves out the rendered frames, the soundtrack and the finished film, which the commands below make.
 
