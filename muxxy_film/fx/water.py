@@ -6,7 +6,7 @@ from muxxy_film.characters import octopus; from muxxy_film.shots import film; fr
 SEA = None
 def stage(W, smp):
     bpy.ops.preferences.addon_enable(module="cycles"); S = bpy.context.scene; c = coll("Shot"); setup_render("CYCLES", W, round(W*9/16), smp, exposure=float(__import__("os").environ.get("EXPO", ".45"))); bloom(.16, 1.5, .5); S.render.use_persistent_data = True
-    S.cycles.max_bounces = 6; S.cycles.transmission_bounces = 4
+    S.cycles.max_bounces = 6; S.cycles.transmission_bounces = 4; S.cycles.transparent_max_bounces = 16          # enough to see through rows of glass sandboxes
     global SEA; SEA = sunlight.Sea(c, 1.7); return S, c
 def place(rig, g, at, cp, pt=None):
     rig.location = at; m = g["mode"]

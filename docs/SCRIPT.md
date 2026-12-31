@@ -105,7 +105,7 @@ Start with whatever you have. An idea, in one sentence. A design document. Issue
 
 02B, from 1:29.1, 17 mm lens. The five become one GOAL. A bar of light passes over the guide and the goal while the Edge checks WHO YOU ARE and YOUR ROLE. Each gets a tick.
 
-02C, from 1:34.3, 16 mm lens. Out of a burst of bubbles, look down on the TASK SANDBOXES. Each task drops into a bell of its own, and the bell lights. AUTO-SCALING lights, and the added servers light row by row. Then goals from more people come in, and their tasks fill the last row.
+02C, from 1:34.3, 16 mm lens. Out of a burst of bubbles, look down on the TASK SANDBOXES. Each task drops into a sandbox of its own, and the sandbox lights. AUTO-SCALING lights, and the added servers light row by row. Then goals from more people come in, and their tasks fill the last row.
 
 | Time | Spoken words | What happens |
 |---|---|---|
@@ -265,20 +265,20 @@ Here is where the code gets written. Each run has a sandbox of its own, and they
 
 **On screen**
 
-08A, from 3:58.5, 14 mm lens. Blocks of work sink into the bells, one to a bell, and an agent in each one starts writing.
+08A, from 3:58.5, 14 mm lens. Blocks of work sink into the sandboxes, one to each, and an agent in each one starts writing.
 
 08B, from 4:05.0, 14 mm lens. All the agents write together. Then more blocks come down, and NO ROOM lights in red.
 
-08C, from 4:08.8, 22 mm lens. SERVER 1 and SERVER 2 light up, and the waiting blocks sink into their bells.
+08C, from 4:08.8, 22 mm lens. SERVER 1 and SERVER 2 light up, and the waiting blocks sink into their sandboxes.
 
-08D, from 4:10.3, 21 mm lens. Inside one bell, an agent writes code. A key comes near and is turned away. So is PUSH CODE.
+08D, from 4:10.3, 21 mm lens. Inside one sandbox, an agent writes code. A key comes near and is turned away. So is PUSH CODE.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 4:05.0 | in parallel | The bells light together |
-| 4:08.8 | can add | The bells on the added servers light, row by row |
-| 4:10.3 | No agent | Drop into one bell |
-| 4:13.7 | push code | The guide's arm finds only the agent block |
+| 4:05.0 | in parallel | The sandboxes light together |
+| 4:08.8 | can add | The sandboxes on the added servers light, row by row |
+| 4:10.3 | No agent | Drop to one sandbox |
+| 4:13.7 | push code | The PUSH CODE sign is turned away |
 
 ## 9. Egress proxy and gateway
 

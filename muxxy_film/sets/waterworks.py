@@ -113,10 +113,10 @@ def build(c, C, floor, flows, curb):
         else:
             E = cable(l, floor, c, C, flows, i, curb); seen = []
             for at, d in E: first = all((at-q).length > 4 for q in seen); seen.append(at); gland(c, C, at+Vector((d.x, d.y, 0)).normalized()*1.1, d, l["label"], l["r"], first)
-def stubs(c, C, bells, flows, x0, gates=None):
+def stubs(c, C, places, flows, x0, gates=None):
     """Every sandbox is joined to its row: work comes in on one side and model turns leave on the other. gates: the y of the proxy each row belongs to, for added servers."""
     rows = {}
-    for x, y, j, y0 in bells: rows.setdefault((j, y0), []).append((x, y))
+    for x, y, j, y0 in places: rows.setdefault((j, y0), []).append((x, y))
     for (j, y0), R in rows.items():
         X1 = max(x for x, _ in R)+3; gy = gates.get(j) if gates else None
         for s, k in ((-6.6,"work"),(6.6,"model")):

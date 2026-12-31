@@ -44,7 +44,15 @@ class Way:
     """Rays against the stone."""
     def __init__(s): s.dg = solid()
     def room(s, p, r): return min([(h[1]-p).length for h in (S.ray_cast(s.dg, p, d, distance=r) for d in DIR) if h[0]], default=r)
-    def open(s, a, b, end=.97): d = b-a; return not S.ray_cast(s.dg, a, d.normalized(), distance=d.length*end)[0]
+    def open(s, a, b, end=.97):
+        """True when b can be seen from a. Glass is solid to the guide, and it does not hide anything."""
+        d = b-a; u = d.normalized(); far = d.length*end; p = a
+        while far > 0:
+            h = S.ray_cast(s.dg, p, u, distance=far)
+            if not h[0]: return True
+            if not h[4].name.startswith("Sandbox glass"): return False
+            k = (h[1]-p).length+.02; p = p+u*k; far -= k
+        return True
 def look_q(p, q): d = q-p; return d.to_track_quat("-Z","Y") if abs(d.normalized().z) < .985 else Quaternion((1,0,0,0))
 def spline(P, u):
     L = [0]; [L.append(L[-1]+max(.01, (b-a).length)) for a, b in zip(P, P[1:])]; x = u*L[-1]; i = min(len(P)-2, max(0, next((j for j in range(len(P)-1) if x <= L[j+1]), len(P)-2))); h = L[i+1]-L[i]; v = (x-L[i])/h

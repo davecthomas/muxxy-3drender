@@ -35,7 +35,7 @@ class Hand(Sc):
     def build(s):
         s.idea = s.slab("IDEA", 3.6, 1.7, 1, 3, size=.72); s.doc = s.slab("DESIGN", 3.0, 3.7, 8, 5, size=.60); s.iss = [s.slab("ISSUE", 2.5, 1.35, 1, 11+i, size=.56) for i in range(3)]; s.pr = s.slab("PULL REQUEST", 3.9, 2.9, 5, 9, size=.58); s.lab = s.slab("LABEL", 2.6, 1.05, 0, 0, size=.62)
         s.many = [s.slab("ISSUE", 2.2, 1.35, 1, 21+i, size=.5) for i in range(7)]; s.goal = s.slab("GOAL", 4.6, 2.2, 0, 1, size=1.35, thick=.6); s.id = s.slab("WHO YOU ARE", 4.4, 1.15, 0, 2, size=.66); s.ro = s.slab("YOUR ROLE", 4.4, 1.15, 0, 3, size=.66); s.k1, s.k2 = Mark("Known", "tick", s.c), Mark("Allowed", "tick", s.c); s.scan = s.bar("Sign-in light", 6.4); s.pf = Puff("Goal made", s.c, 2, 14)
-        # the field of task sandboxes, seen from above: the main server's bells first, then three rows on the added servers
+        # the field of task sandboxes, seen from above: the main server's sandboxes first, then three rows on the added servers
         B = [tuple(o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector())/8)) for o in sorted(bpy.data.objects, key=lambda o: o.name) if o.name.startswith("Agent block") and o.name != "Agent block" and o.type == "MESH"]
         near = sorted((p for p in B if p[0] < 170), key=lambda p: (round((p[1]-143)/13), p[0])); far = sorted((p for p in B if p[0] > 170), key=lambda p: (round((p[0]-191.5)/12.5), p[1])); s.B = near+far; s.nn = len(near); s.row = [round((p[0]-191.5)/12.5) for p in far]
         s.sw = Swarm("Tasks for the field", s.c, (3.4,.8,2.5)); s.lm = [point(f"Task sandbox at work {i}", (p[0]+.6,p[1]-2.6,p[2]+3.4), s.c, (.25,.85,1) if i < s.nn else (1,.62,.25), 0, .8) for i, p in enumerate(s.B)]
@@ -159,13 +159,13 @@ class Models(Sc):
         w = T("the work keeps")
         for i, o in enumerate(s.fl): u = clamp((t-w+.3-i*.42)/2.6); o.put(P(1,-1.25+2.6*u,-.06+.10*math.sin(u*9+i),8.0), rz, 1.0 if 0 < u < 1 else 0, rx=rx); o.title(.8); o.write(1, C[i % 3], .9)
 class Sandboxes(Sc):
-    """8. Work comes down, one block to a bell, and an agent in each starts to write. When the bells are full, the added servers light and take the rest. Inside one, the keys stay out."""
+    """8. Work comes down, one block to a sandbox, and an agent in each starts to write. When the sandboxes are full, the added servers light and take the rest. Inside one, the keys stay out."""
     sun = (205, 15)
     def day(s, t): return 1.12
     def build(s):
         B = [tuple(o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector())/8)) for o in sorted(bpy.data.objects, key=lambda o: o.name) if o.name.startswith("Agent block") and o.name != "Agent block" and o.type == "MESH"]
         near = sorted((p for p in B if p[0] < 170 and p[1] < 175), key=lambda p: (round((p[1]-143)/13), p[0])); far = sorted((p for p in B if p[0] > 170), key=lambda p: (p[0]//12, abs(p[1]-160))); s.B = [np.array(near), np.array(far)]; r = np.random.RandomState(5)
-        s.off = [np.array([i*.075 for i in range(len(near))]), np.array([i*.07 for i in range(len(far))])]; s.sw = Swarm("Work for the bells", s.c, (3.4,.8,2.5)); s.lm = [[point(f"Bell at work {g} {i}", (p[0]+.6,p[1]-2.6,p[2]+3.4), s.c, (.25,.85,1) if g == 0 else (1,.62,.25), 0, .8) for i, p in enumerate(b) if i < (14 if g == 0 else 12)] for g, b in enumerate(s.B)]
+        s.off = [np.array([i*.075 for i in range(len(near))]), np.array([i*.07 for i in range(len(far))])]; s.sw = Swarm("Work for the sandboxes", s.c, (3.4,.8,2.5)); s.lm = [[point(f"Sandbox at work {g} {i}", (p[0]+.6,p[1]-2.6,p[2]+3.4), s.c, (.25,.85,1) if g == 0 else (1,.62,.25), 0, .8) for i, p in enumerate(b) if i < (14 if g == 0 else 12)] for g, b in enumerate(s.B)]
         for l in s.lm[0]+s.lm[1]: l.visible_volume_scatter = False
         F = [p for p in near if p[1] < 150]; look = (("#6b3f16","#e3b566"),("#274a52","#bfe6da"),("#6a2230","#f0a892"),("#5a5414","#e6dc6a")); s.crew = [(Vector(p), Seahorse(f"Agent at work {i}", s.c, look[i % 4], i), s.slab("", 2.7, 2.0, 5, 140+i)) for i, p in enumerate(F)]
         s.wait = s.slab("NO ROOM", 5.2, 1.5, 0, 9, size=.95, thick=.6); s.sv = [s.slab(f"SERVER {i+1}", 6.6, 1.7, 0, 30+i, size=1.15, thick=.6) for i in range(2)]
@@ -186,7 +186,8 @@ class Sandboxes(Sc):
         w = T("than room"); s.wait.put(P(1,.06,.52,10), rz, pop(t, w-.5, .35)*(1-ramp(t, d-1.0, .3)), rx=rx); s.wait.title(1.2, "red")
         for i, o in enumerate(s.sv): o.put(P(2,(-.04,.54)[i],(.56,.40)[i],15), rz, pop(t, d+i*.35, .4)*(1-inside), rx=rx); o.title(1.2, "amber")
         k = ramp(t, n-.7, .4); A = P(3,-.02,.02,12.6); s.ag.pose(A, t, 2.2*k, 1.2, 1.0 if t > n-.3 else 0, 1, 1); s.tb.put(P(3,.22,-.10,11.6), rz, k, rx=rx); s.tb.title(1.0); s.tb.write(((t-n+1) % 3.2)/2.6)
-        kx, px = T("a provider key"), T("push code"); u = ramp(t, kx-.2, .55); b = ramp(t, kx+.9, 1.6); K = P(3,-1.1,.50,9).lerp(P(3,-.52,.22,10), u).lerp(P(3,-1.0,.9,9), b); on = ramp(t, kx-.2, .2)*(1-ramp(t, kx+1.9, .4)); s.key.set(K, 1.25*on, "gold", 1.0, rz+.6*b, rx); s.kt.put(K+Vector((0,0,-1.15)), rz, on, rx=rx); s.kt.title(1.0); s.no[0].set(K+Vector((0,-.25,0)), 1.35*pop(t, kx+.5, .3)*(1-ramp(t, kx+1.9, .4)), "red", 1.0, rz, rx)
+        # the key is held up in front of the glass (q brings it nearer at the same size on screen), so no brass edge crosses its name
+        kx, px = T("a provider key"), T("push code"); u = ramp(t, kx-.2, .55); b = ramp(t, kx+.9, 1.6); q = .66; K = P(3,-1.1,.50,9*q).lerp(P(3,-.52,.22,10*q), u).lerp(P(3,-1.0,.9,9*q), b); on = q*ramp(t, kx-.2, .2)*(1-ramp(t, kx+1.9, .4)); s.key.set(K, 1.25*on, "gold", 1.0, rz+.6*b, rx); s.kt.put(K+Vector((0,0,-1.15*q)), rz, on, rx=rx); s.kt.title(1.0); s.no[0].set(K+Vector((0,-.25*q,0)), q*1.35*pop(t, kx+.5, .3)*(1-ramp(t, kx+1.9, .4)), "red", 1.0, rz, rx)
         u = ramp(t, px-.6, .55); b = ramp(t, px+.6, 1.4); K = P(3,1.2,-.42,9.6).lerp(P(3,.62,-.42,9.6), u).lerp(P(3,1.1,-.6,9.6), b); on = ramp(t, px-.6, .2)*(1-ramp(t, px+1.7, .4)); s.pu.put(K, rz, on, rx=rx); s.pu.title(1.0, "red" if t > px+.2 else "gold"); s.no[1].set(K+Vector((0,-.3,1.3)), 1.2*pop(t, px+.2, .3)*(1-ramp(t, px+1.7, .4)), "red", 1.0, rz, rx)
 class Keys(Sc):
     """9. Requests go through the openings on the list, and the rest are stopped. The gateway holds the keys, prices each turn and checks the spend."""
