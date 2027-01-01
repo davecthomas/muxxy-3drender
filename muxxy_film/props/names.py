@@ -19,13 +19,13 @@ NAMES = {
  12: rows("a different model", 17, *REV)+rows("Smaller findings", 17, (-69,150,17.9), "E", ("DOES IT MAKE MAIN WORSE?",.95,-1.5)),
  13: rows("can merge", 15, *MAIN)+rows("CI passes", 12.6, *CI),
  15: [r for f, p in (("W",(23.9,75,46)),("S",(30,68.9,46))) for r in rows("the Task Manager", 9.6, p, f, ("TASK",2.5,1.7), ("MANAGER",1.7,-1.5))],
- 16: rows("a label to", 15.5, (-34,29.1,7.2), "S", ("LABEL WATCH",2.0,.75))+rows("Every five minutes", 15.5, (-34,29.1,7.2), "S", ("EVERY FIVE MINUTES",.95,-1.25)),
+ 16: rows("a label to", 15.5, (-34,29.1,7.2), "S", ("LABEL WATCH",2.0,.75))+rows("As often as", 15.5, (-34,29.1,7.2), "S", ("AS OFTEN AS YOU CHOOSE",.82,-1.25)),
  18: rows("Muxxy Health", 9.6, Vector((-5.5,126.5,3.4))+HN*6.0, HF, ("MUXXY HEALTH",1.35,.55)),
 }
 def shifted(c, d, k): a = warp(c); return Matrix.Translation(warp(Vector(c)+Vector(d))) @ Matrix.Scale(k, 4) @ Matrix.Translation(-a)
 # signs moved clear of what stands in front of them: the aqueduct from the trackers, the first gate, the arm of the statue
 MOVED = {"LABEL WATCH": shifted((-34,29.1,7.2), (2.7,0,0), .70), "TASK SERVICE": shifted((62,54.85,2.35), (-6.0,0,0), .54), "MUXXY HEALTH": shifted(Vector((-5.5,126.5,3.4))+HN*6.0, Vector(HF[0])*2.1+HN*.25, .72)}
-ON = {"EVERY FIVE MINUTES": "LABEL WATCH"}
+ON = {"AS OFTEN AS YOU CHOOSE": "LABEL WATCH"}
 def settle():
     for n, M in MOVED.items(): bpy.data.objects[n].matrix_world = M
 def letters(text, size, w, c, face, coll_):

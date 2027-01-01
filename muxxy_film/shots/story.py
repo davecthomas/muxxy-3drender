@@ -28,7 +28,7 @@ NOTE = {
 "13A":"The change gets its tick, and moves to the gap in the wall.",
 "13B":"The CI lantern flares and sends its light to the task. The task gets its tick. Then more blocks land on the wall, one after another, while day turns to night and back.",
 "15A":"Tasks move along, and one stops and turns red. The light passes over every task. The others get a tick.",
-"15B":"YOUR CHANGE and THEIR CHANGE come untangled. CHECK turns over and passes. A stronger agent takes over from a weaker one. The guide presses YOU DECIDE. Then a voice moves as a wave of light, first Muxxy's and then yours.",
+"15B":"YOUR CHANGE and THEIR CHANGE come untangled. CHECK turns over and passes. A stronger agent takes over from a weaker one. The guide presses YOU DECIDE.",
 "16A":"A light runs round GOAL without end. The guide sends LABEL up to the great eye, and the eye opens. Issues swim past. The ones with the label turn violet and go in.",
 "16B":"Each issue is planned, built and reviewed. The month's budget fills. Then day and night pass, faster and faster, and the merged blocks stack up.",
 "17A":"GOAL, PLAN and TASK sink through the round opening with the guide.",
