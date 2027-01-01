@@ -19,7 +19,7 @@ MOODS = {
  11: [turn("weed","If one fails","the failed job's", back=.3)],
  12: [pulse("a different model"), turn("weed","make main worse","reviews it again", back=-.4), turn("stone","Smaller findings never","for a later"), turn("sand","It can review","and merge it"), pulse("where it stops")],
  13: [pulse("can merge"), turn("stone","passes on the","one pull request")],
- 15: [turn("stone","Some tasks stop","checks every open", dt=.15), pulse("a stronger model"), pulse("Talk with Muxxy", power=1.1)],
+ 15: [turn("stone","Some tasks stop","checks every open", dt=.15), pulse("a stronger model")],
  16: [turn("weed","never have to","Give Muxxy a", dt=-.5), pulse("the same review"), pulse("keeps getting better", power=1.2)],
  17: [turn("stone","Nothing is lost","Postgres holds"), pulse("The Event service", power=1.1), pulse("You can always")],
  18: [turn("stone","reads the problems","works out which"), pulse("standing goal plans"), turn("stone","that it worked","the issue opens"), pulse("repairs them", power=1.2)],

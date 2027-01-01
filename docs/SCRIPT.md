@@ -1,6 +1,6 @@
 # The Muxxy film: full script
 
-Running time 8:35. The narrator is Google's Chirp 3 HD voice Enceladus (British English), at 0.9 speed.
+Running time 8:32. The narrator is Google's Chirp 3 HD voice Enceladus (British English), at 0.9 speed.
 
 This file is written by `make script` from `muxxy_film/shots/film.py`, `muxxy_film/shots/cues.py` and the recorded narration in `assets/audio/narration/`. Change those files, then run it again. Times count from the start of the finished film.
 
@@ -443,13 +443,13 @@ Starts at 6:45.0
 
 **Narration**
 
-Some tasks stop. About once a minute, the Task Manager checks every open task and takes the next step. It resolves the conflict, reruns the check, or tries a stronger model. When the decision is yours, you get the button that makes it. Or press Talk with Muxxy, and say what you want done.
+Some tasks stop. About once a minute, the Task Manager checks every open task and takes the next step. It resolves the conflict, reruns the check, or tries a stronger model. When the decision is yours, you get the button that makes it.
 
 **On screen**
 
 15A, from 6:45.0, 23 mm lens. Tasks move along, and one stops and turns red. The light passes over every task. The others get a tick.
 
-15B, from 6:51.9, 24 mm lens. YOUR CHANGE and THEIR CHANGE come untangled. CHECK turns over and passes. A stronger agent takes over from a weaker one. The guide presses YOU DECIDE. Then a voice moves as a wave of light, first Muxxy's and then yours.
+15B, from 6:51.9, 24 mm lens. YOUR CHANGE and THEIR CHANGE come untangled. CHECK turns over and passes. A stronger agent takes over from a weaker one. The guide presses YOU DECIDE.
 
 | Time | Spoken words | What happens |
 |---|---|---|
@@ -457,33 +457,33 @@ Some tasks stop. About once a minute, the Task Manager checks every open task an
 | 6:49.3 | the Task Manager | TASK MANAGER lights, and the beam comes round |
 | 6:51.9 | the next step | The guide leaves for the red channel |
 | 6:56.4 | a stronger model | The red channel fills with cyan |
-| 7:01.2 | Talk with Muxxy | The Talk with Muxxy button is pressed, and a ring spreads from it while it listens |
+| 6:59.5 | the button that | YOU DECIDE rises, and the guide presses it |
 
 ## 16. The label watch
 
-Starts at 7:04.7
+Starts at 7:01.5
 
 **Narration**
 
-Some goals never have to end. Give Muxxy a label to watch. Every five minutes it looks for new issues that carry it. It plans each one, builds it, and sends it through the same review. Set a budget for each month and leave it on. Month after month, the system it looks after keeps getting better.
+Some goals never have to end. Give Muxxy a label to watch. As often as you choose, it looks for new issues that have the label. It plans each one, builds it, and sends it through the same review. Set a budget for each month and leave it on. Month after month, the system it looks after keeps getting better.
 
 **On screen**
 
-16A, from 7:04.7, 18 mm lens. A light runs round GOAL without end. The guide sends LABEL up to the great eye, and the eye opens. Issues swim past. The ones with the label turn violet and go in.
+16A, from 7:01.5, 18 mm lens. A light runs round GOAL without end. The guide sends LABEL up to the great eye, and the eye opens. Issues swim past. The ones with the label turn violet and go in.
 
-16B, from 7:13.4, 16 mm lens. Each issue is planned, built and reviewed. The month's budget fills. Then day and night pass, faster and faster, and the merged blocks stack up.
+16B, from 7:10.2, 16 mm lens. Each issue is planned, built and reviewed. The month's budget fills. Then day and night pass, faster and faster, and the merged blocks stack up.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 7:08.6 | a label to | The eye opens |
-| 7:10.4 | Every five minutes | The ticks light round the ring |
-| 7:13.4 | plans each one | The issue stones cross the water |
-| 7:16.4 | the same review | They pass into the eye and out along the aqueduct |
-| 7:21.4 | Month after month | The daylight swings round the ring, faster and faster |
+| 7:05.4 | a label to | The eye opens |
+| 7:06.9 | As often as | The ticks light round the ring, and stones come in from the tracker |
+| 7:10.2 | plans each one | The issue stones cross the water |
+| 7:13.2 | the same review | They pass into the eye and out along the aqueduct |
+| 7:18.2 | Month after month | The daylight swings round the ring, faster and faster |
 
 ## 17. The record
 
-Starts at 7:26.0
+Starts at 7:22.8
 
 **Narration**
 
@@ -491,22 +491,22 @@ Nothing is lost down here. Postgres holds the state of every goal, plan and task
 
 **On screen**
 
-17A, from 7:26.0, 20 mm lens. GOAL, PLAN and TASK sink through the round opening with the guide.
+17A, from 7:22.8, 20 mm lens. GOAL, PLAN and TASK sink through the round opening with the guide.
 
-17B, from 7:29.2, 21 mm lens. Each one settles on the pool and lights.
+17B, from 7:26.0, 21 mm lens. Each one settles on the pool and lights.
 
-17C, from 7:33.3, 20 mm lens. PLANNED, APPROVED, BUILT and MERGED hang on one violet thread, in order. Under each is who made it. Then WHAT and WHY open above them.
+17C, from 7:30.1, 20 mm lens. PLANNED, APPROVED, BUILT and MERGED hang on one violet thread, in order. Under each is who made it. Then WHAT and WHY open above them.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 7:29.2 | Postgres | Through the opening and down to the pool |
-| 7:31.0 | goal plan | The pillars light, one word at a time |
-| 7:33.3 | The Event service | The violet thread lights |
-| 7:35.3 | in order | The letters light one after another up the column |
+| 7:26.0 | Postgres | Through the opening and down to the pool |
+| 7:27.8 | goal plan | The pillars light, one word at a time |
+| 7:30.1 | The Event service | The violet thread lights |
+| 7:32.1 | in order | The letters light one after another up the column |
 
 ## 18. It heals itself
 
-Starts at 7:41.4
+Starts at 7:38.2
 
 **Narration**
 
@@ -514,23 +514,23 @@ Muxxy looks after itself the same way. Muxxy Health reads the problems its own s
 
 **On screen**
 
-18A, from 7:41.4, 16 mm lens. Three logs come in. The light reads them, and one line stays red: DEFECT. It leaves the log and becomes an issue. PLAN, BUILD and SHIP follow.
+18A, from 7:38.2, 16 mm lens. Three logs come in. The light reads them, and one line stays red: DEFECT. It leaves the log and becomes an issue. PLAN, BUILD and SHIP follow.
 
-18B, from 7:57.5, 24 mm lens. The statue's cracks close from the top down. A day goes round, and the fix is checked. The problem comes back, the issue opens again, and the crack closes for good.
+18B, from 7:54.3, 24 mm lens. The statue's cracks close from the top down. A day goes round, and the fix is checked. The problem comes back, the issue opens again, and the crack closes for good.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 7:46.3 | the problems | The low cracks in the statue burn red |
-| 7:52.1 | file each one | A stone leaves the base for the watching eye |
-| 7:55.2 | plans the fix | The lowest crack turns from red to amber |
-| 7:57.5 | ships it | Gold and light run up the seams |
-| 8:01.7 | it worked | The guide lays an arm on the last crack |
-| 8:04.8 | the issue opens | One crack glows red again, then closes |
-| 8:07.6 | finds its own | Every seam is closed, and the statue's eyes light |
+| 7:43.1 | the problems | The low cracks in the statue burn red |
+| 7:48.8 | file each one | A stone leaves the base for the watching eye |
+| 7:52.0 | plans the fix | The lowest crack turns from red to amber |
+| 7:54.3 | ships it | Gold and light run up the seams |
+| 7:58.4 | it worked | The guide lays an arm on the last crack |
+| 8:01.6 | the issue opens | One crack glows red again, then closes |
+| 8:04.3 | finds its own | Every seam is closed, and the statue's eyes light |
 
 ## 19. Built with itself
 
-Starts at 8:11.2
+Starts at 8:08.0
 
 **Narration**
 
@@ -538,20 +538,20 @@ Muxxy is built with Muxxy. In seven weeks, it wrote more than five hundred of th
 
 **On screen**
 
-19A, from 8:11.2, 22 mm lens. Blocks marked MUXXY stack themselves into a wall. Then more than five hundred blocks rise out of the city and wind into a tower of light while SEVEN WEEKS fills up.
+19A, from 8:08.0, 22 mm lens. Blocks marked MUXXY stack themselves into a wall. Then more than five hundred blocks rise out of the city and wind into a tower of light while SEVEN WEEKS fills up.
 
-19B, from 8:20.7, 30 mm lens. Night. The guide sends one goal out into the dark. Then morning comes, with the name, and under it the line that says what Muxxy is.
+19B, from 8:17.5, 30 mm lens. Night. The guide sends one goal out into the dark. Then morning comes, with the name, and under it the line that says what Muxxy is.
 
 | Time | Spoken words | What happens |
 |---|---|---|
-| 8:12.9 | built with Muxxy | The whole city is in frame, with every channel and cable lit |
-| 8:16.6 | five hundred | Lights race along the wall of merged blocks |
-| 8:20.7 | a goal tonight | The guide settles into the pose from the logo, and the name lights |
-| 8:22.0 | what is waiting | The tagline stone rises, and both lines light: THE OPEN META-HARNESS FOR CONVERTING IDEAS TO DEPLOYED CODE, AT SCALE |
-| 8:22.6 | in the morning | The first light of day comes down through the water |
-| 8:24.6 | Ask for an | The closing stone rises: ASK FOR AN ACCOUNT TODAY, and MUXXY.WEB.APP |
-| 8:27.6 | your ideas to | Ideas swim in to one arm and leave the other as deployed code |
-| 8:28.8 | faster with | They come faster, and the finished stones stack up |
+| 8:09.7 | built with Muxxy | The whole city is in frame, with every channel and cable lit |
+| 8:13.4 | five hundred | Lights race along the wall of merged blocks |
+| 8:17.5 | a goal tonight | The guide settles into the pose from the logo, and the name lights |
+| 8:18.8 | what is waiting | The tagline stone rises, and both lines light: THE OPEN META-HARNESS FOR CONVERTING IDEAS TO DEPLOYED CODE, AT SCALE |
+| 8:19.4 | in the morning | The first light of day comes down through the water |
+| 8:21.4 | Ask for an | The closing stone rises: ASK FOR AN ACCOUNT TODAY, and MUXXY.WEB.APP |
+| 8:24.4 | your ideas to | Ideas swim in to one arm and leave the other as deployed code |
+| 8:25.6 | faster with | They come faster, and the finished stones stack up |
 
 ## Sound
 

@@ -991,7 +991,7 @@
  },
  "15": {
   "start": 358.17,
-  "end": 376.11,
+  "end": 372.92,
   "cues": [
    {
     "words": "Some tasks stop",
@@ -1022,201 +1022,201 @@
     "shot": null
    },
    {
-    "words": "Talk with Muxxy",
-    "at": 373.39,
-    "frame": 8961,
-    "event": "The Talk with Muxxy button is pressed, and a ring spreads from it while it listens",
+    "words": "the button that",
+    "at": 371.63,
+    "frame": 8919,
+    "event": "YOU DECIDE rises, and the guide presses it",
     "shot": null
    }
   ]
  },
  "16": {
-  "start": 380.11,
-  "end": 399.76,
+  "start": 376.92,
+  "end": 396.56,
   "cues": [
    {
     "words": "a label to",
-    "at": 383.09,
-    "frame": 9194,
+    "at": 379.9,
+    "frame": 9118,
     "event": "The eye opens",
     "shot": null
    },
    {
-    "words": "Every five minutes",
-    "at": 384.83,
-    "frame": 9236,
-    "event": "The ticks light round the ring",
+    "words": "As often as",
+    "at": 381.38,
+    "frame": 9153,
+    "event": "The ticks light round the ring, and stones come in from the tracker",
     "shot": null
    },
    {
     "words": "plans each one",
-    "at": 387.81,
-    "frame": 9308,
+    "at": 384.62,
+    "frame": 9231,
     "event": "The issue stones cross the water",
     "shot": "16B"
    },
    {
     "words": "the same review",
-    "at": 390.87,
-    "frame": 9381,
+    "at": 387.68,
+    "frame": 9304,
     "event": "They pass into the eye and out along the aqueduct",
     "shot": null
    },
    {
     "words": "Month after month",
-    "at": 395.81,
-    "frame": 9500,
+    "at": 392.62,
+    "frame": 9423,
     "event": "The daylight swings round the ring, faster and faster",
     "shot": null
    }
   ]
  },
  "17": {
-  "start": 403.76,
-  "end": 417.4,
+  "start": 400.56,
+  "end": 414.21,
   "cues": [
    {
     "words": "Postgres",
-    "at": 405.94,
-    "frame": 9742,
+    "at": 402.74,
+    "frame": 9666,
     "event": "Through the opening and down to the pool",
     "shot": "17B"
    },
    {
     "words": "goal plan",
-    "at": 407.76,
-    "frame": 9786,
+    "at": 404.56,
+    "frame": 9710,
     "event": "The pillars light, one word at a time",
     "shot": null
    },
    {
     "words": "The Event service",
-    "at": 410.04,
-    "frame": 9841,
+    "at": 406.84,
+    "frame": 9764,
     "event": "The violet thread lights",
     "shot": "17C"
    },
    {
     "words": "in order",
-    "at": 412.04,
-    "frame": 9889,
+    "at": 408.84,
+    "frame": 9812,
     "event": "The letters light one after another up the column",
     "shot": null
    }
   ]
  },
  "18": {
-  "start": 421.4,
-  "end": 449.49,
+  "start": 418.21,
+  "end": 446.3,
   "cues": [
    {
     "words": "the problems",
-    "at": 425.32,
-    "frame": 10208,
+    "at": 422.13,
+    "frame": 10131,
     "event": "The low cracks in the statue burn red",
     "shot": null
    },
    {
     "words": "file each one",
-    "at": 431.04,
-    "frame": 10345,
+    "at": 427.85,
+    "frame": 10268,
     "event": "A stone leaves the base for the watching eye",
     "shot": null
    },
    {
     "words": "plans the fix",
-    "at": 434.16,
-    "frame": 10420,
+    "at": 430.97,
+    "frame": 10343,
     "event": "The lowest crack turns from red to amber",
     "shot": null
    },
    {
     "words": "ships it",
-    "at": 436.5,
-    "frame": 10476,
+    "at": 433.31,
+    "frame": 10399,
     "event": "Gold and light run up the seams",
     "shot": "18B"
    },
    {
     "words": "it worked",
-    "at": 440.64,
-    "frame": 10575,
+    "at": 437.45,
+    "frame": 10499,
     "event": "The guide lays an arm on the last crack",
     "shot": null
    },
    {
     "words": "the issue opens",
-    "at": 443.8,
-    "frame": 10651,
+    "at": 440.61,
+    "frame": 10575,
     "event": "One crack glows red again, then closes",
     "shot": null
    },
    {
     "words": "finds its own",
-    "at": 446.54,
-    "frame": 10717,
+    "at": 443.35,
+    "frame": 10640,
     "event": "Every seam is closed, and the statue's eyes light",
     "shot": null
    }
   ]
  },
  "19": {
-  "start": 453.49,
-  "end": 472.07,
+  "start": 450.3,
+  "end": 468.88,
   "cues": [
    {
     "words": "built with Muxxy",
-    "at": 454.23,
-    "frame": 10902,
+    "at": 451.04,
+    "frame": 10825,
     "event": "The whole city is in frame, with every channel and cable lit",
     "shot": null
    },
    {
     "words": "five hundred",
-    "at": 457.85,
-    "frame": 10988,
+    "at": 454.66,
+    "frame": 10912,
     "event": "Lights race along the wall of merged blocks",
     "shot": null
    },
    {
     "words": "a goal tonight",
-    "at": 461.97,
-    "frame": 11087,
+    "at": 458.78,
+    "frame": 11011,
     "event": "The guide settles into the pose from the logo, and the name lights",
     "shot": "19B"
    },
    {
     "words": "what is waiting",
-    "at": 463.31,
-    "frame": 11119,
+    "at": 460.12,
+    "frame": 11043,
     "event": "The tagline stone rises, and both lines light: THE OPEN META-HARNESS FOR CONVERTING IDEAS TO DEPLOYED CODE, AT SCALE",
     "shot": null
    },
    {
     "words": "in the morning",
-    "at": 463.91,
-    "frame": 11134,
+    "at": 460.72,
+    "frame": 11057,
     "event": "The first light of day comes down through the water",
     "shot": null
    },
    {
     "words": "Ask for an",
-    "at": 465.85,
-    "frame": 11180,
+    "at": 462.66,
+    "frame": 11104,
     "event": "The closing stone rises: ASK FOR AN ACCOUNT TODAY, and MUXXY.WEB.APP",
     "shot": null
    },
    {
     "words": "your ideas to",
-    "at": 468.93,
-    "frame": 11254,
+    "at": 465.74,
+    "frame": 11178,
     "event": "Ideas swim in to one arm and leave the other as deployed code",
     "shot": null
    },
    {
     "words": "faster with",
-    "at": 470.05,
-    "frame": 11281,
+    "at": 466.86,
+    "frame": 11205,
     "event": "They come faster, and the finished stones stack up",
     "shot": null
    }

@@ -33,7 +33,7 @@ def document_hall(H, C, gW, gM):
         else: relief("Margin checks", [[(-4.3,11.42-i*1.02),(-4.05,11.12-i*1.02),(-3.7,11.75-i*1.02)] for i in hot], M, C, r=.07, glow=gW)
     (rt, up), M = turned((sp.x+n0.x*5.35, sp.y+n0.y*5.35, 1.35), n0); carve("DOCUMENTS", [("DOCUMENTS",1.35,0,0)], 11.5, 1.9, tuple(M.translation), (rt, up), C, depth=.24)
 def label_watch(H, C, gW):
-    """An eye on the wall of the private network, turned to the trackers. It has a tick for each look in an hour: one every five minutes (planner/label_watch.py)."""
+    """An eye on the wall of the private network, turned to the trackers. The ticks in the ring round it light as it looks. How often it looks is a setting (planner/label_watch.py), so no number is carved here."""
     x, y, z = -34, 32.6, 23.6
     aged("Watch pedestal", [(-44,-24,29.4,36.6,-3,11.5),(-42,-26,29.9,36,11.5,13.4)], H, giant(), crumble=.15, top=13.4)
     M = frame((x,29.9,z), "S"); w, h = 8.8, 4.7; R = (w*w+h*h)/(2*h); q = R-h
@@ -46,7 +46,7 @@ def label_watch(H, C, gW):
     for i in range(12):
         a = math.radians(90-i*30); p = Vector((x+10.45*math.cos(a), 29.62, z+10.45*math.sin(a))); on = i in (0,1,2,3)
         o = boxes("Watch tick", [(-.26,.26,-.35,.35,-.75,.75)], C, [emission_mat("Tick, looked", CYAN, 6) if on else brass()], bevel=.08); o.location = p; o.rotation_euler = (0, math.radians(i*30), 0)
-    carve("LABEL WATCH", [("LABEL WATCH",2.0,0,.75),("EVERY FIVE MINUTES",.95,0,-1.25)], 15.5, 4.6, (x,29.1,7.2), "S", C, depth=.3)
+    carve("LABEL WATCH", [("LABEL WATCH",2.0,0,.75),("AS OFTEN AS YOU CHOOSE",.82,0,-1.25)], 15.5, 4.6, (-34,29.1,7.2), "S", C, depth=.3)
     glow = emission_mat("Agent at work", CYAN, 5); r1 = random.Random(9)
     for i in range(10):      # issues on their way in from the tracker
         t = (i+.5)/10; k = 1.0-.045*i; p = Vector((x+2.2*math.sin(t*7)+r1.uniform(-.8,.8), -7+34*t, 30.5+5.5*math.sin(t*math.pi)-7*t)); Mr = Matrix.Translation(p) @ Matrix.Rotation(r1.uniform(-.5,.5), 4, "Z") @ Matrix.Rotation(r1.uniform(-.25,.25), 4, "X")

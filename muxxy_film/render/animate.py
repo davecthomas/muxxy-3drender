@@ -279,7 +279,7 @@ def world(s, t):
     for o in (WMK, *WMK.children): o.hide_render = mo <= .001
     if mk: WMK.location = warp(mk[:3])-Vector((0,0,3.2*(1-mo))); WMK.scale = (mk[3],)*3; WMK.rotation_euler = (math.radians(90),0,0)
     op = ease((t-when(16, "a label to"))/1.1) if n == 16 else 1; glow(pupil).default_value = .15+9.5*op*(1+.10*math.sin(t*3)); Q = pz.copy(); Q[:,2] = pcz+(Q[:,2]-pcz)*(.12+.88*op); pup.data.vertices.foreach_set("co", Q.ravel()); pup.data.update()
-    lk = when(16, "Every five") if n == 16 else -9
+    lk = when(16, "As often as") if n == 16 else -9
     for i, m in enumerate(own): glow(m).default_value = .06+6.5*ease((t-lk-i*.16)/.25)
     adv = (max(0, t-when(16, "looks for")+1) if n == 16 else t*.3)*.017
     for i, L in stones.items():

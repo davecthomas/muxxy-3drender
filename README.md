@@ -2,7 +2,7 @@
 
 A 3D film, made in Blender, that shows how [Muxxy](https://muxxy.web.app) works. Muxxy turns ideas into deployed code, and it is [open source](https://github.com/davecthomas/meta-harness). In the film, its architecture is a drowned city and its octopus is the guide.
 
-The film runs 8 minutes 36 seconds, at 1920 x 1080 and 24 frames a second. The narration, with times and what happens on screen, is in [docs/SCRIPT.md](docs/SCRIPT.md).
+The film runs 8 minutes 33 seconds, at 1920 x 1080 and 24 frames a second. The narration, with times and what happens on screen, is in [docs/SCRIPT.md](docs/SCRIPT.md).
 
 This repo holds the code, the assets and the inputs. It leaves out the rendered frames, the soundtrack and the finished film, which the commands below make.
 
@@ -93,7 +93,7 @@ Git ignores these folders, which the commands make as they need them:
 | How the guide swims | `muxxy_film/characters/soft_octopus.py` and `guide.py` | `make redo` for each section, then `make film` |
 | When the guide changes color | `muxxy_film/shots/moods.py` | `make redo N=7`, then `make film` |
 | Buildings, aqueducts and cables | the files in `muxxy_film/sets/` | `make city`, `make redo` for each section, then `make film` |
-| The words on one carved sign | its line in `muxxy_film/sets/build.py` | `blender -b scenes/muxxy-city.blend -P tools/recarve.py -- scenes/muxxy-city.blend "OLD" "NEW"`, then `make redo` for each section that shows it. A new city would move every plant |
+| The words on one carved sign | its line in `muxxy_film/sets/build.py` or `wonders.py` | `blender -b scenes/muxxy-city.blend -P tools/recarve.py -- scenes/muxxy-city.blend "OLD" "NEW"`, then `make redo` for each section that shows it. A new city would move every plant |
 | The narration | `data/script.tsv`, and the same words in `muxxy_film/shots/film.py` | `make voice N="7"`, `make redo N=7`, then `make film` |
 | Leave frames out, or replace the end of a section's narration, without rendering | `data/edits.json` | `make script soundtrack video` |
 | Sound levels | the levels at the top of `audio/mix.py` | `make soundtrack video` |
